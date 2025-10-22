@@ -1,0 +1,87 @@
+<div class="max-w-4xl mx-auto">
+  <!-- Movie Header -->
+  <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+    <div class="flex justify-between items-start mb-4">
+      <div>
+        <h1 class="text-3xl font-bold text-gray-900 mb-2"><%= @movie.title %></h1>
+        <div class="flex flex-wrap gap-4 text-sm text-gray-600 mb-4">
+          <span><strong>Diretor:</strong> <%= @movie.director %></span>
+          <span><strong>Ano:</strong> <%= @movie.year %></span>
+          <span><strong>Duração:</strong> <%= @movie.duration %> minutos</span>
+        </div>
+      </div>
+      
+      <% if user_signed_in? && @movie.user == current_user %>
+        <div class="flex space-x-2">
+          <%= link_to "Editar", edit_movie_path(@movie), class: "bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded text-sm" %>
+          <%= link_to "Excluir", @movie, 
+                data: { turbo_method: :delete, turbo_confirm: "Tem certeza que deseja excluir este filme?" }, 
+                class: "bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded text-sm" %>
+        </div>
+      <% end %>
+    </div>
+
+    <!-- Synopsis -->
+    <% if @movie.synopsis.present? %>
+      <div class="mb-4">
+        <h3 class="text-lg font-semibold text-gray-900 mb-2">Sinopse</h3>
+        <p class="text-gray-700 leading-relaxed"><%= @movie.synopsis %></p>
+      </div>
+    <% end %>
+
+    <div class="text-sm text-gray-500 border-t pt-4">
+      <p>Adicionado por <strong><%= @movie.user.display_name %></strong></p>
+    </div>
+  </div>
+
+  <!-- Comments Section -->
+  <div class="bg-white rounded-lg shadow-md p-6">
+    <h3 class="text-xl font-semibold text-gray-900 mb-4">Comentários</h3>
+
+    <!-- Comment Form -->
+    <% if user_signed_in? %>
+      <%= form_with model: [@movie, Comment.new], class: "mb-6" do |form| %>
+        <div class="mb-3">
+          <%= form.text_area :content, 
+                rows: 3,
+                placeholder: "Deixe seu comentário...", 
+                class: "w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" %>
+        </div>
+        <%= form.submit "Comentar", class: "bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-medium" %>
+      <% end %>
+    <% else %>
+      <p class="text-gray-600 mb-4">
+        <%= link_to "Faça login", new_user_session_path, class: "text-blue-600 hover:text-blue-800" %> para comentar.
+      </p>
+    <% end %>
+
+    <!-- Comments List -->
+    <div class="space-y-4">
+      <% @movie.comments.recent.each do |comment| %>
+        <div class="border-b border-gray-200 pb-4 last:border-b-0">
+          <div class="flex justify-between items-start mb-2">
+            <span class="font-medium text-gray-900">
+              <%= comment.user&.display_name || "Usuário Anônimo" %>
+            </span>
+            <span class="text-sm text-gray-500">
+              <%= time_ago_in_words(comment.created_at) %> atrás
+            </span>
+          </div>
+          <p class="text-gray-700"><%= comment.content %></p>
+          
+          <% if user_signed_in? && comment.user == current_user %>
+            <div class="mt-2">
+              <%= link_to "Excluir", movie_comment_path(@movie, comment), 
+                    data: { turbo_method: :delete, turbo_confirm: "Excluir comentário?" }, 
+                    class: "text-red-600 hover:text-red-800 text-sm" %>
+            </div>
+          <% end %>
+        </div>
+      <% end %>
+
+      <% if @movie.comments.empty? %>
+        <p class="text-gray-500 text-center py-4">Nenhum comentário ainda. Seja o primeiro a comentar!</p>
+      <% end %>
+    </div>
+  </div>
+</div>

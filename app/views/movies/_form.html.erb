@@ -1,0 +1,42 @@
+<!-- app/views/movies/_form.html.erb -->
+<%= form_with(model: movie, local: true) do |form| %>
+  <% if movie.errors.any? %>
+    <div class="alert alert-danger">
+      <h4><%= pluralize(movie.errors.count, "erro") %> impediram o salvamento:</h4>
+      <ul>
+        <% movie.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= form.label :title, "Título" %>
+    <%= form.text_field :title, class: "form-control" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :director, "Diretor" %>
+    <%= form.text_field :director, class: "form-control" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :year, "Ano" %>
+    <%= form.number_field :year, class: "form-control" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :duration, "Duração (min)" %>
+    <%= form.number_field :duration, class: "form-control" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :synopsis, "Sinopse" %>
+    <%= form.text_area :synopsis, class: "form-control" %>
+  </div>
+
+  <br>
+
+  <%= form.submit class: "btn btn-success" %>
+<% end %>

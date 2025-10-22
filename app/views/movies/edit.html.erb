@@ -1,0 +1,6 @@
+<!-- app/views/movies/edit.html.erb -->
+<h1>Editar Filme</h1>
+
+<%= render "form", movie: @movie %>
+
+<%= link_to "Voltar", movie_path(@movie), class: "btn btn-secondary" %>

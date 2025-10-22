@@ -1,0 +1,73 @@
+<div class="mb-8">
+  <h1 class="text-3xl font-bold text-gray-900 mb-2">Catálogo de Filmes</h1>
+  <p class="text-gray-600">Descubra e compartilhe seus filmes favoritos</p>
+</div>
+
+<!-- Search Bar -->
+<div class="mb-8">
+  <%= form_with url: search_movies_path, method: :get, class: "flex gap-4" do |form| %>
+    <%= form.text_field :q, 
+          placeholder: "Buscar filmes...", 
+          class: "flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" %>
+    <%= form.submit "Buscar", class: "bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-medium" %>
+  <% end %>
+</div>
+
+<!-- Movies Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+  <% @movies.each do |movie| %>
+    <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+      <div class="p-6">
+        <h3 class="text-xl font-semibold text-gray-900 mb-2">
+          <%= link_to movie.title, movie, class: "hover:text-blue-600" %>
+        </h3>
+        
+        <div class="text-sm text-gray-600 mb-3">
+          <p><strong>Diretor:</strong> <%= movie.director %></p>
+          <p><strong>Ano:</strong> <%= movie.year %></p>
+          <p><strong>Duração:</strong> <%= movie.duration %> min</p>
+        </div>
+
+        <% if movie.synopsis.present? %>
+          <p class="text-gray-700 text-sm mb-4 line-clamp-3"><%= movie.synopsis %></p>
+        <% end %>
+
+        <div class="flex justify-between items-center">
+          <span class="text-xs text-gray-500">
+            Por <%= movie.user.display_name %>
+          </span>
+          
+          <% if user_signed_in? && movie.user == current_user %>
+            <div class="flex space-x-2">
+              <%= link_to "Editar", edit_movie_path(movie), class: "text-blue-600 hover:text-blue-800 text-sm" %>
+              <%= link_to "Excluir", movie, 
+                    data: { turbo_method: :delete, turbo_confirm: "Tem certeza?" }, 
+                    class: "text-red-600 hover:text-red-800 text-sm" %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<!-- Pagination -->
+<div class="flex justify-center">
+  <%== pagy_nav(@pagy) if @pagy.pages > 1 %>
+</div>
+
+<!-- Empty State -->
+<% if @movies.empty? %>
+  <div class="text-center py-12">
+    <div class="text-gray-400 mb-4">
+      <svg class="w-16 h-16 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"></path>
+      </svg>
+    </div>
+    <h3 class="text-lg font-medium text-gray-900 mb-2">Nenhum filme encontrado</h3>
+    <p class="text-gray-600 mb-4">Seja o primeiro a adicionar um filme ao catálogo!</p>
+    <% if user_signed_in? %>
+      <%= link_to "Adicionar Primeiro Filme", new_movie_path, class: "bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-medium" %>
+    <% end %>
+  </div>
+<% end %>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Sistema de Filmes</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+
+  <body class="bg-gray-50 min-h-screen">
+    <!-- Header/Navbar -->
+    <nav class="bg-blue-600 text-white shadow-lg">
+      <div class="container mx-auto px-4">
+        <div class="flex justify-between items-center py-4">
+          <%= link_to "MovieHub", root_path, class: "text-2xl font-bold" %>
+          
+          <div class="flex items-center space-x-4">
+            <% if user_signed_in? %>
+              <span class="text-blue-100">Olá, <%= current_user.display_name %></span>
+              <%= link_to "Meus Filmes", movies_path, class: "hover:text-blue-200" %>
+              <%= link_to "Novo Filme", new_movie_path, class: "bg-blue-500 hover:bg-blue-400 px-4 py-2 rounded" %>
+              <%= link_to "Sair", destroy_user_session_path, data: { turbo_method: :delete }, class: "hover:text-blue-200" %>
+            <% else %>
+              <%= link_to "Entrar", new_user_session_path, class: "hover:text-blue-200" %>
+              <%= link_to "Cadastrar", new_user_registration_path, class: "bg-blue-500 hover:bg-blue-400 px-4 py-2 rounded" %>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Flash Messages -->
+    <% if notice %>
+      <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative" role="alert">
+        <span class="block sm:inline"><%= notice %></span>
+      </div>
+    <% end %>
+
+    <% if alert %>
+      <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative" role="alert">
+        <span class="block sm:inline"><%= alert %></span>
+      </div>
+    <% end %>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+      <%= yield %>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-6 mt-12">
+      <div class="container mx-auto px-4 text-center">
+        <p>&copy; 2024 MovieHub - Sistema de Catálogo de Filmes</p>
+      </div>
+    </footer>
+  </body>
+</html>
