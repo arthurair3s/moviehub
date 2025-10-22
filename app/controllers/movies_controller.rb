@@ -6,8 +6,8 @@ class MoviesController < ApplicationController
   include Pagy::Backend
 
   def index
-    # CORRETO: Filmes ordenados do mais novo para o mais antigo
-    @pagy, @movies = pagy(Movie.recent, items: 6)
+    # Filmes ordenados do mais novo para o mais antigo
+    @movies = Movie.recent.paginate(page: params[:page], per_page: 6)
   end
 
   def show

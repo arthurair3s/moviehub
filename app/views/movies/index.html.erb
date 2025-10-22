@@ -37,7 +37,7 @@
         </div>
 
         <% if movie.synopsis.present? %>
-          <p class="text-eerie-black text-sm mb-4 line-clamp-3 leading-relaxed"><%= movie.synopsis %></p>
+          <p class="text-eerie-black text-sm mb-4 line-clamp-3 leading-relaxed"><strong>Sinopse: </strong><%= movie.synopsis %></p>
         <% end %>
 
         <div class="flex justify-between items-center pt-3 border-t border-timberwolf">
@@ -59,10 +59,32 @@
   <% end %>
 </div>
 
-<!-- Pagination -->
-<div class="flex justify-center">
-  <%== pagy_nav(@pagy) if @pagy.pages > 1 %>
-</div>
+<!-- Paginação simples e funcional -->
+<% if @movies.total_pages > 1 %>
+  <div class="flex justify-center items-center space-x-4 mt-8">
+    <!-- Botão Anterior -->
+    <% if @movies.previous_page %>
+      <%= link_to '← Anterior', movies_path(page: @movies.previous_page), 
+            class: "px-4 py-2 btn-vintage text-sm" %>
+    <% else %>
+      <span class="px-4 py-2 border border-timberwolf rounded-lg text-timberwolf opacity-50 cursor-not-allowed text-sm">← Anterior</span>
+    <% end %>
+    
+    <!-- Página atual -->
+    <span class="text-sm text-black-olive">
+      Página <strong class="text-eerie-black"><%= @movies.current_page %></strong> 
+      de <strong class="text-eerie-black"><%= @movies.total_pages %></strong>
+    </span>
+    
+    <!-- Botão Próxima -->
+    <% if @movies.next_page %>
+      <%= link_to 'Próxima →', movies_path(page: @movies.next_page), 
+            class: "px-4 py-2 btn-vintage text-sm" %>
+    <% else %>
+      <span class="px-4 py-2 border border-timberwolf rounded-lg text-timberwolf opacity-50 cursor-not-allowed text-sm">Próxima →</span>
+    <% end %>
+  </div>
+<% end %>
 
 <!-- Empty State -->
 <% if @movies.empty? %>

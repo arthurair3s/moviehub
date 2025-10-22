@@ -20,6 +20,7 @@ gem "pundit"                       # Controle de permissões (quem pode editar o
 
 # --- Paginação e utilidades ---
 gem "pagy"                        # Paginação leve e moderna
+gem "will_paginate", "~> 4.0"
 
 # --- Uploads (opcional, para poster de filmes) ---
 gem "image_processing", "~> 1.2"   # Requerido se for usar ActiveStorage

@@ -254,3 +254,36 @@ input:focus, textarea:focus, select:focus {
 .form-group-vintage:focus-within .form-label-vintage {
   color: var(--flame);
 }
+
+.pagination {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.pagination a, .pagination span {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--timberwolf);
+  border-radius: 0.375rem;
+  text-decoration: none;
+  color: var(--eerie-black);
+  transition: all 0.3s ease;
+}
+
+.pagination a:hover {
+  background-color: var(--flame);
+  color: var(--floral-white);
+  border-color: var(--flame);
+}
+
+.pagination .current {
+  background-color: var(--flame);
+  color: var(--floral-white);
+  border-color: var(--flame);
+}
+
+.pagination .disabled {
+  color: var(--timberwolf);
+  border-color: var(--timberwolf);
+  cursor: not-allowed;
+}
