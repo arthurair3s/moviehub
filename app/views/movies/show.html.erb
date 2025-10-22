@@ -46,18 +46,36 @@
     <h3 class="text-xl font-semibold text-eerie-black mb-4 heading-vintage">Comentários</h3>
 
     <!-- Comment Form -->
-    <% if user_signed_in? %>
+    <% if user_signed_in? || !user_signed_in? %>
       <%= form_with model: [@movie, Comment.new], class: "mb-6" do |form| %>
+        <% if !user_signed_in? %>
+          <div class="form-group-vintage mb-3">
+            <%= form.label :anonymous_name, "Seu nome", class: "form-label-vintage" %>
+            <%= form.text_field :anonymous_name, 
+                  class: "form-input-vintage",
+                  placeholder: "Como quer ser chamado...",
+                  maxlength: 50 %>
+            <p class="text-xs text-black-olive mt-1">
+              🔓 Comentando como visitante
+            </p>
+          </div>
+        <% else %>
+          <p class="text-sm text-black-olive mb-3">
+            Comentando como <strong class="text-eerie-black"><%= current_user.display_name %></strong>
+          </p>
+        <% end %>
+
         <div class="mb-3">
           <%= form.text_area :content, 
                 rows: 3,
                 placeholder: "Deixe seu comentário...", 
-                class: "w-full px-3 py-2 border border-timberwolf rounded-lg focus:ring-2 focus:ring-flame focus:border-transparent bg-floral-white text-eerie-black placeholder-black-olive resize-none" %>
+                class: "form-textarea-vintage w-full",
+                maxlength: 1000 %>
         </div>
         <%= form.submit "Comentar", class: "btn-vintage cursor-pointer" %>
       <% end %>
     <% else %>
-      <p class="text-black-olive mb-4">
+      <p class="text-gray-600 mb-4">
         <%= link_to "Faça login", new_user_session_path, class: "text-flame hover:text-eerie-black transition-colors duration-200" %> para comentar.
       </p>
     <% end %>
@@ -66,16 +84,12 @@
     <div class="space-y-4">
       <% @movie.comments.recent.each do |comment| %>
         <div class="border-b border-timberwolf pb-4 last:border-b-0 group">
-          <!-- Easter egg de balão de fala -->
-          <div class="movie-easter-egg absolute opacity-0 group-hover:opacity-3 transition-opacity duration-300">
-            <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
-            </svg>
-          </div>
-
           <div class="flex justify-between items-start mb-2">
-            <span class="font-medium text-eerie-black">
-              <%= comment.user&.display_name || "Usuário Anônimo" %>
+            <span class="font-medium text-eerie-black flex items-center">
+              <%= comment.author_name %>
+              <% if comment.anonymous? %>
+                <span class="text-xs text-black-olive ml-2 bg-timberwolf bg-opacity-20 px-2 py-1 rounded">Visitante</span>
+              <% end %>
             </span>
             <span class="text-sm text-black-olive">
               <%= time_ago_in_words(comment.created_at) %> atrás
@@ -83,7 +97,8 @@
           </div>
           <p class="text-eerie-black"><%= comment.content %></p>
           
-          <% if user_signed_in? && comment.user == current_user %>
+          <!-- Controles de exclusão -->
+          <% if (user_signed_in? && comment.user == current_user) || comment.anonymous? %>
             <div class="mt-2">
               <%= link_to "Excluir", movie_comment_path(@movie, comment), 
                     data: { turbo_method: :delete, turbo_confirm: "Excluir comentário?" }, 
@@ -92,6 +107,11 @@
           <% end %>
         </div>
       <% end %>
+
+      <% if @movie.comments.empty? %>
+        <p class="text-gray-500 text-center py-4">Nenhum comentário ainda. Seja o primeiro a comentar!</p>
+      <% end %>
+    </div>
 
       <% if @movie.comments.empty? %>
         <div class="text-center py-4">
