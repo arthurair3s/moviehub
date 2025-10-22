@@ -1,0 +1,256 @@
+/* custom.css - Estilos personalizados para o projeto */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --floral-white: #fffcf2;
+  --timberwolf: #ccc5b9;
+  --black-olive: #403d39;
+  --eerie-black: #252422;
+  --flame: #eb5e28;
+}
+
+/* Estilos base */
+* {
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background-color: var(--floral-white);
+  color: var(--eerie-black);
+  font-family: 'Inter', sans-serif;
+  line-height: 1.6;
+}
+
+/* Classes utilitárias personalizadas */
+.bg-floral-white { background-color: var(--floral-white); }
+.bg-timberwolf { background-color: var(--timberwolf); }
+.bg-black-olive { background-color: var(--black-olive); }
+.bg-eerie-black { background-color: var(--eerie-black); }
+.bg-flame { background-color: var(--flame); }
+
+.text-floral-white { color: var(--floral-white); }
+.text-timberwolf { color: var(--timberwolf); }
+.text-black-olive { color: var(--black-olive); }
+.text-eerie-black { color: var(--eerie-black); }
+.text-flame { color: var(--flame); }
+
+.border-floral-white { border-color: var(--floral-white); }
+.border-timberwolf { border-color: var(--timberwolf); }
+.border-black-olive { border-color: var(--black-olive); }
+.border-eerie-black { border-color: var(--eerie-black); }
+.border-flame { border-color: var(--flame); }
+
+/* Easter eggs e elementos nostálgicos */
+.movie-easter-egg {
+  opacity: 0.03;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.movie-easter-egg:hover {
+  opacity: 0.1;
+}
+
+.film-grain {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='1' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 100;
+}
+
+/* Botões estilizados */
+.btn-vintage {
+  background-color: var(--flame);
+  color: var(--floral-white);
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.375rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-vintage:hover {
+  background-color: #d35400;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(235, 94, 40, 0.3);
+}
+
+.btn-vintage::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s;
+}
+
+.btn-vintage:hover::before {
+  left: 100%;
+}
+
+/* Cards e containers */
+.card-vintage {
+  background: var(--floral-white);
+  border: 1px solid var(--timberwolf);
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 8px rgba(37, 36, 34, 0.1);
+  transition: all 0.3s ease;
+}
+
+.card-vintage:hover {
+  box-shadow: 0 4px 20px rgba(37, 36, 34, 0.15);
+  transform: translateY(-2px);
+}
+
+/* Títulos */
+.heading-vintage {
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  position: relative;
+}
+
+.heading-vintage::after {
+  content: '';
+  position: absolute;
+  bottom: -0.5rem;
+  left: 0;
+  width: 2rem;
+  height: 2px;
+  background-color: var(--flame);
+}
+
+/* Navegação */
+.nav-vintage {
+  background-color: var(--eerie-black);
+  border-bottom: 2px solid var(--flame);
+}
+
+.nav-link-vintage {
+  color: var(--timberwolf);
+  transition: color 0.3s ease;
+  position: relative;
+}
+
+.nav-link-vintage:hover {
+  color: var(--floral-white);
+}
+
+.nav-link-vintage::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--flame);
+  transition: width 0.3s ease;
+}
+
+.nav-link-vintage:hover::after {
+  width: 100%;
+}
+
+/* Efeitos de foco personalizados */
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--flame);
+  box-shadow: 0 0 0 3px rgba(235, 94, 40, 0.1);
+}
+
+.form-input-vintage {
+  background-color: #ffffff;
+  border: 2px solid var(--timberwolf);
+  color: var(--eerie-black);
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  width: 100%;
+  transition: all 0.3s ease;
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  box-shadow: 0 2px 4px rgba(37, 36, 34, 0.05);
+}
+
+.form-input-vintage:hover {
+  border-color: var(--black-olive);
+  background-color: #fefefe;
+}
+
+.form-input-vintage:focus {
+  outline: none;
+  border-color: var(--flame);
+  box-shadow: 0 0 0 3px rgba(235, 94, 40, 0.15);
+  background-color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.form-input-vintage::placeholder {
+  color: var(--black-olive);
+  opacity: 0.7;
+}
+
+.form-label-vintage {
+  display: block;
+  color: var(--eerie-black);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+  letter-spacing: -0.025em;
+}
+
+.form-group-vintage {
+  margin-bottom: 1.75rem;
+}
+
+/* Para textareas */
+.form-textarea-vintage {
+  background-color: #ffffff;
+  border: 2px solid var(--timberwolf);
+  color: var(--eerie-black);
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  width: 100%;
+  transition: all 0.3s ease;
+  font-family: 'Inter', sans-serif;
+  resize: vertical;
+  min-height: 120px;
+  font-size: 1rem;
+  box-shadow: 0 2px 4px rgba(37, 36, 34, 0.05);
+  line-height: 1.5;
+}
+
+.form-textarea-vintage:hover {
+  border-color: var(--black-olive);
+  background-color: #fefefe;
+}
+
+.form-textarea-vintage:focus {
+  outline: none;
+  border-color: var(--flame);
+  box-shadow: 0 0 0 3px rgba(235, 94, 40, 0.15);
+  background-color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Container do formulário */
+.form-container-vintage {
+  background: var(--floral-white);
+  border: 1px solid var(--timberwolf);
+  border-radius: 0.75rem;
+  padding: 2rem;
+  box-shadow: 0 4px 12px rgba(37, 36, 34, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efeito de foco nos grupos */
+.form-group-vintage:focus-within .form-label-vintage {
+  color: var(--flame);
+}

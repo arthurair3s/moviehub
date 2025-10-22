@@ -1,34 +1,76 @@
-<h2>Sign up</h2>
-
-<%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
-  <%= render "devise/shared/error_messages", resource: resource %>
-
-  <div class="field">
-    <%= f.label :name %><br />
-    <%= f.text_field :name, autofocus: true, autocomplete: "name" %>
+<div class="max-w-md mx-auto">
+  <div class="mb-8 text-center">
+    <h2 class="text-3xl font-bold text-eerie-black mb-2 heading-vintage">Cadastrar</h2>
+    <p class="text-black-olive">Junte-se à nossa comunidade cinéfila</p>
   </div>
 
-  <div class="field">
-    <%= f.label :email %><br />
-    <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
+  <!-- Easter egg de pipoca -->
+  <div class="movie-easter-egg absolute right-8 top-20 opacity-5">
+    <svg class="w-16 h-16" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M19 7h-3l2-3h-2l-3 3h-2l3-3h-2L9 7H6l2-3H6L3 7H2l1 2h1v10h16V9h1l1-2h-3M5 9v10h14V9H5z"/>
+    </svg>
   </div>
 
-  <div class="field">
-    <%= f.label :password %>
-    <% if @minimum_password_length %>
-    <em>(<%= @minimum_password_length %> characters minimum)</em>
-    <% end %><br />
-    <%= f.password_field :password, autocomplete: "new-password" %>
+  <div class="form-container-vintage">
+    <%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
+      <%= render "devise/shared/error_messages", resource: resource %>
+
+      <div class="form-group-vintage">
+        <%= f.label :name, "Nome completo", class: "form-label-vintage" %>
+        <%= f.text_field :name, 
+              autofocus: true, 
+              autocomplete: "name", 
+              class: "form-input-vintage", 
+              placeholder: "Seu nome completo" %>
+      </div>
+
+      <div class="form-group-vintage">
+        <%= f.label :email, "Email", class: "form-label-vintage" %>
+        <%= f.email_field :email, 
+              autofocus: true, 
+              autocomplete: "email", 
+              class: "form-input-vintage", 
+              placeholder: "seu@email.com" %>
+      </div>
+
+      <div class="form-group-vintage">
+        <%= f.label :password, "Senha", class: "form-label-vintage" %>
+        <%= f.password_field :password, 
+              autocomplete: "new-password", 
+              class: "form-input-vintage", 
+              placeholder: "Sua senha secreta" %>
+        <% if @minimum_password_length %>
+          <p class="text-sm text-black-olive mt-2 bg-timberwolf bg-opacity-20 p-2 rounded border border-timberwolf border-opacity-30">
+            🔒 Mínimo de <%= @minimum_password_length %> caracteres
+          </p>
+        <% end %>
+      </div>
+
+      <div class="form-group-vintage">
+        <%= f.label :password_confirmation, "Confirmar senha", class: "form-label-vintage" %>
+        <%= f.password_field :password_confirmation, 
+              autocomplete: "new-password", 
+              class: "form-input-vintage", 
+              placeholder: "Digite a senha novamente" %>
+      </div>
+
+      <div class="actions mt-8">
+        <%= f.submit "Criar Conta", class: "btn-vintage w-full text-lg py-3 cursor-pointer" %>
+      </div>
+    <% end %>
+
+    <div class="mt-6 pt-6 border-t border-timberwolf">
+      <%= render "devise/shared/links" %>
+    </div>
   </div>
 
-  <div class="field">
-    <%= f.label :password_confirmation %><br />
-    <%= f.password_field :password_confirmation, autocomplete: "new-password" %>
+  <!-- Dicas de segurança -->
+  <div class="mt-6 p-4 bg-timberwolf bg-opacity-20 rounded-lg border border-timberwolf border-opacity-30">
+    <h4 class="text-sm font-semibold text-eerie-black mb-2">💡 Dicas de segurança:</h4>
+    <ul class="text-xs text-black-olive space-y-1 list-disc list-inside">
+      <li>Use uma senha única para cada site</li>
+      <li>Combine letras, números e símbolos</li>
+      <li>Evite informações pessoais óbvias</li>
+    </ul>
   </div>
-
-  <div class="actions">
-    <%= f.submit "Sign up" %>
-  </div>
-<% end %>
-
-<%= render "devise/shared/links" %>
+</div>

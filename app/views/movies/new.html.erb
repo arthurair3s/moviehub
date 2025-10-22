@@ -1,6 +1,20 @@
 <!-- app/views/movies/new.html.erb -->
-<h1>Novo Filme</h1>
+<div class="max-w-3xl mx-auto">
+  <div class="mb-8">
+    <h1 class="text-3xl font-bold text-eerie-black mb-2 heading-vintage">Novo Filme</h1>
+    <p class="text-black-olive">Adicione um novo filme ao seu catálogo</p>
+  </div>
 
-<%= render "form", movie: @movie %>
+  <!-- Easter egg de rolo de filme -->
+  <div class="movie-easter-egg absolute right-8 top-20 opacity-5">
+    <svg class="w-16 h-16" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-4z"/>
+    </svg>
+  </div>
 
-<%= link_to "Voltar", movies_path, class: "btn btn-secondary" %>
+  <%= render "form", movie: @movie %>
+
+  <div class="mt-6 pt-6 border-t border-timberwolf">
+    <%= link_to "← Voltar para Catálogo", movies_path, class: "text-flame hover:text-eerie-black transition-colors duration-200 font-medium" %>
+  </div>
+</div>

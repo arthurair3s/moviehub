@@ -1,6 +1,6 @@
 <div class="mb-8">
-  <h1 class="text-3xl font-bold text-gray-900 mb-2">Catálogo de Filmes</h1>
-  <p class="text-gray-600">Descubra e compartilhe seus filmes favoritos</p>
+  <h1 class="text-3xl font-bold text-eerie-black mb-2 heading-vintage">Catálogo de Filmes</h1>
+  <p class="text-black-olive">Descubra e compartilhe seus filmes favoritos</p>
 </div>
 
 <!-- Search Bar -->
@@ -8,41 +8,49 @@
   <%= form_with url: search_movies_path, method: :get, class: "flex gap-4" do |form| %>
     <%= form.text_field :q, 
           placeholder: "Buscar filmes...", 
-          class: "flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" %>
-    <%= form.submit "Buscar", class: "bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-medium" %>
+          class: "flex-1 px-4 py-2 border border-timberwolf rounded-lg focus:ring-2 focus:ring-flame focus:border-transparent bg-floral-white text-eerie-black placeholder-black-olive" %>
+    <%= form.submit "Buscar", class: "btn-vintage cursor-pointer" %>
   <% end %>
 </div>
 
 <!-- Movies Grid -->
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
   <% @movies.each do |movie| %>
-    <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
-      <div class="p-6">
-        <h3 class="text-xl font-semibold text-gray-900 mb-2">
-          <%= link_to movie.title, movie, class: "hover:text-blue-600" %>
+    <div class="card-vintage group relative">
+      <!-- Easter egg de filme no hover -->
+      <div class="movie-easter-egg absolute inset-0 z-0 opacity-0 group-hover:opacity-5 transition-opacity duration-300">
+        <!-- Ícone sutil de filme -->
+        <svg class="w-full h-full" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-4z"/>
+        </svg>
+      </div>
+      
+      <div class="p-6 relative z-10">
+        <h3 class="text-xl font-semibold text-eerie-black mb-2">
+          <%= link_to movie.title, movie, class: "hover:text-flame transition-colors duration-200" %>
         </h3>
         
-        <div class="text-sm text-gray-600 mb-3">
-          <p><strong>Diretor:</strong> <%= movie.director %></p>
-          <p><strong>Ano:</strong> <%= movie.year %></p>
-          <p><strong>Duração:</strong> <%= movie.duration %> min</p>
+        <div class="text-sm text-black-olive mb-3 space-y-1">
+          <p><strong class="text-eerie-black">Diretor:</strong> <%= movie.director %></p>
+          <p><strong class="text-eerie-black">Ano:</strong> <%= movie.year %></p>
+          <p><strong class="text-eerie-black">Duração:</strong> <%= movie.duration %> min</p>
         </div>
 
         <% if movie.synopsis.present? %>
-          <p class="text-gray-700 text-sm mb-4 line-clamp-3"><%= movie.synopsis %></p>
+          <p class="text-eerie-black text-sm mb-4 line-clamp-3 leading-relaxed"><%= movie.synopsis %></p>
         <% end %>
 
-        <div class="flex justify-between items-center">
-          <span class="text-xs text-gray-500">
+        <div class="flex justify-between items-center pt-3 border-t border-timberwolf">
+          <span class="text-xs text-black-olive">
             Por <%= movie.user.display_name %>
           </span>
           
           <% if user_signed_in? && movie.user == current_user %>
-            <div class="flex space-x-2">
-              <%= link_to "Editar", edit_movie_path(movie), class: "text-blue-600 hover:text-blue-800 text-sm" %>
+            <div class="flex space-x-3">
+              <%= link_to "Editar", edit_movie_path(movie), class: "text-flame hover:text-eerie-black text-sm transition-colors duration-200" %>
               <%= link_to "Excluir", movie, 
                     data: { turbo_method: :delete, turbo_confirm: "Tem certeza?" }, 
-                    class: "text-red-600 hover:text-red-800 text-sm" %>
+                    class: "text-red-600 hover:text-red-800 text-sm transition-colors duration-200" %>
             </div>
           <% end %>
         </div>
@@ -59,15 +67,15 @@
 <!-- Empty State -->
 <% if @movies.empty? %>
   <div class="text-center py-12">
-    <div class="text-gray-400 mb-4">
+    <div class="text-timberwolf mb-4">
       <svg class="w-16 h-16 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"></path>
       </svg>
     </div>
-    <h3 class="text-lg font-medium text-gray-900 mb-2">Nenhum filme encontrado</h3>
-    <p class="text-gray-600 mb-4">Seja o primeiro a adicionar um filme ao catálogo!</p>
+    <h3 class="text-lg font-medium text-eerie-black mb-2">Nenhum filme encontrado</h3>
+    <p class="text-black-olive mb-4">Seja o primeiro a adicionar um filme ao catálogo!</p>
     <% if user_signed_in? %>
-      <%= link_to "Adicionar Primeiro Filme", new_movie_path, class: "bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-medium" %>
+      <%= link_to "Adicionar Primeiro Filme", new_movie_path, class: "btn-vintage" %>
     <% end %>
   </div>
 <% end %>

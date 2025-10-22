@@ -6,26 +6,33 @@
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    
+    <!-- CSS Personalizado -->
+    <%= stylesheet_link_tag "custom", "data-turbo-track": "reload" %>
+    
     <%= javascript_importmap_tags %>
     <script src="https://cdn.tailwindcss.com"></script>
   </head>
 
-  <body class="bg-gray-50 min-h-screen">
+  <body class="bg-floral-white min-h-screen relative">
+    <!-- Efeito de grão de filme (easter egg visual) -->
+    <div class="film-grain"></div>
+
     <!-- Header/Navbar -->
-    <nav class="bg-blue-600 text-white shadow-lg">
+    <nav class="nav-vintage">
       <div class="container mx-auto px-4">
         <div class="flex justify-between items-center py-4">
-          <%= link_to "MovieHub", root_path, class: "text-2xl font-bold" %>
+          <%= link_to "MovieHub", root_path, class: "text-2xl font-bold text-floral-white hover:text-floral-white" %>
           
           <div class="flex items-center space-x-4">
             <% if user_signed_in? %>
-              <span class="text-blue-100">Olá, <%= current_user.display_name %></span>
-              <%= link_to "Meus Filmes", movies_path, class: "hover:text-blue-200" %>
-              <%= link_to "Novo Filme", new_movie_path, class: "bg-blue-500 hover:bg-blue-400 px-4 py-2 rounded" %>
-              <%= link_to "Sair", destroy_user_session_path, data: { turbo_method: :delete }, class: "hover:text-blue-200" %>
+              <span class="text-timberwolf">Olá, <%= current_user.display_name %></span>
+              <%= link_to "Filmes", movies_path, class: "nav-link-vintage" %>
+              <%= link_to "Novo Filme", new_movie_path, class: "btn-vintage" %>
+              <%= link_to "Sair", destroy_user_session_path, data: { turbo_method: :delete }, class: "nav-link-vintage" %>
             <% else %>
-              <%= link_to "Entrar", new_user_session_path, class: "hover:text-blue-200" %>
-              <%= link_to "Cadastrar", new_user_registration_path, class: "bg-blue-500 hover:bg-blue-400 px-4 py-2 rounded" %>
+              <%= link_to "Entrar", new_user_session_path, class: "nav-link-vintage" %>
+              <%= link_to "Cadastrar", new_user_registration_path, class: "btn-vintage" %>
             <% end %>
           </div>
         </div>
@@ -51,9 +58,10 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-gray-800 text-white py-6 mt-12">
+    <footer class="bg-eerie-black text-floral-white py-6 mt-12 border-t-4 border-flame">
       <div class="container mx-auto px-4 text-center">
         <p>&copy; 2024 MovieHub - Sistema de Catálogo de Filmes</p>
+        <p class="text-timberwolf text-sm mt-2">Onde a nostalgia encontra o cinema</p>
       </div>
     </footer>
   </body>

@@ -1,42 +1,114 @@
 <!-- app/views/movies/_form.html.erb -->
-<%= form_with(model: movie, local: true) do |form| %>
-  <% if movie.errors.any? %>
-    <div class="alert alert-danger">
-      <h4><%= pluralize(movie.errors.count, "erro") %> impediram o salvamento:</h4>
-      <ul>
-        <% movie.errors.full_messages.each do |msg| %>
-          <li><%= msg %></li>
-        <% end %>
-      </ul>
+<div class="form-container-vintage">
+  <%= form_with(model: movie, local: true) do |form| %>
+    <% if movie.errors.any? %>
+      <div class="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
+        <h4 class="text-red-800 font-semibold mb-2">
+          <%= pluralize(movie.errors.count, "erro") %> impediram o salvamento:
+        </h4>
+        <ul class="text-red-700 list-disc list-inside space-y-1">
+          <% movie.errors.full_messages.each do |msg| %>
+            <li><%= msg %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="form-group-vintage">
+      <%= form.label :title, "Título do Filme", class: "form-label-vintage" %>
+      <%= form.text_field :title, class: "form-input-vintage", placeholder: "Ex: O Poderoso Chefão..." %>
+    </div>
+
+    <div class="form-group-vintage">
+      <%= form.label :director, "Diretor", class: "form-label-vintage" %>
+      <%= form.text_field :director, class: "form-input-vintage", placeholder: "Ex: Francis Ford Coppola" %>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="form-group-vintage">
+        <%= form.label :year, "Ano de Lançamento", class: "form-label-vintage" %>
+        <div class="relative">
+          <%= form.number_field :year, 
+                class: "form-input-vintage appearance-none year-input",
+                placeholder: "2024", 
+                min: 1888, 
+                max: Date.today.year,
+                step: 1 %>
+        </div> 
+      </div>
+
+      <div class="form-group-vintage">
+        <%= form.label :duration, "Duração (minutos)", class: "form-label-vintage" %>
+        <%= form.number_field :duration, class: "form-input-vintage", placeholder: "120", min: 1 %>
+      </div>
+    </div>
+
+    <div class="form-group-vintage">
+      <%= form.label :synopsis, "Sinopse", class: "form-label-vintage" %>
+      <%= form.text_area :synopsis, class: "form-textarea-vintage", placeholder: "Descreva a história do filme...", rows: 6 %>
+    </div>
+
+    <div class="flex items-center justify-between pt-6 mt-6 border-t border-timberwolf">
+      <%= link_to "Cancelar", movies_path, class: "text-black-olive hover:text-eerie-black transition-colors duration-200 font-medium px-4 py-2 rounded-lg border border-timberwolf hover:border-black-olive" %>
+      <%= form.submit movie.persisted? ? "🎬 Atualizar Filme" : "🎥 Adicionar Filme", class: "btn-vintage cursor-pointer text-lg px-6 py-3" %>
     </div>
   <% end %>
+</div>
 
-  <div class="field">
-    <%= form.label :title, "Título" %>
-    <%= form.text_field :title, class: "form-control" %>
-  </div>
+<script>
+// Controles de incremento/decremento para o ano
+document.addEventListener('DOMContentLoaded', function() {
+  // Função para os steppers de ano
+  function setupYearSteppers() {
+    document.querySelectorAll('.year-stepper-up').forEach(button => {
+      button.addEventListener('click', function() {
+        const input = this.closest('.relative').querySelector('.year-input');
+        const max = parseInt(input.max) || new Date().getFullYear();
+        const currentValue = parseInt(input.value) || max;
+        if (currentValue < max) {
+          input.value = currentValue + 1;
+          // Dispara eventos para atualizar qualquer listener
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+          input.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      });
+    });
 
-  <div class="field">
-    <%= form.label :director, "Diretor" %>
-    <%= form.text_field :director, class: "form-control" %>
-  </div>
+    document.querySelectorAll('.year-stepper-down').forEach(button => {
+      button.addEventListener('click', function() {
+        const input = this.closest('.relative').querySelector('.year-input');
+        const min = parseInt(input.min) || 1888;
+        const currentValue = parseInt(input.value) || min;
+        if (currentValue > min) {
+          input.value = currentValue - 1;
+          // Dispara eventos para atualizar qualquer listener
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+          input.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      });
+    });
 
-  <div class="field">
-    <%= form.label :year, "Ano" %>
-    <%= form.number_field :year, class: "form-control" %>
-  </div>
+    // Efeito visual adicional nos steppers
+    document.querySelectorAll('.year-stepper-up, .year-stepper-down').forEach(button => {
+      button.addEventListener('mousedown', function() {
+        this.style.transform = 'scale(0.95)';
+      });
+      
+      button.addEventListener('mouseup', function() {
+        this.style.transform = 'scale(1)';
+      });
+      
+      button.addEventListener('mouseleave', function() {
+        this.style.transform = 'scale(1)';
+      });
+    });
+  }
 
-  <div class="field">
-    <%= form.label :duration, "Duração (min)" %>
-    <%= form.number_field :duration, class: "form-control" %>
-  </div>
-
-  <div class="field">
-    <%= form.label :synopsis, "Sinopse" %>
-    <%= form.text_area :synopsis, class: "form-control" %>
-  </div>
-
-  <br>
-
-  <%= form.submit class: "btn btn-success" %>
-<% end %>
+  // Inicializa os steppers quando o DOM estiver pronto
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupYearSteppers);
+  } else {
+    setupYearSteppers();
+  }
+});
+</script>
