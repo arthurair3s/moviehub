@@ -1,3 +1,4 @@
+# app/models/movie.rb
 class Movie < ApplicationRecord
   # --- Associações ---
   belongs_to :user
@@ -8,7 +9,7 @@ class Movie < ApplicationRecord
   validates :director, presence: true
   validates :year, presence: true, numericality: {
     only_integer: true,
-    greater_than_or_equal_to: 1888, # primeiro filme da história
+    greater_than_or_equal_to: 1888,
     less_than_or_equal_to: Time.current.year
   }
   validates :duration, presence: true, numericality: { only_integer: true, greater_than: 0 }
@@ -16,6 +17,7 @@ class Movie < ApplicationRecord
 
   # --- Escopos (para organização e ordenação) ---
   scope :recent, -> { order(created_at: :desc) }
+  scope :oldest, -> { order(created_at: :asc) }
 
   # --- Paginação (Pagy) ---
   # handled in controller, ex: pagy(Movie.recent)

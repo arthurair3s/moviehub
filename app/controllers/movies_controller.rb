@@ -6,13 +6,12 @@ class MoviesController < ApplicationController
   include Pagy::Backend
 
   def index
-    # @pagy (o objeto de paginação)
-    # @movies (a coleção de filmes paginada)
-    @pagy, @movies = pagy(Movie.all, items: 6)
+    # CORRETO: Filmes ordenados do mais novo para o mais antigo
+    @pagy, @movies = pagy(Movie.recent, items: 6)
   end
 
   def show
-    @movie = Movie.find(params[:id]) # <-- Você precisa desta linha!
+    # Já está sendo feito pelo before_action :set_movie
   end
 
   def new
