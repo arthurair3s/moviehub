@@ -19,6 +19,9 @@ jobs:
           ruby-version: .ruby-version
           bundler-cache: true
 
+      - name: Grant execution permission to bin files
+        run: chmod +x bin/*
+
       - name: Scan for common Rails security vulnerabilities using static analysis
         run: bundle exec brakeman --no-pager
 
@@ -35,6 +38,9 @@ jobs:
           ruby-version: .ruby-version
           bundler-cache: true
 
+      - name: Grant execution permission to bin files
+        run: chmod +x bin/*
+
       - name: Scan for security vulnerabilities in JavaScript dependencies
         run: bundle exec importmap audit
 
@@ -49,6 +55,9 @@ jobs:
         with:
           ruby-version: .ruby-version
           bundler-cache: true
+
+      - name: Grant execution permission to bin files
+        run: chmod +x bin/*
 
       - name: Lint code for consistent style
         run: bundle exec rubocop -f github
