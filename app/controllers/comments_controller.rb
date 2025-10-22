@@ -5,11 +5,6 @@ class CommentsController < ApplicationController
   def create
     @comment = @movie.comments.build(comment_params)
 
-    # Debug: veja o que está sendo passado
-    puts "User signed in: #{user_signed_in?}"
-    puts "Comment params: #{comment_params}"
-    puts "Anonymous name: #{@comment.anonymous_name}"
-
     if user_signed_in?
       # Usuário logado - associa ao usuário atual
       @comment.user = current_user
@@ -28,7 +23,6 @@ class CommentsController < ApplicationController
     if @comment.save
       redirect_to @movie, notice: "Comentário publicado com sucesso."
     else
-      puts "Errors: #{@comment.errors.full_messages}" # Debug
       redirect_to @movie, alert: "Não foi possível publicar o comentário: #{@comment.errors.full_messages.join(', ')}"
     end
   end
@@ -55,11 +49,7 @@ class CommentsController < ApplicationController
   end
 
   def can_destroy_comment?(comment)
-    # Usuário logado pode apagar seus próprios comentários
-    return true if user_signed_in? && comment.user == current_user
-
-    # Qualquer um pode apagar comentários anônimos
-    return true if comment.anonymous?
+    return true if user_signed_in? && comment.user == current_user && !comment.anonymous?
 
     false
   end

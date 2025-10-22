@@ -97,8 +97,7 @@
           </div>
           <p class="text-eerie-black"><%= comment.content %></p>
           
-          <!-- Controles de exclusão -->
-          <% if (user_signed_in? && comment.user == current_user) || comment.anonymous? %>
+          <% if user_signed_in? && comment.user == current_user && !comment.anonymous? %>
             <div class="mt-2">
               <%= link_to "Excluir", movie_comment_path(@movie, comment), 
                     data: { turbo_method: :delete, turbo_confirm: "Excluir comentário?" }, 
@@ -107,11 +106,6 @@
           <% end %>
         </div>
       <% end %>
-
-      <% if @movie.comments.empty? %>
-        <p class="text-gray-500 text-center py-4">Nenhum comentário ainda. Seja o primeiro a comentar!</p>
-      <% end %>
-    </div>
 
       <% if @movie.comments.empty? %>
         <div class="text-center py-4">
