@@ -1,11 +1,18 @@
 <!-- Título dinâmico -->
 <div class="mb-8">
-  <% if params[:q].present? %>
+  <% if params[:q].present? || params[:year].present? || params[:director].present? || params[:category_id].present? %>
     <h1 class="text-3xl font-bold text-eerie-black mb-2 heading-vintage">
-      Resultados para: "<%= params[:q] %>"
+      <% if params[:q].present? %>
+        Resultados para: "<%= params[:q] %>"
+      <% else %>
+        Filmes Filtrados
+      <% end %>
     </h1>
     <p class="text-black-olive">
       <%= @movies.total_entries %> filme(s) encontrado(s)
+      <% if params[:year].present? || params[:director].present? || params[:category_id].present? %>
+        com os filtros aplicados
+      <% end %>
     </p>
   <% else %>
     <h1 class="text-3xl font-bold text-eerie-black mb-2 heading-vintage">Catálogo de Filmes</h1>
@@ -13,19 +20,84 @@
   <% end %>
 </div>
 
-<!-- Search Bar -->
-<div class="mb-8">
-  <%= form_with url: search_movies_path, method: :get, class: "flex gap-4", data: { turbo: false } do |form| %>
-    <%= form.text_field :q, 
-          value: params[:q], # Mantém o termo de busca após submit
-          placeholder: "Buscar filmes...", 
-          class: "flex-1 px-4 py-2 border border-timberwolf rounded-lg focus:ring-2 focus:ring-flame focus:border-transparent bg-floral-white text-eerie-black placeholder-black-olive" %>
-    <%= form.submit "Buscar", class: "btn-vintage cursor-pointer" %>
+<!-- Filtros e Busca Unificados -->
+<div class="mb-8 space-y-4">
+  <!-- Formulário Único para Busca e Filtros -->
+  <%= form_with url: root_path, method: :get, class: "space-y-4", data: { turbo: false } do |form| %>
     
-    <!-- Link para limpar busca -->
-    <% if params[:q].present? %>
-      <%= link_to "Limpar", root_path, class: "px-4 py-2 border border-timberwolf text-black-olive rounded-lg hover:bg-timberwolf hover:bg-opacity-20 transition-colors duration-200" %>
-    <% end %>
+    <!-- Barra de Busca -->
+    <div class="flex gap-4">
+      <%= form.text_field :q, 
+            value: params[:q],
+            placeholder: "Buscar por título, diretor ou ano...", 
+            class: "flex-1 px-4 py-2 border border-timberwolf rounded-lg focus:ring-2 focus:ring-flame focus:border-transparent bg-floral-white text-eerie-black placeholder-black-olive" %>
+      <%= form.submit "Buscar", class: "btn-vintage cursor-pointer" %>
+    </div>
+
+    <div class="mt-3 p-4 bg-floral-white rounded-lg border border-timberwolf">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Filtro de Ano -->
+        <div class="form-group-vintage">
+          <%= form.label :year, "Ano de Lançamento", class: "form-label-vintage" %>
+          <%= form.select :year, 
+                options_for_select([["Todos os anos", ""]] + @years.map { |y| [y, y] }, params[:year]),
+                {},
+                class: "form-input-vintage cursor-pointer" %>
+        </div>
+
+        <!-- Filtro de Diretor -->
+        <div class="form-group-vintage">
+          <%= form.label :director, "Diretor", class: "form-label-vintage" %>
+          <%= form.select :director, 
+                options_for_select([["Todos os diretores", ""]] + @directors.map { |d| [d, d] }, params[:director]),
+                {},
+                class: "form-input-vintage cursor-pointer" %>
+        </div>
+
+        <!-- Filtro de Categoria -->
+        <div class="form-group-vintage">
+          <%= form.label :category_id, "Categoria", class: "form-label-vintage" %>
+          <%= form.select :category_id, 
+                options_for_select([["Todas as categorias", ""]] + @categories.map { |c| [c.name, c.id] }, params[:category_id]),
+                {},
+                class: "form-input-vintage cursor-pointer" %>
+        </div>
+      </div>
+    </div>
+
+    <!-- Botões de Ação -->
+    <div class="flex gap-2">
+      <%= form.submit "Aplicar Busca e Filtros", class: "btn-vintage cursor-pointer flex-1" %>
+      <%= link_to "Limpar Tudo", root_path, class: "px-4 py-2 border border-timberwolf text-black-olive rounded-lg hover:bg-timberwolf hover:bg-opacity-20 transition-colors duration-200" %>
+    </div>
+  <% end %>
+
+  <!-- Filtros Ativos -->
+  <% if params[:year].present? || params[:director].present? || params[:category_id].present? %>
+    <div class="flex flex-wrap gap-2 items-center p-3 bg-timberwolf bg-opacity-10 rounded-lg border border-timberwolf">
+      <span class="text-sm text-black-olive">Filtros ativos:</span>
+      
+      <% safe_params = params.to_unsafe_h.to_h %>
+      
+      <% if params[:year].present? %>
+        <%= link_to root_path(safe_params.except('year', 'page')), class: "inline-flex items-center px-3 py-1 bg-flame text-floral-white rounded-full text-sm hover:bg-opacity-90 transition-colors" do %>
+          Ano: <%= params[:year] %> ×
+        <% end %>
+      <% end %>
+      
+      <% if params[:director].present? %>
+        <%= link_to root_path(safe_params.except('director', 'page')), class: "inline-flex items-center px-3 py-1 bg-flame text-floral-white rounded-full text-sm hover:bg-opacity-90 transition-colors" do %>
+          Diretor: <%= params[:director] %> ×
+        <% end %>
+      <% end %>
+      
+      <% if params[:category_id].present? %>
+        <% category = @categories.find { |c| c.id.to_s == params[:category_id] } %>
+        <%= link_to root_path(safe_params.except('category_id', 'page')), class: "inline-flex items-center px-3 py-1 bg-flame text-floral-white rounded-full text-sm hover:bg-opacity-90 transition-colors" do %>
+          Categoria: <%= category&.name %> ×
+        <% end %>
+      <% end %>
+    </div>
   <% end %>
 </div>
 
@@ -75,13 +147,16 @@
   <% end %>
 </div>
 
-<!-- Paginação simples e funcional -->
+<!-- Paginação -->
 <% if @movies.total_pages > 1 %>
   <div class="flex justify-center items-center space-x-4 mt-8">
+    <% safe_params = params.to_unsafe_h.to_h.except('page') %>
+    
     <!-- Botão Anterior -->
     <% if @movies.previous_page %>
-      <%= link_to '← Anterior', url_for(page: @movies.previous_page, q: params[:q]), 
-            class: "px-4 py-2 btn-vintage text-sm" %>
+      <%= link_to '← Anterior', root_path(safe_params.merge(page: @movies.previous_page)), 
+            class: "px-4 py-2 btn-vintage text-sm",
+            data: { turbo: false } %>
     <% else %>
       <span class="px-4 py-2 border border-timberwolf rounded-lg text-timberwolf opacity-50 cursor-not-allowed text-sm">← Anterior</span>
     <% end %>
@@ -94,8 +169,9 @@
     
     <!-- Botão Próxima -->
     <% if @movies.next_page %>
-      <%= link_to 'Próxima →', url_for(page: @movies.next_page, q: params[:q]), 
-            class: "px-4 py-2 btn-vintage text-sm" %>
+      <%= link_to 'Próxima →', root_path(safe_params.merge(page: @movies.next_page)), 
+            class: "px-4 py-2 btn-vintage text-sm",
+            data: { turbo: false } %>
     <% else %>
       <span class="px-4 py-2 border border-timberwolf rounded-lg text-timberwolf opacity-50 cursor-not-allowed text-sm">Próxima →</span>
     <% end %>

@@ -4,6 +4,7 @@ Rails.application.routes.draw do
 
   # Página inicial do sistema (catálogo de filmes)
   root "movies#index"
+  get "/movies", to: redirect("/")
 
   # Autenticação (gerenciada pelo Devise)
   devise_for :users, controllers: {
@@ -15,19 +16,15 @@ Rails.application.routes.draw do
   patch "profile", to: "users#update"
   put "profile", to: "users#update"
 
+  # ROTA DE BUSCA EXPLÍCITA
+  get "/movies/search", to: "movies#index"
+
   # Rotas de Filmes e Comentários (Aninhadas)
   resources :movies, except: [ :index ] do
-    # Rotas customizadas que agem em toda a coleção (/movies/search)
-    collection do
-      get :search      # movies#search
-    end
-
-    # Rotas customizadas que agem em um membro específico (/movies/:id/fetch_from_ai)
     member do
-      post :fetch_from_ai # movies#fetch_from_ai
+      post :fetch_from_ai
     end
 
-    # Comentários são aninhados nos filmes (para criar e deletar)
     resources :comments, only: [ :create, :destroy ]
   end
 end

@@ -1,31 +1,40 @@
 class MoviesController < ApplicationController
-  before_action :authenticate_user!, except: [ :index, :show, :search ]
+  before_action :authenticate_user!, except: [ :index, :show ]
   before_action :set_movie, only: [ :show, :edit, :update, :destroy ]
   before_action :authorize_movie!, only: [ :edit, :update, :destroy ]
 
   def index
-    # Filmes ordenados do mais novo para o mais antigo e apenas 6 por página
-    @movies = Movie.recent.paginate(page: params[:page], per_page: 6)
-  end
+    @movies = Movie.all
 
-  def search
-    query = params[:q]&.strip
+    # --- FILTROS ---
+    @movies = @movies.where(year: params[:year]) if params[:year].present?
+    @movies = @movies.where(director: params[:director]) if params[:director].present?
+    @movies = @movies.joins(:categories).where(categories: { id: params[:category_id] }) if params[:category_id].present?
 
-    movies = if query.present?
-      Movie.where(
+    # --- BUSCA ---
+    if params[:q].present?
+      query = params[:q].strip
+      @movies = @movies.where(
         "title ILIKE :q OR director ILIKE :q OR CAST(year AS TEXT) ILIKE :q",
         q: "%#{query}%"
       )
-    else
-      Movie.all
     end
 
-    @movies = movies.recent.paginate(page: params[:page], per_page: 6)
-    render :index
+    # --- ORDEM + PAGINAÇÃO ---
+    @movies = @movies.recent.paginate(page: params[:page], per_page: 6)
+
+    # --- DADOS AUXILIARES PARA O FRONT ---
+    @categories = Category.all.order(:name)
+    @years = Movie.distinct.order(year: :desc).pluck(:year)
+    @directors = Movie.distinct.order(:director).pluck(:director)
   end
 
   def show
     # Já está sendo feito pelo before_action :set_movie
+    # Rails.logger.info "=== SHOW ACTION CALLED ==="
+    Rails.logger.info "Params: #{params.inspect}"
+    Rails.logger.info "URL: #{request.url}"
+    Rails.logger.info "Referer: #{request.referer}"
   end
 
   def new
@@ -64,7 +73,7 @@ class MoviesController < ApplicationController
   end
 
   def movie_params
-    params.require(:movie).permit(:title, :synopsis, :year, :duration, :director)
+    params.require(:movie).permit(:title, :synopsis, :year, :duration, :director, category_ids: [])
   end
 
   def authorize_movie!
