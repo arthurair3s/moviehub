@@ -7,7 +7,6 @@
     <%= csp_meta_tag %>
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
     
-    <!-- CSS Personalizado -->
     <%= stylesheet_link_tag "custom", "data-turbo-track": "reload" %>
     
     <%= javascript_importmap_tags %>
@@ -15,10 +14,6 @@
   </head>
 
   <body class="bg-floral-white min-h-screen relative">
-    <!-- Efeito de grão de filme (easter egg visual) -->
-    <div class="film-grain"></div>
-
-    <!-- Header/Navbar -->
     <!-- Header/Navbar -->
     <nav class="nav-vintage">
       <div class="container mx-auto px-4">
@@ -26,7 +21,6 @@
           <!-- Logo à esquerda -->
           <%= link_to "MovieHub", root_path, class: "text-2xl font-bold text-floral-white hover:text-floral-white" %>
           
-          <!-- Menu do usuário e links à direita -->
           <div class="flex items-center space-x-4">
             <!-- Links principais (apenas em desktop) -->
             <div class="hidden md:flex items-center space-x-4">

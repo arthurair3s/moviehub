@@ -4,13 +4,6 @@
     <p class="text-black-olive">Acesse sua conta do MovieHub</p>
   </div>
 
-  <!-- Easter egg de bilhete de cinema -->
-  <div class="movie-easter-egg absolute right-8 top-20 opacity-5">
-    <svg class="w-16 h-16" fill="currentColor" viewBox="0 0 24 24">
-      <path d="M4.5 9c-.3 0-.5.2-.5.5v11c0 .3.2.5.5.5h12c.3 0 .5-.2.5-.5v-11c0-.3-.2-.5-.5-.5h-12zm12-6h-12c-1.1 0-2 .9-2 2v2h16v-2c0-1.1-.9-2-2-2zm-7 12h-2v-2h2v2zm0-4h-2v-2h2v2zm4 4h-2v-2h2v2zm0-4h-2v-2h2v2z"/>
-    </svg>
-  </div>
-
   <div class="form-container-vintage">
     <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
       <div class="form-group-vintage">

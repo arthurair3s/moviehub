@@ -1,4 +1,3 @@
-# app/models/movie.rb
 class Movie < ApplicationRecord
   # --- Associações ---
   belongs_to :user
@@ -18,7 +17,4 @@ class Movie < ApplicationRecord
   # --- Escopos (para organização e ordenação) ---
   scope :recent, -> { order(created_at: :desc) }
   scope :oldest, -> { order(created_at: :asc) }
-
-  # --- Paginação (Pagy) ---
-  # handled in controller, ex: pagy(Movie.recent)
 end

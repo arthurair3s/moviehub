@@ -2,11 +2,11 @@ class User < ApplicationRecord
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable
 
-  # Associations
+  # --- Associações ---
   has_many :movies, dependent: :nullify   # se user for apagado, mantém filmes (user_id = NULL)
   has_many :comments, dependent: :nullify
 
-  # Validations
+  # --- Validações ---
   validates :name, presence: true, length: { maximum: 100 }
   validates :email, presence: true, uniqueness: true
   validates :password, confirmation: true, allow_blank: true

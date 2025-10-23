@@ -4,13 +4,6 @@
     <p class="text-black-olive">Junte-se à nossa comunidade cinéfila</p>
   </div>
 
-  <!-- Easter egg de pipoca -->
-  <div class="movie-easter-egg absolute right-8 top-20 opacity-5">
-    <svg class="w-16 h-16" fill="currentColor" viewBox="0 0 24 24">
-      <path d="M19 7h-3l2-3h-2l-3 3h-2l3-3h-2L9 7H6l2-3H6L3 7H2l1 2h1v10h16V9h1l1-2h-3M5 9v10h14V9H5z"/>
-    </svg>
-  </div>
-
   <div class="form-container-vintage">
     <%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
       <%= render "devise/shared/error_messages", resource: resource %>

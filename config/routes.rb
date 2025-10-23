@@ -2,13 +2,10 @@ Rails.application.routes.draw do
   # Rotas de saúde
   get "up" => "rails/health#show", as: :rails_health_check
 
-  # 1. Página inicial do sistema (O catálogo de filmes)
+  # Página inicial do sistema (catálogo de filmes)
   root "movies#index"
 
-  # REMOVA ou COMENTE esta linha:
-  get "/movies", to: redirect("/")
-
-  # 2. Autenticação (gerenciada pelo Devise)
+  # Autenticação (gerenciada pelo Devise)
   devise_for :users, controllers: {
     registrations: "users/registrations"
   }
@@ -18,7 +15,7 @@ Rails.application.routes.draw do
   patch "profile", to: "users#update"
   put "profile", to: "users#update"
 
-  # 3. Rotas de Filmes e Comentários (Aninhadas)
+  # Rotas de Filmes e Comentários (Aninhadas)
   resources :movies, except: [ :index ] do
     # Rotas customizadas que agem em toda a coleção (/movies/search)
     collection do

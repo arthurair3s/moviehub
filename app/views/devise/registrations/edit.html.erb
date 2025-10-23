@@ -4,13 +4,6 @@
     <p class="text-black-olive">Atualize suas informações pessoais</p>
   </div>
 
-  <!-- Easter egg de claquete -->
-  <div class="movie-easter-egg absolute right-8 top-20 opacity-5">
-    <svg class="w-16 h-16" fill="currentColor" viewBox="0 0 24 24">
-      <path d="M18 9c0-1.1-.9-2-2-2s-2 .9-2 2 .9 2 2 2 2-.9 2-2zm-2-7c1.1 0 2 .9 2 2v2h4v12H4V6h4V4c0-1.1.9-2 2-2h4z"/>
-    </svg>
-  </div>
-
   <div class="form-container-vintage">
     <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
       <%= render "devise/shared/error_messages", resource: resource %>
