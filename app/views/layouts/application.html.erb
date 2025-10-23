@@ -19,20 +19,60 @@
     <div class="film-grain"></div>
 
     <!-- Header/Navbar -->
+    <!-- Header/Navbar -->
     <nav class="nav-vintage">
       <div class="container mx-auto px-4">
         <div class="flex justify-between items-center py-4">
+          <!-- Logo à esquerda -->
           <%= link_to "MovieHub", root_path, class: "text-2xl font-bold text-floral-white hover:text-floral-white" %>
           
+          <!-- Menu do usuário e links à direita -->
           <div class="flex items-center space-x-4">
-            <% if user_signed_in? %>
-              <span class="text-timberwolf">Olá, <%= current_user.display_name %></span>
-              <% if  !current_page?(root_path) %>
-                <%= link_to "Catálogo", root_path, class: "nav-link-vintage" %>
+            <!-- Links principais (apenas em desktop) -->
+            <div class="hidden md:flex items-center space-x-4">
+              <% if user_signed_in? %>
+                <% if !current_page?(root_path) %>
+                  <%= link_to "Catálogo", root_path, class: "nav-link-vintage" %>
+                <% end %>
+                <%= link_to "Adicionar Filme", new_movie_path, class: "nav-link-vintage" %>
               <% end %>
-              <%= link_to "Meu Perfil", edit_profile_path, class: "nav-link-vintage" %>
-              <%= link_to "Novo Filme", new_movie_path, class: "nav-link-vintage" %>
-              <%= link_to "Sair", destroy_user_session_path, data: { turbo_method: :delete }, class: "nav-link-vintage" %>
+            </div>
+            
+            <% if user_signed_in? %>
+              <span class="text-timberwolf hidden md:inline">Olá, <%= current_user.display_name %></span>
+              
+              <!-- Menu Dropdown do Usuário -->
+              <div class="relative group" data-controller="dropdown">
+                <!-- Botão do Avatar -->
+                <button class="flex items-center justify-center w-10 h-10 bg-flame text-floral-white rounded-full font-semibold hover:bg-opacity-90 transition-all duration-200 border-2 border-floral-white shadow-lg hover:scale-105 focus:outline-none focus:ring-2 focus:ring-flame focus:ring-opacity-50">
+                  <%= current_user.display_name[0].upcase %>
+                </button>
+                
+                <!-- Menu Dropdown -->
+                <div class="absolute right-0 top-12 w-48 bg-floral-white rounded-lg shadow-xl border border-timberwolf opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform group-hover:translate-y-0 translate-y-2 z-50">
+                  <!-- Cabeçalho do Menu -->
+                  <div class="p-3 border-b border-timberwolf bg-timberwolf bg-opacity-10">
+                    <p class="text-sm font-semibold text-eerie-black truncate"><%= current_user.display_name %></p>
+                    <p class="text-xs text-black-olive truncate"><%= current_user.email %></p>
+                  </div>
+                  
+                  <!-- Itens do Menu -->
+                  <div class="p-2">
+                    <%= link_to edit_profile_path, class: "flex items-center w-full px-3 py-2 text-sm text-eerie-black rounded-lg hover:bg-timberwolf hover:bg-opacity-20 transition-colors duration-150 group/menu-item" do %>
+                      <span class="mr-2">👤</span>
+                      Meu Perfil
+                    <% end %>
+                    
+                    <%= link_to destroy_user_session_path, 
+                          data: { turbo_method: :delete }, 
+                          class: "flex items-center w-full px-3 py-2 text-sm text-red-600 rounded-lg hover:bg-red-50 transition-colors duration-150 group/menu-item" do %>
+                      <span class="mr-2">🚪</span>
+                      Sair
+                    <% end %>
+                  </div>
+                </div>
+              </div>
+
             <% else %>
               <%= link_to "Entrar", new_user_session_path, class: "nav-link-vintage" %>
               <%= link_to "Cadastrar", new_user_registration_path, class: "btn-vintage" %>
@@ -67,5 +107,25 @@
         <p class="text-timberwolf text-sm mt-2">Onde a nostalgia encontra o cinema</p>
       </div>
     </footer>
+
+    <style>
+      /* Estilos para o dropdown */
+      .group:hover .group-hover\:visible {
+        visibility: visible;
+      }
+      
+      .group:hover .group-hover\:opacity-100 {
+        opacity: 1;
+      }
+      
+      .group:hover .group-hover\:translate-y-0 {
+        transform: translateY(0);
+      }
+      
+      /* Efeito de hover nos itens do menu */
+      .group\/menu-item:hover {
+        transform: translateX(2px);
+      }
+    </style>
   </body>
 </html>
