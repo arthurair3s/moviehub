@@ -134,7 +134,7 @@
       <!-- Ações -->
       <div class="flex flex-col sm:flex-row gap-3 mt-8 pt-6 border-t border-timberwolf">
         <%= f.submit "Salvar Alterações", class: "btn-vintage flex-1 cursor-pointer" %>
-        <%= link_to "Cancelar", movies_path, 
+        <%= link_to "Cancelar", root_path, 
               class: "px-4 py-3 text-center border border-timberwolf text-black-olive rounded-lg hover:bg-timberwolf hover:bg-opacity-20 transition-colors duration-200" %>
       </div>
     <% end %>
@@ -157,7 +157,7 @@
 
   <!-- Links Rápidos -->
   <div class="text-center mt-6 space-y-2">
-    <%= link_to "📚 Explorar Catálogo", movies_path, 
+    <%= link_to "📚 Explorar Catálogo", root_path, 
           class: "text-black-olive hover:text-eerie-black transition-colors duration-200 text-sm block" %>
   </div>
 </div>

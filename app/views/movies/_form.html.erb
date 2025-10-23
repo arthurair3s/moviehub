@@ -48,7 +48,7 @@
     </div>
 
     <div class="flex items-center justify-between pt-6 mt-6 border-t border-timberwolf">
-      <%= link_to "Cancelar", movies_path, class: "text-black-olive hover:text-eerie-black transition-colors duration-200 font-medium px-4 py-2 rounded-lg border border-timberwolf hover:border-black-olive" %>
+      <%= link_to "Cancelar", root_path, class: "text-black-olive hover:text-eerie-black transition-colors duration-200 font-medium px-4 py-2 rounded-lg border border-timberwolf hover:border-black-olive" %>
       <%= form.submit movie.persisted? ? "🎬 Atualizar Filme" : "🎥 Adicionar Filme", class: "btn-vintage cursor-pointer text-lg px-6 py-3" %>
     </div>
   <% end %>

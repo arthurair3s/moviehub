@@ -4,12 +4,9 @@ Rails.application.routes.draw do
 
   # Página inicial do sistema (catálogo de filmes)
   root "movies#index"
-  get "/movies", to: redirect("/")
 
   # Autenticação (gerenciada pelo Devise)
-  devise_for :users, controllers: {
-    registrations: "users/registrations"
-  }
+  devise_for :users
 
   # Rota customizada para edição de perfil
   get "profile", to: "users#edit", as: "edit_profile"
