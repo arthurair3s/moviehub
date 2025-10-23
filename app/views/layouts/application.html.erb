@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>Sistema de Filmes</title>
+    <title>MovieHub</title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
@@ -27,10 +27,11 @@
           <div class="flex items-center space-x-4">
             <% if user_signed_in? %>
               <span class="text-timberwolf">Olá, <%= current_user.display_name %></span>
-              <%= link_to "Meus Filmes", movies_path, class: "nav-link-vintage" %>
-              <!-- NOVO LINK PARA PERFIL -->
+              <% if  !current_page?(root_path) %>
+                <%= link_to "Catálogo", root_path, class: "nav-link-vintage" %>
+              <% end %>
               <%= link_to "Meu Perfil", edit_profile_path, class: "nav-link-vintage" %>
-              <%= link_to "Novo Filme", new_movie_path, class: "btn-vintage" %>
+              <%= link_to "Novo Filme", new_movie_path, class: "nav-link-vintage" %>
               <%= link_to "Sair", destroy_user_session_path, data: { turbo_method: :delete }, class: "nav-link-vintage" %>
             <% else %>
               <%= link_to "Entrar", new_user_session_path, class: "nav-link-vintage" %>
