@@ -128,6 +128,16 @@
           <p class="text-eerie-black text-sm mb-4 line-clamp-3 leading-relaxed"><strong>Sinopse: </strong><%= movie.synopsis %></p>
         <% end %>
 
+        <% if movie.categories.any? %>
+          <div class="flex flex-wrap gap-1 mb-4">
+            <% movie.categories.each do |category| %>
+               <span class="inline-block px-2 py-1 bg-timberwolf bg-opacity-30 text-black-olive text-xs rounded-full border border-timberwolf border-opacity-50 hover:bg-flame hover:text-floral-white transition-colors duration-200">
+                <%= category.name %>
+              </span>
+            <% end %>
+          </div>
+        <% end %>
+
         <div class="flex justify-between items-center pt-3 border-t border-timberwolf">
           <span class="text-xs text-black-olive">
             Por <%= movie.user.display_name %>

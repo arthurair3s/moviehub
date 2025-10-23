@@ -43,6 +43,198 @@
     </div>
 
     <div class="form-group-vintage">
+  <%= form.label :category_ids, "Categorias", class: "form-label-vintage" %>
+  
+  <div class="relative">
+    <button type="button" 
+            class="w-full form-input-vintage text-left pr-10 cursor-pointer dropdown-toggle hover:bg-gray-50 transition-colors duration-200">
+      <div class="flex justify-between items-center">
+        <span class="text-gray-700 truncate" id="categories-display">
+          <% if @movie.categories.any? %>
+            <%= @movie.categories.pluck(:name).join(', ') %>
+          <% else %>
+            Selecione as categorias...
+          <% end %>
+        </span>
+        <svg class="w-4 h-4 text-gray-500 transform transition-transform duration-200 flex-shrink-0 ml-2" 
+            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+        </svg>
+      </div>
+    </button>
+
+    <div class="absolute top-full left-0 right-0 mt-1 bg-white border border-gray-300 rounded-lg shadow-lg z-10 max-h-60 overflow-y-auto hidden dropdown-menu transition-all duration-200">
+      <div class="p-2 space-y-1">
+        <% Category.all.order(:name).each do |category| %>
+          <label class="block w-full category-label">
+            <%= form.check_box :category_ids, 
+                  { multiple: true, 
+                    checked: @movie.category_ids.include?(category.id),
+                    class: "hidden category-checkbox" }, 
+                  category.id, 
+                  nil %>
+            
+            <div class="w-full p-3 rounded-md border border-transparent cursor-pointer transition-all duration-200
+                        hover:bg-gray-50 hover:border-gray-200 category-option
+                        <%= 'bg-gray-100 border-gray-300 text-gray-900' if @movie.category_ids.include?(category.id) %>"
+                 data-category-id="<%= category.id %>">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-normal text-gray-700 category-name">
+                  <%= category.name %>
+                </span>
+                <% if @movie.category_ids.include?(category.id) %>
+                  <svg class="w-4 h-4 text-gray-700 check-icon" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                  </svg>
+                <% else %>
+                  <svg class="w-4 h-4 text-gray-700 check-icon hidden" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                  </svg>
+                <% end %>
+              </div>
+            </div>
+          </label>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <p class="text-sm text-black-olive mt-2">
+    🏷️ Selecione as categorias do filme
+  </p>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  initializeCategoryDropdown();
+});
+
+function initializeCategoryDropdown() {
+  const dropdownToggle = document.querySelector('.dropdown-toggle');
+  const dropdownMenu = document.querySelector('.dropdown-menu');
+  const categoryLabels = document.querySelectorAll('.category-label');
+  
+  let isOpen = false;
+
+  // Abrir/fechar dropdown
+  dropdownToggle.addEventListener('click', function(e) {
+    e.stopPropagation();
+    toggleDropdown();
+  });
+
+  // Fechar dropdown ao clicar fora
+  document.addEventListener('click', function(e) {
+    if (isOpen && !e.target.closest('.form-group-vintage')) {
+      closeDropdown();
+    }
+  });
+
+  // Prevenir fechamento ao clicar dentro do dropdown
+  dropdownMenu.addEventListener('click', function(e) {
+    e.stopPropagation();
+  });
+
+  // Evento para selecionar categorias - DELEGAÇÃO DE EVENTOS
+  dropdownMenu.addEventListener('click', function(e) {
+    const label = e.target.closest('.category-label');
+    if (label) {
+      const checkbox = label.querySelector('.category-checkbox');
+      const option = label.querySelector('.category-option');
+      const checkIcon = label.querySelector('.check-icon');
+      
+      // Alternar estado do checkbox
+      checkbox.checked = !checkbox.checked;
+      
+      // Atualizar visual
+      if (checkbox.checked) {
+        option.classList.add('bg-gray-100', 'border-gray-300', 'text-gray-900');
+        checkIcon.classList.remove('hidden');
+      } else {
+        option.classList.remove('bg-gray-100', 'border-gray-300', 'text-gray-900');
+        checkIcon.classList.add('hidden');
+      }
+      
+      // Atualizar texto do botão
+      updateButtonText();
+    }
+  });
+
+  function toggleDropdown() {
+    isOpen = !isOpen;
+    const svg = dropdownToggle.querySelector('svg');
+    
+    if (isOpen) {
+      dropdownMenu.classList.remove('hidden');
+      svg.classList.add('rotate-180');
+    } else {
+      dropdownMenu.classList.add('hidden');
+      svg.classList.remove('rotate-180');
+    }
+  }
+
+  function closeDropdown() {
+    isOpen = false;
+    dropdownMenu.classList.add('hidden');
+    const svg = dropdownToggle.querySelector('svg');
+    svg.classList.remove('rotate-180');
+  }
+
+  function updateButtonText() {
+    const selectedCategories = [];
+    
+    categoryLabels.forEach(label => {
+      const checkbox = label.querySelector('.category-checkbox');
+      const categoryName = label.querySelector('.category-name').textContent.trim();
+      
+      if (checkbox.checked) {
+        selectedCategories.push(categoryName);
+      }
+    });
+    
+    const displayElement = document.getElementById('categories-display');
+    
+    if (selectedCategories.length > 0) {
+      displayElement.textContent = selectedCategories.join(', ');
+    } else {
+      displayElement.textContent = 'Selecione as categorias...';
+    }
+  }
+
+  // Inicializar o texto do botão
+  updateButtonText();
+}
+
+// Compatibilidade com Turbo Rails
+document.addEventListener('turbo:load', initializeCategoryDropdown);
+document.addEventListener('turbo:render', initializeCategoryDropdown);
+</script>
+
+<style>
+.rotate-180 {
+  transform: rotate(180deg);
+}
+
+.category-option {
+  transition: all 0.2s ease-in-out;
+}
+
+.dropdown-menu {
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>
+    
+    <div class="form-group-vintage">
       <%= form.label :synopsis, "Sinopse", class: "form-label-vintage" %>
       <%= form.text_area :synopsis, class: "form-textarea-vintage", placeholder: "Descreva a história do filme...", rows: 6 %>
     </div>

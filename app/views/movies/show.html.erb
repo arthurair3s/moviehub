@@ -1,43 +1,54 @@
 <div class="max-w-4xl mx-auto">
   <!-- Movie Header -->
   <div class="card-vintage p-6 mb-6 relative overflow-hidden">
-
-    <div class="flex justify-between items-start mb-4 relative z-10">
-      <div>
-        <h1 class="text-3xl font-bold text-eerie-black mb-2 heading-vintage"><%= @movie.title %></h1>
-        <div class="flex flex-wrap gap-4 text-sm text-black-olive mb-4">
-          <span><strong class="text-eerie-black">Diretor:</strong> <%= @movie.director %></span>
-          <span><strong class="text-eerie-black">Ano:</strong> <%= @movie.year %></span>
-          <span><strong class="text-eerie-black">Duração:</strong> <%= @movie.duration %> minutos</span>
+      <!-- Conteúdo principal do card -->
+      <div class="flex justify-between items-start mb-4">
+        <div>
+          <h1 class="text-3xl font-bold text-eerie-black mb-2 heading-vintage"><%= @movie.title %></h1>
+          <div class="flex flex-wrap gap-4 text-sm text-black-olive mb-4">
+            <span><strong>Diretor:</strong> <%= @movie.director %></span>
+            <span><strong>Ano:</strong> <%= @movie.year %></span>
+            <span><strong>Duração:</strong> <%= @movie.duration %> minutos</span>
+          </div>
         </div>
+        
+        <% if user_signed_in? && @movie.user == current_user %>
+          <div class="flex space-x-2">
+            <%= link_to "Editar", edit_movie_path(@movie), class: "btn-vintage text-sm" %>
+            <%= link_to "Excluir", @movie, 
+                  data: { turbo_method: :delete, turbo_confirm: "Tem certeza que deseja excluir este filme?" }, 
+                  class: "bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded text-sm transition-colors duration-200" %>
+          </div>
+        <% end %>
       </div>
-      
-      <% if user_signed_in? && @movie.user == current_user %>
-        <div class="flex space-x-3">
-          <%= link_to "Editar", edit_movie_path(@movie), class: "btn-vintage text-sm px-4 py-2" %>
-          <%= link_to "Excluir", @movie, 
-                data: { turbo_method: :delete, turbo_confirm: "Tem certeza que deseja excluir este filme?" }, 
-                class: "bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded text-sm transition-colors duration-200" %>
+
+      <!-- Sinopse -->
+      <% if @movie.synopsis.present? %>
+        <div class="mb-6">
+          <h3 class="text-lg font-semibold text-eerie-black mb-2 border-b border-timberwolf pb-1">Sinopse</h3>
+          <p class="text-gray-700 leading-relaxed"><%= @movie.synopsis %></p>
         </div>
       <% end %>
-    </div>
 
-    <!-- Synopsis -->
-    <% if @movie.synopsis.present? %>
-      <div class="mb-4">
-        <h3 class="text-lg font-semibold text-eerie-black mb-2 border-b border-timberwolf pb-1">Sinopse</h3>
-        <p class="text-eerie-black leading-relaxed text-justify"><%= @movie.synopsis %></p>
+      <!-- Rodapé do card - Informações do usuário e categorias -->
+      <div class="text-sm text-black-olive border-t border-timberwolf pt-4">
+        <div class="flex justify-between items-center">
+          <!-- Informação do usuário à esquerda -->
+          <p>Adicionado por <strong class="text-eerie-black"><%= @movie.user.display_name %></strong></p>
+          
+          <!-- Categorias à direita -->
+          <% if @movie.categories.any? %>
+            <div class="flex flex-wrap gap-1 justify-end">
+              <% @movie.categories.each do |category| %>
+                <span class="inline-block px-2 py-1 bg-timberwolf bg-opacity-30 text-black-olive text-xs rounded-full border border-timberwolf border-opacity-50 hover:bg-flame hover:text-floral-white transition-colors duration-200">
+                  <%= category.name %>
+                </span>
+              <% end %>
+            </div>
+          <% end %>
+        </div>
       </div>
-    <% end %>
-
-    <div class="text-sm text-black-olive border-t border-timberwolf pt-4">
-      <p>Adicionado por <strong class="text-eerie-black"><%= @movie.user.display_name %></strong></p>
     </div>
-  </div>
-
-  <!-- Comments Section -->
-  <div class="card-vintage p-6">
-    <h3 class="text-xl font-semibold text-eerie-black mb-4 heading-vintage">Comentários</h3>
 
     <!-- Comment Form -->
     <% if user_signed_in? || !user_signed_in? %>
