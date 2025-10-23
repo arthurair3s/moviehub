@@ -64,7 +64,7 @@
   <div class="flex justify-center items-center space-x-4 mt-8">
     <!-- Botão Anterior -->
     <% if @movies.previous_page %>
-      <%= link_to '← Anterior', movies_path(page: @movies.previous_page), 
+      <%= link_to '← Anterior', root_path(page: @movies.previous_page), 
             class: "px-4 py-2 btn-vintage text-sm" %>
     <% else %>
       <span class="px-4 py-2 border border-timberwolf rounded-lg text-timberwolf opacity-50 cursor-not-allowed text-sm">← Anterior</span>
@@ -78,7 +78,7 @@
     
     <!-- Botão Próxima -->
     <% if @movies.next_page %>
-      <%= link_to 'Próxima →', movies_path(page: @movies.next_page), 
+      <%= link_to 'Próxima →', root_path(page: @movies.next_page), 
             class: "px-4 py-2 btn-vintage text-sm" %>
     <% else %>
       <span class="px-4 py-2 border border-timberwolf rounded-lg text-timberwolf opacity-50 cursor-not-allowed text-sm">Próxima →</span>

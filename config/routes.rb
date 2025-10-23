@@ -5,8 +5,8 @@ Rails.application.routes.draw do
   # 1. Página inicial do sistema (O catálogo de filmes)
   root "movies#index"
 
-  # OPÇÃO DE REDIRECIONAMENTO: Garante que /movies redirecione para /
-  get "/movies", to: redirect("/") # Descomente se quiser forçar o redirecionamento.
+  # REMOVA ou COMENTE esta linha:
+  get "/movies", to: redirect("/")
 
   # 2. Autenticação (gerenciada pelo Devise)
   devise_for :users, controllers: {
@@ -19,7 +19,6 @@ Rails.application.routes.draw do
   put "profile", to: "users#update"
 
   # 3. Rotas de Filmes e Comentários (Aninhadas)
-  # Usamos 'except: [:index]' para EVITAR a rota /movies, pois o catálogo já está no 'root'.
   resources :movies, except: [ :index ] do
     # Rotas customizadas que agem em toda a coleção (/movies/search)
     collection do
