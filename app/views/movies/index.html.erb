@@ -1,15 +1,31 @@
+<!-- Título dinâmico -->
 <div class="mb-8">
-  <h1 class="text-3xl font-bold text-eerie-black mb-2 heading-vintage">Catálogo de Filmes</h1>
-  <p class="text-black-olive">Descubra e compartilhe seus filmes favoritos</p>
+  <% if params[:q].present? %>
+    <h1 class="text-3xl font-bold text-eerie-black mb-2 heading-vintage">
+      Resultados para: "<%= params[:q] %>"
+    </h1>
+    <p class="text-black-olive">
+      <%= @movies.total_entries %> filme(s) encontrado(s)
+    </p>
+  <% else %>
+    <h1 class="text-3xl font-bold text-eerie-black mb-2 heading-vintage">Catálogo de Filmes</h1>
+    <p class="text-black-olive">Descubra e compartilhe seus filmes favoritos</p>
+  <% end %>
 </div>
 
 <!-- Search Bar -->
 <div class="mb-8">
-  <%= form_with url: search_movies_path, method: :get, class: "flex gap-4" do |form| %>
+  <%= form_with url: search_movies_path, method: :get, class: "flex gap-4", data: { turbo: false } do |form| %>
     <%= form.text_field :q, 
+          value: params[:q], # Mantém o termo de busca após submit
           placeholder: "Buscar filmes...", 
           class: "flex-1 px-4 py-2 border border-timberwolf rounded-lg focus:ring-2 focus:ring-flame focus:border-transparent bg-floral-white text-eerie-black placeholder-black-olive" %>
     <%= form.submit "Buscar", class: "btn-vintage cursor-pointer" %>
+    
+    <!-- Link para limpar busca -->
+    <% if params[:q].present? %>
+      <%= link_to "Limpar", root_path, class: "px-4 py-2 border border-timberwolf text-black-olive rounded-lg hover:bg-timberwolf hover:bg-opacity-20 transition-colors duration-200" %>
+    <% end %>
   <% end %>
 </div>
 
@@ -64,7 +80,7 @@
   <div class="flex justify-center items-center space-x-4 mt-8">
     <!-- Botão Anterior -->
     <% if @movies.previous_page %>
-      <%= link_to '← Anterior', root_path(page: @movies.previous_page), 
+      <%= link_to '← Anterior', url_for(page: @movies.previous_page, q: params[:q]), 
             class: "px-4 py-2 btn-vintage text-sm" %>
     <% else %>
       <span class="px-4 py-2 border border-timberwolf rounded-lg text-timberwolf opacity-50 cursor-not-allowed text-sm">← Anterior</span>
@@ -78,7 +94,7 @@
     
     <!-- Botão Próxima -->
     <% if @movies.next_page %>
-      <%= link_to 'Próxima →', root_path(page: @movies.next_page), 
+      <%= link_to 'Próxima →', url_for(page: @movies.next_page, q: params[:q]), 
             class: "px-4 py-2 btn-vintage text-sm" %>
     <% else %>
       <span class="px-4 py-2 border border-timberwolf rounded-lg text-timberwolf opacity-50 cursor-not-allowed text-sm">Próxima →</span>

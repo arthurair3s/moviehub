@@ -1,13 +1,27 @@
 class MoviesController < ApplicationController
-  before_action :authenticate_user!, except: [ :index, :show ]
+  before_action :authenticate_user!, except: [ :index, :show, :search ]
   before_action :set_movie, only: [ :show, :edit, :update, :destroy ]
   before_action :authorize_movie!, only: [ :edit, :update, :destroy ]
-
-  include Pagy::Backend
 
   def index
     # Filmes ordenados do mais novo para o mais antigo e apenas 6 por página
     @movies = Movie.recent.paginate(page: params[:page], per_page: 6)
+  end
+
+  def search
+    query = params[:q]&.strip
+
+    movies = if query.present?
+      Movie.where(
+        "title ILIKE :q OR director ILIKE :q OR CAST(year AS TEXT) ILIKE :q",
+        q: "%#{query}%"
+      )
+    else
+      Movie.all
+    end
+
+    @movies = movies.recent.paginate(page: params[:page], per_page: 6)
+    render :index
   end
 
   def show

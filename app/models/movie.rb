@@ -22,5 +22,10 @@ class Movie < ApplicationRecord
   # --- Escopos (para organização e ordenação) ---
   scope :recent, -> { order(created_at: :desc) }
   scope :oldest, -> { order(created_at: :asc) }
-  scope :recent, -> { order(created_at: :desc) }
+  scope :search, ->(query) {
+    where(
+      "title ILIKE :q OR director ILIKE :q OR CAST(year AS TEXT) ILIKE :q",
+      q: "%#{query}%"
+    ) if query.present?
+  }
 end
