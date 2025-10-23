@@ -1,0 +1,171 @@
+<!-- app/views/users/edit.html.erb -->
+<div class="max-w-md mx-auto">
+  <div class="mb-8 text-center">
+    <h1 class="text-3xl font-bold text-eerie-black mb-2 heading-vintage">Meu Perfil</h1>
+    <p class="text-black-olive">Gerencie suas informações</p>
+  </div>
+
+  <!-- Easter egg de perfil -->
+  <div class="movie-easter-egg absolute right-8 top-20 opacity-5">
+    <svg class="w-16 h-16" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+    </svg>
+  </div>
+
+  <style>
+    .field-disabled {
+      background-color: transparent !important;
+      border: 2px dashed #ccc5b9 !important;
+      color: #403d39 !important;
+      cursor: not-allowed !important;
+      opacity: 0.7;
+    }
+    
+    .field-disabled::placeholder {
+      color: #ccc5b9 !important;
+    }
+    
+    .field-disabled-label {
+      color: #403d39 !important;
+      opacity: 0.7;
+    }
+    
+    .locked-badge {
+      background-color: #ccc5b9;
+      color: #403d39;
+      font-size: 0.7rem;
+      padding: 0.25rem 0.5rem;
+      border-radius: 0.25rem;
+      font-weight: 500;
+    }
+  </style>
+
+  <div class="form-container-vintage">
+    <%= form_for(@user, url: profile_path, method: :patch) do |f| %>
+      <% if @user.errors.any? %>
+        <div class="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
+          <h4 class="text-red-800 font-semibold mb-2">
+            <%= pluralize(@user.errors.count, "erro") %> impediram a atualização:
+          </h4>
+          <ul class="text-red-700 list-disc list-inside space-y-1">
+            <% @user.errors.full_messages.each do |msg| %>
+              <li><%= msg %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <!-- Informações Básicas -->
+      <div class="mb-6">
+        <h3 class="text-lg font-semibold text-eerie-black mb-4 border-b border-timberwolf pb-2">Informações Pessoais</h3>
+        
+        <!-- Nome (bloqueado) -->
+        <div class="form-group-vintage">
+          <%= f.label :name, "Nome de exibição", class: "form-label-vintage field-disabled-label" %>
+          <div class="relative">
+            <%= f.text_field :name, 
+                  class: "form-input-vintage field-disabled", 
+                  readonly: true,
+                  disabled: true,
+                  placeholder: "Seu nome atual" %>
+            <div class="absolute right-3 top-1/2 transform -translate-y-1/2">
+              <span class="locked-badge">🔒 Bloqueado</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Email (bloqueado) -->
+        <div class="form-group-vintage">
+          <%= f.label :email, "Email", class: "form-label-vintage field-disabled-label" %>
+          <div class="relative">
+            <%= f.email_field :email, 
+                  class: "form-input-vintage field-disabled", 
+                  readonly: true,
+                  disabled: true,
+                  placeholder: "Seu email atual" %>
+            <div class="absolute right-3 top-1/2 transform -translate-y-1/2">
+              <span class="locked-badge">🔒 Bloqueado</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+     <!-- Alteração de Senha (Acordeão) -->
+      <div class="mb-6">
+        <details class="group">
+          <summary class="cursor-pointer list-none">
+            <div class="flex items-center justify-between p-3 bg-timberwolf bg-opacity-10 rounded-lg border border-timberwolf border-opacity-30 hover:bg-opacity-20 transition-colors">
+              <span class="font-medium text-eerie-black">🔐 Alterar Senha</span>
+              <span class="transform group-open:rotate-180 transition-transform">▼</span>
+            </div>
+          </summary>
+          
+          <div class="mt-3 space-y-4 p-3 bg-floral-white rounded-lg border border-timberwolf">
+            <div class="form-group-vintage">
+              <%= f.label :password, "Nova senha", class: "form-label-vintage" %>
+              <%= f.password_field :password, 
+                    class: "form-input-vintage", 
+                    placeholder: "Mínimo 6 caracteres" %>
+            </div>
+
+            <div class="form-group-vintage">
+              <%= f.label :password_confirmation, "Confirmar nova senha", class: "form-label-vintage" %>
+              <%= f.password_field :password_confirmation, 
+                    class: "form-input-vintage", 
+                    placeholder: "Digite a senha novamente" %>
+            </div>
+
+            <div class="form-group-vintage">
+              <%= f.label :current_password, "Senha atual*", class: "form-label-vintage" %>
+              <%= f.password_field :current_password, 
+                    class: "form-input-vintage", 
+                    placeholder: "Confirme com sua senha atual",
+                    required: true %>
+              <p class="text-sm text-black-olive mt-2">
+                🔒 Necessária para confirmar qualquer alteração
+              </p>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- Informação do usuário (apenas leitura) -->
+      <div class="bg-opacity-10 p-3 rounded-lg border border-timberwolf border-opacity-30">
+        <div class="text-sm">
+          <div class="flex justify-between items-center">
+            <span class="text-black-olive">Membro desde:</span>
+            <span class="font-medium text-eerie-black"><%= l(@user.created_at, format: :short) %></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ações -->
+      <div class="flex flex-col sm:flex-row gap-3 mt-8 pt-6 border-t border-timberwolf">
+        <%= f.submit "Salvar Alterações", class: "btn-vintage flex-1 cursor-pointer" %>
+        <%= link_to "Cancelar", movies_path, 
+              class: "px-4 py-3 text-center border border-timberwolf text-black-olive rounded-lg hover:bg-timberwolf hover:bg-opacity-20 transition-colors duration-200" %>
+      </div>
+    <% end %>
+  </div>
+
+  <!-- Estatísticas Rápidas -->
+  <div class="card-vintage p-6 mt-6 text-center">
+    <h3 class="text-lg font-semibold text-eerie-black mb-4">📊 No MovieHub</h3>
+    <div class="grid grid-cols-2 gap-4 text-sm">
+      <div class="text-center">
+        <div class="text-2xl font-bold text-flame"><%= current_user.movies.count %></div>
+        <div class="text-black-olive">Filmes</div>
+      </div>
+      <div class="text-center">
+        <div class="text-2xl font-bold text-flame"><%= current_user.comments.count %></div>
+        <div class="text-black-olive">Comentários</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Links Rápidos -->
+  <div class="text-center mt-6 space-y-2">
+    <%= link_to "📚 Explorar Catálogo", movies_path, 
+          class: "text-black-olive hover:text-eerie-black transition-colors duration-200 text-sm block" %>
+  </div>
+</div>

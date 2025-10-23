@@ -6,7 +6,14 @@ Rails.application.routes.draw do
   root "movies#index"
 
   # 2. Autenticação (gerenciada pelo Devise)
-  devise_for :users
+  devise_for :users, controllers: {
+    registrations: "users/registrations"
+    }
+
+    # Rota customizada para edição de perfil
+    get "profile", to: "users#edit", as: "edit_profile"
+    patch "profile", to: "users#update"
+    put "profile", to: "users#update"
 
   # 3. Rotas de Filmes e Comentários (Aninhadas)
   resources :movies do
