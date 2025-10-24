@@ -7,3 +7,49 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+
+# === CATEGORIAS PADRÃO ===
+# Criadas automaticamente em todos os ambientes.
+# São idempotentes — se já existirem, não serão duplicadas.
+
+categories = [
+  "Ação",
+  "Animação",
+  "Aventura",
+  "Comédia",
+  "Comédia Romântica",
+  "Documentário",
+  "Drama",
+  "Espionagem",
+  "Faroeste",
+  "Ficção Científica",
+  "Fantasia",
+  "Guerra",
+  "Musical",
+  "Policial",
+  "Romance",
+  "Terror",
+  "Suspense",
+  "Mistério",
+  "Filmes Históricos",
+  "Cinema de Catástrofe",
+  "Comédia Dramática",
+  "Filmes Épicos",
+  "Erótico",
+  "Dança"
+]
+
+# Em ambiente de desenvolvimento, opcionalmente limpar as categorias antigas
+if Rails.env.development?
+  puts "🧹 Limpando categorias existentes (ambiente: development)..."
+  Category.destroy_all
+end
+
+# Criar ou atualizar categorias
+categories.each do |name|
+  Category.find_or_create_by!(name: name)
+end
+
+puts "✅ Categorias padrão criadas/atualizadas com sucesso!"
+puts "→ Total de categorias no banco: #{Category.count}"
+puts "→ Categorias: #{Category.order(:name).pluck(:name).join(', ')}"
