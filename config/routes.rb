@@ -18,7 +18,7 @@ Rails.application.routes.draw do
 
   # Rotas de Filmes e Comentários (Aninhadas)
   resources :movies, except: [ :index ] do
-    member do
+    collection do
       post :fetch_from_ai
     end
 

@@ -7,6 +7,9 @@ gem "rails", "~> 8.0.3"
 gem "pg", "~> 1.1"                 # Banco PostgreSQL
 gem "puma", ">= 5.0"               # Servidor web
 
+# Carrega variáveis do arquivo .env automaticamente
+gem "dotenv-rails", groups: [ :development, :test ]
+
 # --- Frontend básico integrado ao Rails (necessário para views com Turbo) ---
 gem "importmap-rails"              # Gerencia JS sem Node
 gem "turbo-rails"                  # Atualizações dinâmicas
@@ -24,6 +27,8 @@ gem "will_paginate", "~> 4.0"
 
 # --- Uploads (opcional, para poster de filmes) ---
 gem "image_processing", "~> 1.2"   # Requerido se for usar ActiveStorage
+
+gem "ruby-openai", "~> 7.0"
 
 # --- Testes e qualidade ---
 group :development, :test do
@@ -45,5 +50,3 @@ gem "sprockets-rails"
 # --- Deploy (Render ou outro serviço cloud) ---
 gem "bootsnap", require: false     # Melhora inicialização
 gem "tzinfo-data", platforms: %i[ windows jruby ]
-
-gem "ruby-openai", "~> 7.0"

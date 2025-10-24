@@ -1,8 +1,13 @@
 class MoviesController < ApplicationController
+  require "openai"
+
   before_action :authenticate_user!, except: [ :index, :show ]
   before_action :set_movie, only: [ :show, :edit, :update, :destroy ]
   before_action :authorize_movie!, only: [ :edit, :update, :destroy ]
 
+  # -------------------------
+  # LISTAGEM E FILTROS
+  # -------------------------
   def index
     @movies = Movie.all
 
@@ -29,13 +34,10 @@ class MoviesController < ApplicationController
     @directors = Movie.distinct.order(:director).pluck(:director)
   end
 
-  def show
-    # Já está sendo feito pelo before_action :set_movie
-    # Rails.logger.info "=== SHOW ACTION CALLED ==="
-    Rails.logger.info "Params: #{params.inspect}"
-    Rails.logger.info "URL: #{request.url}"
-    Rails.logger.info "Referer: #{request.referer}"
-  end
+  # -------------------------
+  # CRUD PADRÃO
+  # -------------------------
+  def show; end
 
   def new
     @movie = current_user.movies.build
@@ -50,8 +52,7 @@ class MoviesController < ApplicationController
     end
   end
 
-  def edit
-  end
+  def edit; end
 
   def update
     if @movie.update(movie_params)
@@ -64,6 +65,63 @@ class MoviesController < ApplicationController
   def destroy
     @movie.destroy
     redirect_to movies_path, notice: "Filme removido."
+  end
+
+  # -------------------------
+  # INTEGRAÇÃO COM IA
+  # -------------------------
+  def fetch_from_ai
+    Rails.logger.info "Usando API key: #{ENV["OPENAI_API_KEY"][0..6]}..."
+
+    title = params[:title]
+
+    if title.blank?
+      return render json: { error: "O título não pode estar vazio." }, status: :bad_request
+    end
+
+    begin
+      client = OpenAI::Client.new(
+        access_token: ENV["OPENAI_API_KEY"]
+        # organization_id: ENV["OPENAI_ORG_ID"],
+        # project_id: ENV["OPENAI_PROJECT_ID"]
+      )
+
+      prompt = <<~PROMPT
+        Gere as informações de um filme chamado "#{title}".
+        Retorne os dados **no formato JSON** com os seguintes campos:
+        {
+          "sinopse": "descrição breve em português",
+          "ano": 2020,
+          "duracao": 120,
+          "diretor": "Nome do diretor"
+        }
+        Não adicione texto antes nem depois do JSON.
+      PROMPT
+
+      response = client.chat(
+        parameters: {
+          model: "gpt-4o-mini",
+          messages: [
+            { role: "system", content: "Você é um assistente especializado em filmes." },
+            { role: "user", content: prompt }
+          ],
+          temperature: 0.7
+        }
+      )
+
+      raw_text = response.dig("choices", 0, "message", "content")
+      movie_data = JSON.parse(raw_text) rescue nil
+
+      if movie_data.nil?
+        raise "A resposta da IA não pôde ser interpretada como JSON."
+      end
+
+      render json: movie_data, status: :ok
+    rescue => e
+      Rails.logger.error("Erro na integração com IA: #{e.message}")
+      render json: { error: "Erro ao buscar informações via IA: #{e.message}" },
+            status: :internal_server_error
+    end
   end
 
   private
