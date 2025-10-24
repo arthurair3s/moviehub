@@ -1,37 +1,14 @@
-# config/database.yml (CORRIGIDO)
-
 default: &default
   adapter: postgresql
   encoding: unicode
   pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
-  # Removidas as linhas fixas de username e password daqui!
-  # username: postgres
-  # password: postgres
 
 development:
   <<: *default
   database: blog_development
-  # Adicione as credenciais locais AQUI, se necessário, ou use o padrão do PostgreSQL.
   username: postgres
   password: postgres
 
-# ...
-
-# config/database.yml (PRODUCTION LIMPO)
 production:
-  primary: &primary_production
-    url: <%= ENV["DATABASE_URL"] %> # Isso resolve TUDO
-
-  # As configurações de cache e fila agora precisam de suas próprias URLs,
-  # se estiverem em bancos separados:
-  cache:
-    url: <%= ENV["CACHE_DATABASE_URL"] %>
-    migrations_paths: db/cache_migrate
-
-  queue:
-    url: <%= ENV["QUEUE_DATABASE_URL"] %>
-    migrations_paths: db/queue_migrate
-
-  cable:
-    url: <%= ENV["CABLE_DATABASE_URL"] %>
-    migrations_paths: db/cable_migrate
+  <<: *default
+  url: <%= ENV["DATABASE_URL"] %>
