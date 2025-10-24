@@ -5,6 +5,8 @@ class Movie < ApplicationRecord
   has_many :categories_movies, dependent: :destroy
   has_many :categories, through: :categories_movies
 
+  has_one_attached :poster
+
   # --- Validações ---
   validates :title, presence: true, length: { maximum: 255 }
   validates :director, presence: true

@@ -73,7 +73,7 @@ class MoviesController < ApplicationController
   end
 
   def movie_params
-    params.require(:movie).permit(:title, :synopsis, :year, :duration, :director, category_ids: [])
+    params.require(:movie).permit(:title, :synopsis, :year, :duration, :director, :poster, category_ids: [])
   end
 
   def authorize_movie!

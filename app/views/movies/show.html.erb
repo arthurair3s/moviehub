@@ -1,127 +1,144 @@
-<div class="max-w-4xl mx-auto">
-  <!-- Movie Header -->
-  <div class="card-vintage p-6 mb-6 relative overflow-hidden">
-      <!-- Conteúdo principal do card -->
-      <div class="flex justify-between items-start mb-4">
-        <div>
-          <h1 class="text-3xl font-bold text-eerie-black mb-2 heading-vintage"><%= @movie.title %></h1>
-          <div class="flex flex-wrap gap-4 text-sm text-black-olive mb-4">
-            <span><strong>Diretor:</strong> <%= @movie.director %></span>
-            <span><strong>Ano:</strong> <%= @movie.year %></span>
-            <span><strong>Duração:</strong> <%= @movie.duration %> minutos</span>
-          </div>
-        </div>
-        
-        <% if user_signed_in? && @movie.user == current_user %>
-          <div class="flex space-x-2">
-            <%= link_to "Editar", edit_movie_path(@movie), class: "btn-vintage text-sm" %>
-            <%= link_to "Excluir", @movie, 
-                  data: { turbo_method: :delete, turbo_confirm: "Tem certeza que deseja excluir este filme?" }, 
-                  class: "bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded text-sm transition-colors duration-200" %>
+<div class="max-w-7xl mx-auto">
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <!-- Card de Informações do Filme (2/3 da largura) -->
+    <div class="lg:col-span-2">
+      <div class="card-vintage p-6 relative overflow-hidden">
+        <!-- Banner do poster -->
+        <% if @movie.poster.attached? %>
+          <div class="mb-6 -mx-6 -mt-6 flex justify-center items-center bg-eerie-black bg-opacity-10 min-h-80">
+            <%= image_tag @movie.poster, class: "max-w-full max-h-96 object-contain" %>
           </div>
         <% end %>
-      </div>
 
-      <!-- Sinopse -->
-      <% if @movie.synopsis.present? %>
-        <div class="mb-6">
-          <h3 class="text-lg font-semibold text-eerie-black mb-2 border-b border-timberwolf pb-1">Sinopse</h3>
-          <p class="text-gray-700 leading-relaxed"><%= @movie.synopsis %></p>
-        </div>
-      <% end %>
-
-      <!-- Rodapé do card - Informações do usuário e categorias -->
-      <div class="text-sm text-black-olive border-t border-timberwolf pt-4">
-        <div class="flex justify-between items-center">
-          <!-- Informação do usuário à esquerda -->
-          <p>Adicionado por <strong class="text-eerie-black"><%= @movie.user.display_name %></strong></p>
+        <!-- Conteúdo principal do card -->
+        <div class="flex justify-between items-start mb-4">
+          <div>
+            <h1 class="text-3xl font-bold text-eerie-black mb-2 heading-vintage"><%= @movie.title %></h1>
+            <div class="flex flex-wrap gap-4 text-sm text-black-olive mb-4">
+              <span><strong>Diretor:</strong> <%= @movie.director %></span>
+              <span><strong>Ano:</strong> <%= @movie.year %></span>
+              <span><strong>Duração:</strong> <%= @movie.duration %> minutos</span>
+            </div>
+          </div>
           
-          <!-- Categorias à direita -->
-          <% if @movie.categories.any? %>
-            <div class="flex flex-wrap gap-1 justify-end">
-              <% @movie.categories.each do |category| %>
-                <span class="inline-block px-2 py-1 bg-timberwolf bg-opacity-30 text-black-olive text-xs rounded-full border border-timberwolf border-opacity-50 hover:bg-flame hover:text-floral-white transition-colors duration-200">
-                  <%= category.name %>
-                </span>
-              <% end %>
+          <% if user_signed_in? && @movie.user == current_user %>
+            <div class="flex space-x-2">
+              <%= link_to "Editar", edit_movie_path(@movie), class: "btn-vintage text-sm" %>
+              <%= link_to "Excluir", @movie, 
+                    data: { turbo_method: :delete, turbo_confirm: "Tem certeza que deseja excluir este filme?" }, 
+                    class: "bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded text-sm transition-colors duration-200" %>
             </div>
           <% end %>
+        </div>
+
+        <!-- Sinopse -->
+        <% if @movie.synopsis.present? %>
+          <div class="mb-6">
+            <h3 class="text-lg font-semibold text-eerie-black mb-2 border-b border-timberwolf pb-1">Sinopse</h3>
+            <p class="text-gray-700 leading-relaxed"><%= @movie.synopsis %></p>
+          </div>
+        <% end %>
+
+        <!-- Rodapé do card - Informações do usuário e categorias -->
+        <div class="text-sm text-black-olive border-t border-timberwolf pt-4">
+          <div class="flex justify-between items-center">
+            <!-- Informação do usuário à esquerda -->
+            <p>Adicionado por <strong class="text-eerie-black"><%= @movie.user.display_name %></strong></p>
+            
+            <!-- Categorias à direita -->
+            <% if @movie.categories.any? %>
+              <div class="flex flex-wrap gap-1 justify-end">
+                <% @movie.categories.each do |category| %>
+                  <span class="inline-block px-2 py-1 bg-timberwolf bg-opacity-30 text-black-olive text-xs rounded-full border border-timberwolf border-opacity-50 hover:bg-flame hover:text-floral-white transition-colors duration-200">
+                    <%= category.name %>
+                  </span>
+                <% end %>
+              </div>
+            <% end %>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- Comment Form -->
-    <% if user_signed_in? || !user_signed_in? %>
-      <%= form_with model: [@movie, Comment.new], class: "mb-6" do |form| %>
-        <% if !user_signed_in? %>
-          <div class="form-group-vintage mb-3">
-            <%= form.label :anonymous_name, "Seu nome", class: "form-label-vintage" %>
-            <%= form.text_field :anonymous_name, 
-                  class: "form-input-vintage",
-                  placeholder: "Como quer ser chamado...",
-                  maxlength: 50 %>
-            <p class="text-xs text-black-olive mt-1">
-              🔓 Comentando como visitante
-            </p>
-          </div>
+    <!-- Card de Comentários (1/3 da largura) -->
+    <div class="lg:col-span-1">
+      <div class="card-vintage p-6">
+        <h3 class="text-xl font-semibold text-eerie-black mb-4 heading-vintage">Comentários</h3>
+
+        <!-- Comment Form -->
+        <% if user_signed_in? || !user_signed_in? %>
+          <%= form_with model: [@movie, Comment.new], class: "mb-6" do |form| %>
+            <% if !user_signed_in? %>
+              <div class="form-group-vintage mb-3">
+                <%= form.label :anonymous_name, "Seu nome", class: "form-label-vintage" %>
+                <%= form.text_field :anonymous_name, 
+                      class: "form-input-vintage",
+                      placeholder: "Como quer ser chamado...",
+                      maxlength: 50 %>
+                <p class="text-xs text-black-olive mt-1">
+                  🔓 Comentando como visitante
+                </p>
+              </div>
+            <% else %>
+              <p class="text-sm text-black-olive mb-3">
+                Comentando como <strong class="text-eerie-black"><%= current_user.display_name %></strong>
+              </p>
+            <% end %>
+
+            <div class="mb-3">
+              <%= form.text_area :content, 
+                    rows: 3,
+                    placeholder: "Deixe seu comentário...", 
+                    class: "form-textarea-vintage w-full",
+                    maxlength: 1000 %>
+            </div>
+            <%= form.submit "Comentar", class: "btn-vintage cursor-pointer w-full" %>
+          <% end %>
         <% else %>
-          <p class="text-sm text-black-olive mb-3">
-            Comentando como <strong class="text-eerie-black"><%= current_user.display_name %></strong>
+          <p class="text-gray-600 mb-4 text-sm">
+            <%= link_to "Faça login", new_user_session_path, class: "text-flame hover:text-eerie-black transition-colors duration-200" %> para comentar.
           </p>
         <% end %>
 
-        <div class="mb-3">
-          <%= form.text_area :content, 
-                rows: 3,
-                placeholder: "Deixe seu comentário...", 
-                class: "form-textarea-vintage w-full",
-                maxlength: 1000 %>
-        </div>
-        <%= form.submit "Comentar", class: "btn-vintage cursor-pointer" %>
-      <% end %>
-    <% else %>
-      <p class="text-gray-600 mb-4">
-        <%= link_to "Faça login", new_user_session_path, class: "text-flame hover:text-eerie-black transition-colors duration-200" %> para comentar.
-      </p>
-    <% end %>
-
-    <!-- Comments List -->
-    <div class="space-y-4">
-      <% @movie.comments.recent.each do |comment| %>
-        <div class="border-b border-timberwolf pb-4 last:border-b-0 group">
-          <div class="flex justify-between items-start mb-2">
-            <span class="font-medium text-eerie-black flex items-center">
-              <%= comment.author_name %>
-              <% if comment.anonymous? %>
-                <span class="text-xs text-black-olive ml-2 bg-timberwolf bg-opacity-20 px-2 py-1 rounded">Visitante</span>
+        <!-- Comments List -->
+        <div class="space-y-4 max-h-96 overflow-y-auto">
+          <% @movie.comments.recent.each do |comment| %>
+            <div class="border-b border-timberwolf pb-4 last:border-b-0 group">
+              <div class="flex justify-between items-start mb-2">
+                <span class="font-medium text-eerie-black flex items-center text-sm">
+                  <%= comment.author_name %>
+                  <% if comment.anonymous? %>
+                    <span class="text-xs text-black-olive ml-2 bg-timberwolf bg-opacity-20 px-2 py-1 rounded">Visitante</span>
+                  <% end %>
+                </span>
+                <span class="text-xs text-black-olive">
+                  <%= time_ago_in_words(comment.created_at) %> atrás
+                </span>
+              </div>
+              <p class="text-eerie-black text-sm"><%= comment.content %></p>
+              
+              <% if user_signed_in? && comment.user == current_user && !comment.anonymous? %>
+                <div class="mt-2">
+                  <%= link_to "Excluir", movie_comment_path(@movie, comment), 
+                        data: { turbo_method: :delete, turbo_confirm: "Excluir comentário?" }, 
+                        class: "text-red-600 hover:text-red-800 text-xs transition-colors duration-200" %>
+                </div>
               <% end %>
-            </span>
-            <span class="text-sm text-black-olive">
-              <%= time_ago_in_words(comment.created_at) %> atrás
-            </span>
-          </div>
-          <p class="text-eerie-black"><%= comment.content %></p>
-          
-          <% if user_signed_in? && comment.user == current_user && !comment.anonymous? %>
-            <div class="mt-2">
-              <%= link_to "Excluir", movie_comment_path(@movie, comment), 
-                    data: { turbo_method: :delete, turbo_confirm: "Excluir comentário?" }, 
-                    class: "text-red-600 hover:text-red-800 text-sm transition-colors duration-200" %>
+            </div>
+          <% end %>
+
+          <% if @movie.comments.empty? %>
+            <div class="text-center py-4">
+              <div class="text-timberwolf mb-2">
+                <svg class="w-8 h-8 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                </svg>
+              </div>
+              <p class="text-black-olive text-sm">Nenhum comentário ainda.</p>
             </div>
           <% end %>
         </div>
-      <% end %>
-
-      <% if @movie.comments.empty? %>
-        <div class="text-center py-4">
-          <div class="text-timberwolf mb-2">
-            <svg class="w-12 h-12 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
-            </svg>
-          </div>
-          <p class="text-black-olive">Nenhum comentário ainda. Seja o primeiro a comentar!</p>
-        </div>
-      <% end %>
+      </div>
     </div>
   </div>
 </div>
