@@ -1,15 +1,23 @@
 class ApplicationController < ActionController::Base
-  include Pundit::Authorization if defined?(Pundit)
-  include Pagy::Backend
+  before_action :set_locale
 
-  before_action :configure_permitted_parameters, if: :devise_controller?
+  private
 
-  protected
+  def set_locale
+    I18n.locale =
+      params[:locale].presence ||
+      extract_locale_from_header ||
+      I18n.default_locale
+  end
 
-  def configure_permitted_parameters
-    # Para sign_up
-    devise_parameter_sanitizer.permit(:sign_up, keys: [ :name ])
-    # Para update do account (editar perfil)
-    devise_parameter_sanitizer.permit(:account_update, keys: [ :name ])
+  def extract_locale_from_header
+    request.env["HTTP_ACCEPT_LANGUAGE"]
+      &.scan(/[a-zA-Z-]+/)
+      &.map { |l| l.downcase.tr("_", "-") }
+      &.find { |l| I18n.available_locales.map(&:to_s).include?(l) }
+  end
+
+  def default_url_options
+    { locale: I18n.locale == I18n.default_locale ? nil : I18n.locale }
   end
 end

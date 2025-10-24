@@ -7,6 +7,8 @@ gem "rails", "~> 8.0.3"
 gem "pg", "~> 1.1"                 # Banco PostgreSQL
 gem "puma", ">= 5.0"               # Servidor web
 
+gem "rails-i18n"
+
 # Carrega variáveis do arquivo .env automaticamente
 gem "dotenv-rails", groups: [ :development, :test ]
 
