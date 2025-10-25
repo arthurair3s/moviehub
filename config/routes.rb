@@ -25,9 +25,5 @@ Rails.application.routes.draw do
 
       resources :comments, only: [ :create, :destroy ]
     end
-
-    if Rails.env.production?
-      get "/admin/fix_duplicates", to: "admin#fix_duplicates"
-    end
   end
 end
