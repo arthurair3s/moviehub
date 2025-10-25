@@ -5,18 +5,12 @@ class MoviesController < ApplicationController
   before_action :set_movie, only: [ :show, :edit, :update, :destroy ]
   before_action :authorize_movie!, only: [ :edit, :update, :destroy ]
 
-  # -------------------------
-  # LISTAGEM E FILTROS
-  # -------------------------
   def index
     @movies = Movie.all
-
-    # --- FILTROS ---
     @movies = @movies.where(year: params[:year]) if params[:year].present?
     @movies = @movies.where(director: params[:director]) if params[:director].present?
     @movies = @movies.joins(:categories).where(categories: { id: params[:category_id] }) if params[:category_id].present?
 
-    # --- BUSCA ---
     if params[:q].present?
       query = params[:q].strip
       @movies = @movies.where(
@@ -25,18 +19,12 @@ class MoviesController < ApplicationController
       )
     end
 
-    # --- ORDEM + PAGINAÇÃO ---
     @movies = @movies.recent.paginate(page: params[:page], per_page: 6)
-
-    # --- DADOS AUXILIARES PARA O FRONT ---
     @categories = Category.all.order(:name)
     @years = Movie.distinct.order(year: :desc).pluck(:year)
     @directors = Movie.distinct.order(:director).pluck(:director)
   end
 
-  # -------------------------
-  # CRUD PADRÃO
-  # -------------------------
   def show; end
 
   def new
@@ -46,7 +34,7 @@ class MoviesController < ApplicationController
   def create
     @movie = current_user.movies.build(movie_params)
     if @movie.save
-      redirect_to @movie, notice: "Filme cadastrado com sucesso!"
+      redirect_to @movie, notice: t("controllers.movies.created_success")
     else
       render :new, status: :unprocessable_entity
     end
@@ -56,7 +44,7 @@ class MoviesController < ApplicationController
 
   def update
     if @movie.update(movie_params)
-      redirect_to @movie, notice: "Filme atualizado!"
+      redirect_to @movie, notice: t("controllers.movies.updated_success")
     else
       render :edit, status: :unprocessable_entity
     end
@@ -64,27 +52,18 @@ class MoviesController < ApplicationController
 
   def destroy
     @movie.destroy
-    redirect_to movies_path, notice: "Filme removido."
+    redirect_to movies_path, notice: t("controllers.movies.deleted_success")
   end
 
-  # -------------------------
-  # INTEGRAÇÃO COM IA
-  # -------------------------
   def fetch_from_ai
-    Rails.logger.info "Usando API key: #{ENV["OPENAI_API_KEY"][0..6]}..."
-
     title = params[:title]
 
     if title.blank?
-      return render json: { error: "O título não pode estar vazio." }, status: :bad_request
+      return render json: { error: t("controllers.movies.ai.title_blank") }, status: :bad_request
     end
 
     begin
-      client = OpenAI::Client.new(
-        access_token: ENV["OPENAI_API_KEY"]
-        # organization_id: ENV["OPENAI_ORG_ID"],
-        # project_id: ENV["OPENAI_PROJECT_ID"]
-      )
+      client = OpenAI::Client.new(access_token: ENV["OPENAI_API_KEY"])
 
       prompt = <<~PROMPT
         Gere as informações de um filme chamado "#{title}".
@@ -113,14 +92,14 @@ class MoviesController < ApplicationController
       movie_data = JSON.parse(raw_text) rescue nil
 
       if movie_data.nil?
-        raise "A resposta da IA não pôde ser interpretada como JSON."
+        raise t("controllers.movies.ai.invalid_json")
       end
 
       render json: movie_data, status: :ok
     rescue => e
       Rails.logger.error("Erro na integração com IA: #{e.message}")
-      render json: { error: "Erro ao buscar informações via IA: #{e.message}" },
-            status: :internal_server_error
+      render json: { error: t("controllers.movies.ai.error", message: e.message) },
+             status: :internal_server_error
     end
   end
 
@@ -136,7 +115,7 @@ class MoviesController < ApplicationController
 
   def authorize_movie!
     unless @movie.user == current_user
-      redirect_to movies_path, alert: "Você não tem permissão para isso."
+      redirect_to movies_path, alert: t("controllers.movies.unauthorized")
     end
   end
 end

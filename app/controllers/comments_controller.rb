@@ -5,24 +5,21 @@ class CommentsController < ApplicationController
     @comment = @movie.comments.build(comment_params)
 
     if user_signed_in?
-      # Usuário logado - associa ao usuário atual
       @comment.user = current_user
-      @comment.anonymous_name = nil  # Limpa o nome anônimo se existir
+      @comment.anonymous_name = nil
     else
-      # Usuário anônimo - garante que user_id seja nil
       @comment.user = nil
 
-      # Validação do nome anônimo
       if @comment.anonymous_name.blank?
-        redirect_to @movie, alert: "Por favor, informe um nome para comentar."
+        redirect_to @movie, alert: t("controllers.comments.name_required")
         return
       end
     end
 
     if @comment.save
-      redirect_to @movie, notice: "Comentário publicado com sucesso."
+      redirect_to @movie, notice: t("controllers.comments.created_success")
     else
-      redirect_to @movie, alert: "Não foi possível publicar o comentário: #{@comment.errors.full_messages.join(', ')}"
+      redirect_to @movie, alert: t("controllers.comments.created_error", errors: @comment.errors.full_messages.join(", "))
     end
   end
 
@@ -31,9 +28,9 @@ class CommentsController < ApplicationController
 
     if can_destroy_comment?(@comment)
       @comment.destroy
-      redirect_to @movie, notice: "Comentário removido com sucesso."
+      redirect_to @movie, notice: t("controllers.comments.deleted_success")
     else
-      redirect_to @movie, alert: "Você não pode apagar este comentário."
+      redirect_to @movie, alert: t("controllers.comments.delete_forbidden")
     end
   end
 
@@ -48,8 +45,6 @@ class CommentsController < ApplicationController
   end
 
   def can_destroy_comment?(comment)
-    return true if user_signed_in? && comment.user == current_user && !comment.anonymous?
-
-    false
+    user_signed_in? && comment.user == current_user && !comment.anonymous?
   end
 end

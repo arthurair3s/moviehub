@@ -1,4 +1,3 @@
-# app/controllers/users_controller.rb
 class UsersController < ApplicationController
   before_action :authenticate_user!
 
@@ -10,8 +9,8 @@ class UsersController < ApplicationController
     @user = current_user
 
     if @user.update_with_password(user_params)
-      bypass_sign_in(@user) # Mantém o usuário logado após a atualização
-      redirect_to edit_profile_path, notice: "Perfil atualizado com sucesso!"
+      bypass_sign_in(@user)
+      redirect_to edit_profile_path, notice: t("controllers.users.updated_success")
     else
       render :edit, status: :unprocessable_entity
     end

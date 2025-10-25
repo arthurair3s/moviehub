@@ -1,5 +1,25 @@
 pt-BR:
-  pt-BR:
+  controllers:
+    comments:
+      name_required: 'Por favor, informe um nome para comentar.'
+      created_success: 'Comentário publicado com sucesso.'
+      created_error: 'Não foi possível publicar o comentário: %{errors}'
+      deleted_success: 'Comentário removido com sucesso.'
+      delete_forbidden: 'Você não pode apagar este comentário.'
+
+    movies:
+      created_success: 'Filme cadastrado com sucesso!'
+      updated_success: 'Filme atualizado!'
+      deleted_success: 'Filme removido.'
+      unauthorized: 'Você não tem permissão para isso.'
+      ai:
+        title_blank: 'O título não pode estar vazio.'
+        invalid_json: 'A resposta da IA não pôde ser interpretada como JSON.'
+        error: 'Erro ao buscar informações via IA: %{message}'
+
+    users:
+      updated_success: 'Perfil atualizado com sucesso!'
+
   layouts:
     application:
       brand: 'MovieHub'

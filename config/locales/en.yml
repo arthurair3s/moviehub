@@ -1,4 +1,25 @@
 en:
+  controllers:
+    comments:
+      name_required: 'Please provide a name to comment.'
+      created_success: 'Comment posted successfully.'
+      created_error: 'Failed to post comment: %{errors}'
+      deleted_success: 'Comment deleted successfully.'
+      delete_forbidden: 'You cannot delete this comment.'
+
+    movies:
+      created_success: 'Movie successfully added!'
+      updated_success: 'Movie updated!'
+      deleted_success: 'Movie deleted.'
+      unauthorized: 'You are not authorized to perform this action.'
+      ai:
+        title_blank: 'Title cannot be blank.'
+        invalid_json: 'AI response could not be parsed as JSON.'
+        error: 'Error fetching data from AI: %{message}'
+
+    users:
+      updated_success: 'Profile updated successfully!'
+
   layouts:
     application:
       brand: 'MovieHub'
