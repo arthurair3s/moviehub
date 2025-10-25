@@ -9,16 +9,9 @@ class MoviesController < ApplicationController
     @movies = @movies.where(year: params[:year]) if params[:year].present?
     @movies = @movies.where(director: params[:director]) if params[:director].present?
     @movies = @movies.joins(:categories).where(categories: { id: params[:category_id] }) if params[:category_id].present?
-
-    if params[:q].present?
-      query = params[:q].strip
-      @movies = @movies.where(
-        "title ILIKE :q OR director ILIKE :q OR CAST(year AS TEXT) ILIKE :q",
-        q: "%#{query}%"
-      )
-    end
-
+    @movies = @movies.search(params[:q], I18n.locale.to_s)
     @movies = @movies.recent.paginate(page: params[:page], per_page: 6)
+
     @categories = Category.order(:name)
     @years = Movie.distinct.order(year: :desc).pluck(:year)
     @directors = Movie.distinct.order(:director).pluck(:director)

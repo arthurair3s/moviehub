@@ -22,6 +22,19 @@ class Movie < ApplicationRecord
   validates :synopsis, length: { maximum: 2000 }, allow_blank: true
 
   scope :recent, -> { order(created_at: :desc) }
+  scope :search, ->(query, locale) {
+    return all if query.blank?
+
+    query = "%#{query.strip}%"
+    conditions = [
+      "title ILIKE :q",
+      "director ILIKE :q",
+      "CAST(year AS TEXT) ILIKE :q"
+    ]
+    conditions << "(translations -> :locale ->> 'title_translated') ILIKE :q" if locale != "pt-BR"
+
+    where(conditions.join(" OR "), q: query, locale: locale)
+  }
 
   # --- Métodos de Tradução ---
   # Fallback automático para o texto original
