@@ -23,7 +23,8 @@
             <!-- Navegação principal -->
             <div class="hidden md:flex items-center space-x-4">
               <% if user_signed_in? %>
-                <% unless current_page?(root_path) %>
+                <!-- Botão Catálogo - aparece apenas se NÃO for a página inicial -->
+                <% unless controller_name == 'movies' && action_name == 'index' && !params[:q].present? && !params[:year].present? && !params[:director].present? && !params[:category_id].present? %>
                   <%= link_to t('layouts.application.catalog'), root_path, class: "nav-link-vintage" %>
                 <% end %>
                 <%= link_to t('layouts.application.add_movie'), new_movie_path, class: "nav-link-vintage" %>
