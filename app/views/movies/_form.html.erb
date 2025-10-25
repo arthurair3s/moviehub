@@ -150,6 +150,7 @@
 
 <script>
 // Função para buscar dados da IA
+// Função para buscar dados da IA
 function fetchMovieDataFromAI() {
   const title = document.getElementById('movie_title').value.trim();
   const button = document.getElementById('ai-search-btn');
@@ -180,11 +181,18 @@ function fetchMovieDataFromAI() {
     return response.json();
   })
   .then(data => {
+    // VERIFICA SE É UM FILME DUPLICADO
+    if (data.warning) {
+      alert('❌ ' + data.message);
+      return;
+    }
+    
+    // VERIFICA SE HOUVE ERRO
     if (data.error) {
       throw new Error(data.error);
     }
     
-    // Preencher os campos com os dados da IA
+    // SE CHEGOU AQUI, É SUCESSO - Preencher os campos com os dados da IA
     if (data.sinopse) {
       document.getElementById('movie_synopsis').value = data.sinopse;
     }

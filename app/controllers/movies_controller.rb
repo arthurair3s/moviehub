@@ -55,19 +55,19 @@ class MoviesController < ApplicationController
     redirect_to movies_path, notice: t("controllers.movies.deleted_success")
   end
 
-  # IA – Preenchimento automático de filmes
-  def fetch_from_ai
-    service = Ai::MovieInfoFetcher.new(params[:title])
-    result = service.call
+# IA – Preenchimento automático de filmes
+def fetch_from_ai
+  result = Ai::MovieInfoFetcher.new(params[:title]).call
 
-    if result[:success]
-      render json: result[:data], status: :ok
-    elsif result[:warning]
-      render json: result[:data].merge(warning: result[:message]), status: :ok
-    else
-      render json: { error: result[:error] }, status: :bad_request
-    end
+  # Mantém a estrutura completa que o service retorna
+  if result[:success]
+    render json: result, status: :ok
+  elsif result[:warning]
+    render json: result, status: :ok
+  else
+    render json: result, status: :bad_request
   end
+end
 
 
   private
