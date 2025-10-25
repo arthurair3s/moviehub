@@ -1,18 +1,4 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
-#
-# Example:
-#
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
-
-# === CATEGORIAS PADRÃO ===
-# Criadas automaticamente em todos os ambientes.
-# São idempotentes — se já existirem, não serão duplicadas.
-
-puts "🌱 Populando categorias..."
+puts "🌱 Sincronizando categorias..."
 
 categories = [
   { key: "action", name: "Ação" },
@@ -35,9 +21,13 @@ categories = [
   { key: "mystery", name: "Mistério" }
 ]
 
-categories.each do |cat|
-  category = Category.find_or_initialize_by(key: cat[:key])
-  category.update!(name: cat[:name])
+ActiveRecord::Base.transaction do
+  categories.each do |cat|
+    Category.upsert(
+      { key: cat[:key], name: cat[:name], updated_at: Time.current, created_at: Time.current },
+      unique_by: :key
+    )
+  end
 end
 
-puts "✅ Categorias criadas/atualizadas com sucesso!"
+puts "✅ Categorias sincronizadas com sucesso!"
