@@ -1,7 +1,9 @@
 <div class="max-w-md mx-auto">
   <div class="mb-8 text-center">
-    <h2 class="text-3xl font-bold text-eerie-black mb-2 heading-vintage">Cadastrar</h2>
-    <p class="text-black-olive">Junte-se à nossa comunidade cinéfila</p>
+    <h2 class="text-3xl font-bold text-eerie-black mb-2 heading-vintage">
+      <%= t('devise.registrations.new.title') %>
+    </h2>
+    <p class="text-black-olive"><%= t('devise.registrations.new.subtitle') %></p>
   </div>
 
   <div class="form-container-vintage">
@@ -9,46 +11,46 @@
       <%= render "devise/shared/error_messages", resource: resource %>
 
       <div class="form-group-vintage">
-        <%= f.label :name, "Nome completo", class: "form-label-vintage" %>
-        <%= f.text_field :name, 
-              autofocus: true, 
-              autocomplete: "name", 
-              class: "form-input-vintage", 
-              placeholder: "Seu nome completo" %>
+        <%= f.label :name, t('devise.registrations.new.name_label'), class: "form-label-vintage" %>
+        <%= f.text_field :name,
+              autofocus: true,
+              autocomplete: "name",
+              class: "form-input-vintage",
+              placeholder: t('devise.registrations.new.placeholders.name') %>
       </div>
 
       <div class="form-group-vintage">
-        <%= f.label :email, "Email", class: "form-label-vintage" %>
-        <%= f.email_field :email, 
-              autofocus: true, 
-              autocomplete: "email", 
-              class: "form-input-vintage", 
-              placeholder: "seu@email.com" %>
+        <%= f.label :email, t('devise.registrations.new.email_label'), class: "form-label-vintage" %>
+        <%= f.email_field :email,
+              autofocus: true,
+              autocomplete: "email",
+              class: "form-input-vintage",
+              placeholder: t('devise.registrations.new.placeholders.email') %>
       </div>
 
       <div class="form-group-vintage">
-        <%= f.label :password, "Senha", class: "form-label-vintage" %>
-        <%= f.password_field :password, 
-              autocomplete: "new-password", 
-              class: "form-input-vintage", 
-              placeholder: "Sua senha secreta" %>
+        <%= f.label :password, t('devise.registrations.new.password_label'), class: "form-label-vintage" %>
+        <%= f.password_field :password,
+              autocomplete: "new-password",
+              class: "form-input-vintage",
+              placeholder: t('devise.registrations.new.placeholders.password') %>
         <% if @minimum_password_length %>
           <p class="text-sm text-black-olive mt-2 bg-timberwolf bg-opacity-20 p-2 rounded border border-timberwolf border-opacity-30">
-            🔒 Mínimo de <%= @minimum_password_length %> caracteres
+            🔒 <%= t('devise.registrations.new.password_min_length', count: @minimum_password_length) %>
           </p>
         <% end %>
       </div>
 
       <div class="form-group-vintage">
-        <%= f.label :password_confirmation, "Confirmar senha", class: "form-label-vintage" %>
-        <%= f.password_field :password_confirmation, 
-              autocomplete: "new-password", 
-              class: "form-input-vintage", 
-              placeholder: "Digite a senha novamente" %>
+        <%= f.label :password_confirmation, t('devise.registrations.new.password_confirmation_label'), class: "form-label-vintage" %>
+        <%= f.password_field :password_confirmation,
+              autocomplete: "new-password",
+              class: "form-input-vintage",
+              placeholder: t('devise.registrations.new.placeholders.password_confirmation') %>
       </div>
 
       <div class="actions mt-8">
-        <%= f.submit "Criar Conta", class: "btn-vintage w-full text-lg py-3 cursor-pointer" %>
+        <%= f.submit t('devise.registrations.new.submit'), class: "btn-vintage w-full text-lg py-3 cursor-pointer" %>
       </div>
     <% end %>
 
@@ -59,11 +61,11 @@
 
   <!-- Dicas de segurança -->
   <div class="mt-6 p-4 bg-timberwolf bg-opacity-20 rounded-lg border border-timberwolf border-opacity-30">
-    <h4 class="text-sm font-semibold text-eerie-black mb-2">💡 Dicas de segurança:</h4>
+    <h4 class="text-sm font-semibold text-eerie-black mb-2">💡 <%= t('devise.registrations.new.security_tips.title') %></h4>
     <ul class="text-xs text-black-olive space-y-1 list-disc list-inside">
-      <li>Use uma senha única para cada site</li>
-      <li>Combine letras, números e símbolos</li>
-      <li>Evite informações pessoais óbvias</li>
+      <li><%= t('devise.registrations.new.security_tips.unique_password') %></li>
+      <li><%= t('devise.registrations.new.security_tips.mix_characters') %></li>
+      <li><%= t('devise.registrations.new.security_tips.avoid_personal_info') %></li>
     </ul>
   </div>
 </div>

@@ -74,6 +74,103 @@ en:
               blank: "can't be blank"
               invalid: 'is incorrect'
 
+  devise:
+    sessions:
+      new:
+        title: 'Sign In'
+        subtitle: 'Access your MovieHub account'
+        email_label: 'Email'
+        password_label: 'Password'
+        remember_me: 'Remember me'
+        submit: 'Sign In'
+        placeholders:
+          email: 'you@example.com'
+          password: 'Your password'
+
+    registrations:
+      new:
+        title: 'Sign Up'
+        subtitle: 'Join our movie-loving community'
+        name_label: 'Full Name'
+        email_label: 'Email'
+        password_label: 'Password'
+        password_confirmation_label: 'Confirm Password'
+        submit: 'Create Account'
+        password_min_length: 'Minimum of %{count} characters'
+        placeholders:
+          name: 'Your full name'
+          email: 'you@example.com'
+          password: 'Your secret password'
+          password_confirmation: 'Re-enter your password'
+        security_tips:
+          title: 'Security Tips:'
+          unique_password: 'Use a unique password for each site'
+          mix_characters: 'Combine letters, numbers, and symbols'
+          avoid_personal_info: 'Avoid obvious personal information'
+
+      edit:
+        title: 'Edit Profile'
+        subtitle: 'Update your personal information'
+        name_label: 'Full Name'
+        email_label: 'Email'
+        waiting_confirmation: 'Waiting for confirmation of: %{email}'
+        change_password_title: 'Change Password'
+        new_password_label: 'New Password'
+        password_confirmation_label: 'Confirm New Password'
+        current_password_label: 'Current Password'
+        password_min_length: 'Minimum of %{count} characters'
+        current_password_hint: 'Required to confirm your changes'
+        submit: 'Update Profile'
+        cancel_account_title: 'Cancel My Account'
+        cancel_account_question: 'Unhappy with MovieHub?'
+        cancel_account_button: 'Cancel My Account'
+        cancel_account_confirm: 'Are you sure? This action cannot be undone!'
+        back_link: 'Back'
+        warning_title: 'Warning:'
+        warning_message: 'This action is permanent and cannot be undone. All your movies and comments will be deleted.'
+        back_to_catalog: 'Back to Catalog'
+        placeholders:
+          name: 'Your full name'
+          email: 'you@example.com'
+          new_password: 'Leave blank to keep current'
+          password_confirmation: 'Confirm new password'
+          current_password: 'Enter your current password to confirm'
+
+    passwords:
+      new:
+        title: 'Forgot your password?'
+        subtitle: "Let's help you regain access"
+        email_label: 'Email'
+        email_hint: 'We’ll send instructions to this email address'
+        submit: 'Send recovery instructions'
+        placeholders:
+          email: 'you@example.com'
+        info_title: 'What happens next?'
+        info_steps:
+          step1: 'You’ll receive an email with a link to reset your password'
+          step2: 'The link is valid for a limited period of time'
+          step3: 'Check your spam folder if you don’t see the email'
+          step4: 'If you still have issues, contact support'
+        support_text: 'Need help?'
+        support_link: 'Contact support'
+
+      edit:
+        title: 'Change Password'
+        subtitle: 'Set your new password'
+        new_password_label: 'New Password'
+        password_confirmation_label: 'Confirm New Password'
+        submit: 'Change Password'
+        password_min_length: 'Minimum of %{count} characters'
+        placeholders:
+          new_password: 'Enter your new password'
+          password_confirmation: 'Re-enter your password'
+        tips_title: 'Tips for a secure password:'
+        tips:
+          upper_lower: 'Use a mix of uppercase and lowercase letters'
+          numbers_symbols: 'Include numbers and special symbols'
+          no_sequences: "Avoid obvious sequences like '123456' or 'password'"
+          no_personal_info: 'Do not use personal information like birth dates'
+
   layouts:
     application:
       brand: 'MovieHub'
@@ -106,8 +203,8 @@ en:
       categories_label: 'Categories'
       synopsis_label: 'Synopsis'
       cancel: 'Cancel'
-      update_movie: '🎬 Update Movie'
-      add_movie: '🎥 Add Movie'
+      update_movie: 'Edit'
+      add_movie: 'Add Movie'
       search: 'Search'
       apply_filters: 'Apply Search and Filters'
       clear_all: 'Clear All'
@@ -128,11 +225,11 @@ en:
       back_to_details: '← Back to Details'
       edited_success: 'Data filled automatically with AI!'
       ai_tip: "✨ Type the title and click 'Search with AI' to automatically fill Director, Release Year, Duration, and Synopsis."
-      ai_button: '🔍 Search with AI'
-      ai_loading: '⏳ Searching...'
+      ai_button: 'Search with AI'
+      ai_loading: 'Searching...'
       ai_error: 'Error fetching data from AI'
       formats_hint: '🖼️ Formats: JPG, PNG (recommended: 300x450px)'
-      select_categories_hint: '🏷️ Select the movie categories'
+      select_categories_hint: 'Select the movie categories'
       select_categories: 'Select categories...'
       by_user: 'By %{user}'
       added_by: 'Added by %{user}'

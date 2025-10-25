@@ -1,7 +1,9 @@
 <div class="max-w-md mx-auto">
   <div class="mb-8 text-center">
-    <h2 class="text-3xl font-bold text-eerie-black mb-2 heading-vintage">Alterar Senha</h2>
-    <p class="text-black-olive">Defina sua nova senha</p>
+    <h2 class="text-3xl font-bold text-eerie-black mb-2 heading-vintage">
+      <%= t('devise.passwords.edit.title') %>
+    </h2>
+    <p class="text-black-olive"><%= t('devise.passwords.edit.subtitle') %></p>
   </div>
 
   <div class="form-container-vintage">
@@ -10,29 +12,29 @@
       <%= f.hidden_field :reset_password_token %>
 
       <div class="form-group-vintage">
-        <%= f.label :password, "Nova senha", class: "form-label-vintage" %>
-        <%= f.password_field :password, 
-              autofocus: true, 
-              autocomplete: "new-password", 
-              class: "form-input-vintage", 
-              placeholder: "Digite sua nova senha" %>
+        <%= f.label :password, t('devise.passwords.edit.new_password_label'), class: "form-label-vintage" %>
+        <%= f.password_field :password,
+              autofocus: true,
+              autocomplete: "new-password",
+              class: "form-input-vintage",
+              placeholder: t('devise.passwords.edit.placeholders.new_password') %>
         <% if @minimum_password_length %>
           <p class="text-sm text-black-olive mt-2 bg-timberwolf bg-opacity-20 p-2 rounded border border-timberwolf border-opacity-30">
-            🔒 Mínimo de <%= @minimum_password_length %> caracteres
+            🔒 <%= t('devise.passwords.edit.password_min_length', count: @minimum_password_length) %>
           </p>
         <% end %>
       </div>
 
       <div class="form-group-vintage">
-        <%= f.label :password_confirmation, "Confirmar nova senha", class: "form-label-vintage" %>
-        <%= f.password_field :password_confirmation, 
-              autocomplete: "new-password", 
-              class: "form-input-vintage", 
-              placeholder: "Digite a senha novamente" %>
+        <%= f.label :password_confirmation, t('devise.passwords.edit.password_confirmation_label'), class: "form-label-vintage" %>
+        <%= f.password_field :password_confirmation,
+              autocomplete: "new-password",
+              class: "form-input-vintage",
+              placeholder: t('devise.passwords.edit.placeholders.password_confirmation') %>
       </div>
 
       <div class="actions mt-8">
-        <%= f.submit "Alterar Senha", class: "btn-vintage w-full text-lg py-3 cursor-pointer" %>
+        <%= f.submit t('devise.passwords.edit.submit'), class: "btn-vintage w-full text-lg py-3 cursor-pointer" %>
       </div>
     <% end %>
 
@@ -43,12 +45,12 @@
 
   <!-- Dicas de segurança -->
   <div class="mt-6 p-4 bg-timberwolf bg-opacity-20 rounded-lg border border-timberwolf border-opacity-30">
-    <h4 class="text-sm font-semibold text-eerie-black mb-2">💡 Dicas para uma senha segura:</h4>
+    <h4 class="text-sm font-semibold text-eerie-black mb-2">💡 <%= t('devise.passwords.edit.tips_title') %></h4>
     <ul class="text-xs text-black-olive space-y-1 list-disc list-inside">
-      <li>Use uma combinação de letras maiúsculas e minúsculas</li>
-      <li>Inclua números e símbolos especiais</li>
-      <li>Evite sequências óbvias como "123456" ou "senha"</li>
-      <li>Não use informações pessoais como data de nascimento</li>
+      <li><%= t('devise.passwords.edit.tips.upper_lower') %></li>
+      <li><%= t('devise.passwords.edit.tips.numbers_symbols') %></li>
+      <li><%= t('devise.passwords.edit.tips.no_sequences') %></li>
+      <li><%= t('devise.passwords.edit.tips.no_personal_info') %></li>
     </ul>
   </div>
 </div>

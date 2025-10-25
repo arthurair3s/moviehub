@@ -1,7 +1,9 @@
 <div class="max-w-2xl mx-auto">
   <div class="mb-8 text-center">
-    <h2 class="text-3xl font-bold text-eerie-black mb-2 heading-vintage">Editar Perfil</h2>
-    <p class="text-black-olive">Atualize suas informações pessoais</p>
+    <h2 class="text-3xl font-bold text-eerie-black mb-2 heading-vintage">
+      <%= t('devise.registrations.edit.title') %>
+    </h2>
+    <p class="text-black-olive"><%= t('devise.registrations.edit.subtitle') %></p>
   </div>
 
   <div class="form-container-vintage">
@@ -9,96 +11,97 @@
       <%= render "devise/shared/error_messages", resource: resource %>
 
       <div class="form-group-vintage">
-        <%= f.label :name, "Nome completo", class: "form-label-vintage" %>
-        <%= f.text_field :name, 
-              autofocus: true, 
-              autocomplete: "name", 
-              class: "form-input-vintage", 
-              placeholder: "Seu nome completo" %>
+        <%= f.label :name, t('devise.registrations.edit.name_label'), class: "form-label-vintage" %>
+        <%= f.text_field :name,
+              autofocus: true,
+              autocomplete: "name",
+              class: "form-input-vintage",
+              placeholder: t('devise.registrations.edit.placeholders.name') %>
       </div>
 
       <div class="form-group-vintage">
-        <%= f.label :email, "Email", class: "form-label-vintage" %>
-        <%= f.email_field :email, 
-              autocomplete: "email", 
-              class: "form-input-vintage", 
-              placeholder: "seu@email.com" %>
+        <%= f.label :email, t('devise.registrations.edit.email_label'), class: "form-label-vintage" %>
+        <%= f.email_field :email,
+              autocomplete: "email",
+              class: "form-input-vintage",
+              placeholder: t('devise.registrations.edit.placeholders.email') %>
       </div>
 
       <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
         <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-6">
           <p class="text-yellow-800 text-sm">
-            ⏳ Aguardando confirmação para: <strong><%= resource.unconfirmed_email %></strong>
+            ⏳ <%= t('devise.registrations.edit.waiting_confirmation', email: resource.unconfirmed_email) %>
           </p>
         </div>
       <% end %>
 
       <div class="bg-timberwolf bg-opacity-20 p-4 rounded-lg border border-timberwolf border-opacity-30 mb-6">
-        <h4 class="text-sm font-semibold text-eerie-black mb-3">🔐 Alterar Senha</h4>
-        
+        <h4 class="text-sm font-semibold text-eerie-black mb-3">🔐 <%= t('devise.registrations.edit.change_password_title') %></h4>
+
         <div class="form-group-vintage">
-          <%= f.label :password, "Nova senha", class: "form-label-vintage" %>
-          <%= f.password_field :password, 
-                autocomplete: "new-password", 
-                class: "form-input-vintage", 
-                placeholder: "Deixe em branco para manter a atual" %>
+          <%= f.label :password, t('devise.registrations.edit.new_password_label'), class: "form-label-vintage" %>
+          <%= f.password_field :password,
+                autocomplete: "new-password",
+                class: "form-input-vintage",
+                placeholder: t('devise.registrations.edit.placeholders.new_password') %>
           <% if @minimum_password_length %>
             <p class="text-sm text-black-olive mt-2">
-              Mínimo de <%= @minimum_password_length %> caracteres
+              <%= t('devise.registrations.edit.password_min_length', count: @minimum_password_length) %>
             </p>
           <% end %>
         </div>
 
         <div class="form-group-vintage">
-          <%= f.label :password_confirmation, "Confirmar nova senha", class: "form-label-vintage" %>
-          <%= f.password_field :password_confirmation, 
-                autocomplete: "new-password", 
-                class: "form-input-vintage", 
-                placeholder: "Confirme a nova senha" %>
+          <%= f.label :password_confirmation, t('devise.registrations.edit.password_confirmation_label'), class: "form-label-vintage" %>
+          <%= f.password_field :password_confirmation,
+                autocomplete: "new-password",
+                class: "form-input-vintage",
+                placeholder: t('devise.registrations.edit.placeholders.password_confirmation') %>
         </div>
       </div>
 
       <div class="form-group-vintage">
-        <%= f.label :current_password, "Senha atual", class: "form-label-vintage" %>
-        <%= f.password_field :current_password, 
-              autocomplete: "current-password", 
-              class: "form-input-vintage", 
-              placeholder: "Digite sua senha atual para confirmar" %>
+        <%= f.label :current_password, t('devise.registrations.edit.current_password_label'), class: "form-label-vintage" %>
+        <%= f.password_field :current_password,
+              autocomplete: "current-password",
+              class: "form-input-vintage",
+              placeholder: t('devise.registrations.edit.placeholders.current_password') %>
         <p class="text-sm text-black-olive mt-2">
-          🔒 Necessária para confirmar suas alterações
+          🔒 <%= t('devise.registrations.edit.current_password_hint') %>
         </p>
       </div>
 
       <div class="actions mt-8">
-        <%= f.submit "Atualizar Perfil", class: "btn-vintage w-full text-lg py-3 cursor-pointer" %>
+        <%= f.submit t('devise.registrations.edit.submit'), class: "btn-vintage w-full text-lg py-3 cursor-pointer" %>
       </div>
     <% end %>
   </div>
 
   <!-- Seção de cancelamento de conta -->
   <div class="form-container-vintage mt-8 border-red-200 bg-red-50">
-    <h3 class="text-xl font-semibold text-red-800 mb-4">🚫 Cancelar Minha Conta</h3>
-    
+    <h3 class="text-xl font-semibold text-red-800 mb-4">🚫 <%= t('devise.registrations.edit.cancel_account_title') %></h3>
+
     <div class="text-red-700 mb-4">
-      <p class="mb-3">Insatisfeito com o MovieHub?</p>
+      <p class="mb-3"><%= t('devise.registrations.edit.cancel_account_question') %></p>
       <div class="flex items-center justify-between">
-        <%= button_to "Cancelar Minha Conta", 
-              registration_path(resource_name), 
-              data: { confirm: "Tem certeza? Esta ação não pode ser desfeita!", turbo_confirm: "Tem certeza? Esta ação não pode ser desfeita!" }, 
+        <%= button_to t('devise.registrations.edit.cancel_account_button'),
+              registration_path(resource_name),
+              data: { confirm: t('devise.registrations.edit.cancel_account_confirm'),
+                      turbo_confirm: t('devise.registrations.edit.cancel_account_confirm') },
               method: :delete,
               class: "bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-lg font-medium transition-colors duration-200" %>
-        
-        <%= link_to "← Voltar", :back, class: "text-black-olive hover:text-eerie-black transition-colors duration-200 font-medium" %>
+
+        <%= link_to "← #{t('devise.registrations.edit.back_link')}", :back, class: "text-black-olive hover:text-eerie-black transition-colors duration-200 font-medium" %>
       </div>
     </div>
-    
+
     <p class="text-sm text-red-600 mt-4">
-      ⚠️ <strong>Atenção:</strong> Esta ação é permanente e não pode ser desfeita. Todos os seus filmes e comentários serão excluídos.
+      ⚠️ <strong><%= t('devise.registrations.edit.warning_title') %></strong> <%= t('devise.registrations.edit.warning_message') %>
     </p>
   </div>
 
   <!-- Links adicionais -->
   <div class="mt-6 text-center">
-    <%= link_to "📚 Voltar para o Catálogo", root_path, class: "text-flame hover:text-eerie-black transition-colors duration-200 font-medium" %>
+    <%= link_to "📚 #{t('devise.registrations.edit.back_to_catalog')}", root_path, class: "text-flame hover:text-eerie-black transition-colors duration-200 font-medium" %>
   </div>
 </div>

@@ -141,9 +141,9 @@
 
     <div class="flex items-center justify-between pt-6 mt-6 border-t border-timberwolf">
       <%= link_to t('movies.shared.cancel'), root_path,
-            class: "text-black-olive hover:text-eerie-black transition-colors duration-200 font-medium px-4 py-2 rounded-lg border border-timberwolf hover:border-black-olive" %>
+            class: "btn-cancel" %>
       <%= form.submit movie.persisted? ? t('movies.shared.update_movie') : t('movies.shared.add_movie'),
-            class: "btn-vintage cursor-pointer text-lg px-6 py-3" %>
+            class: "btn-vintage" %>
     </div>
   <% end %>
 </div>

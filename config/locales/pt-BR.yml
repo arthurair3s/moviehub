@@ -73,6 +73,103 @@ pt-BR:
               blank: 'não pode ficar em branco'
               invalid: 'está incorreta'
 
+  devise:
+    sessions:
+      new:
+        title: 'Entrar'
+        subtitle: 'Acesse sua conta do MovieHub'
+        email_label: 'Email'
+        password_label: 'Senha'
+        remember_me: 'Lembrar de mim'
+        submit: 'Entrar'
+        placeholders:
+          email: 'seu@email.com'
+          password: 'Sua senha'
+
+    registrations:
+      new:
+        title: 'Cadastrar'
+        subtitle: 'Junte-se à nossa comunidade cinéfila'
+        name_label: 'Nome completo'
+        email_label: 'Email'
+        password_label: 'Senha'
+        password_confirmation_label: 'Confirmar senha'
+        submit: 'Criar Conta'
+        password_min_length: 'Mínimo de %{count} caracteres'
+        placeholders:
+          name: 'Seu nome completo'
+          email: 'seu@email.com'
+          password: 'Sua senha secreta'
+          password_confirmation: 'Digite a senha novamente'
+        security_tips:
+          title: 'Dicas de segurança:'
+          unique_password: 'Use uma senha única para cada site'
+          mix_characters: 'Combine letras, números e símbolos'
+          avoid_personal_info: 'Evite informações pessoais óbvias'
+
+      edit:
+        title: 'Editar Perfil'
+        subtitle: 'Atualize suas informações pessoais'
+        name_label: 'Nome completo'
+        email_label: 'Email'
+        waiting_confirmation: 'Aguardando confirmação para: %{email}'
+        change_password_title: 'Alterar Senha'
+        new_password_label: 'Nova senha'
+        password_confirmation_label: 'Confirmar nova senha'
+        current_password_label: 'Senha atual'
+        password_min_length: 'Mínimo de %{count} caracteres'
+        current_password_hint: 'Necessária para confirmar suas alterações'
+        submit: 'Atualizar Perfil'
+        cancel_account_title: 'Cancelar Minha Conta'
+        cancel_account_question: 'Insatisfeito com o MovieHub?'
+        cancel_account_button: 'Cancelar Minha Conta'
+        cancel_account_confirm: 'Tem certeza? Esta ação não pode ser desfeita!'
+        back_link: 'Voltar'
+        warning_title: 'Atenção:'
+        warning_message: 'Esta ação é permanente e não pode ser desfeita. Todos os seus filmes e comentários serão excluídos.'
+        back_to_catalog: 'Voltar para o Catálogo'
+        placeholders:
+          name: 'Seu nome completo'
+          email: 'seu@email.com'
+          new_password: 'Deixe em branco para manter a atual'
+          password_confirmation: 'Confirme a nova senha'
+          current_password: 'Digite sua senha atual para confirmar'
+
+      passwords:
+        new:
+          title: 'Esqueceu sua senha?'
+          subtitle: 'Vamos te ajudar a recuperar o acesso'
+          email_label: 'Email'
+          email_hint: 'Enviaremos as instruções para este email'
+          submit: 'Enviar instruções de recuperação'
+          placeholders:
+            email: 'seu@email.com'
+          info_title: 'O que acontece a seguir?'
+          info_steps:
+            step1: 'Você receberá um email com um link para redefinir sua senha'
+            step2: 'O link é válido por um período limitado de tempo'
+            step3: 'Verifique sua pasta de spam caso não encontre o email'
+            step4: 'Se ainda tiver problemas, entre em contato com o suporte'
+          support_text: 'Precisa de ajuda?'
+          support_link: 'Entre em contato com o suporte'
+
+        edit:
+          title: 'Alterar Senha'
+          subtitle: 'Defina sua nova senha'
+          new_password_label: 'Nova senha'
+          password_confirmation_label: 'Confirmar nova senha'
+          submit: 'Alterar Senha'
+          password_min_length: 'Mínimo de %{count} caracteres'
+          placeholders:
+            new_password: 'Digite sua nova senha'
+            password_confirmation: 'Digite a senha novamente'
+          tips_title: 'Dicas para uma senha segura:'
+          tips:
+            upper_lower: 'Use uma combinação de letras maiúsculas e minúsculas'
+            numbers_symbols: 'Inclua números e símbolos especiais'
+            no_sequences: "Evite sequências óbvias como '123456' ou 'senha'"
+            no_personal_info: 'Não use informações pessoais como data de nascimento'
+
   layouts:
     application:
       brand: 'MovieHub'
@@ -105,8 +202,8 @@ pt-BR:
       categories_label: 'Categorias'
       synopsis_label: 'Sinopse'
       cancel: 'Cancelar'
-      update_movie: '🎬 Atualizar Filme'
-      add_movie: '🎥 Adicionar Filme'
+      update_movie: 'Editar'
+      add_movie: 'Adicionar Filme'
       search: 'Buscar'
       apply_filters: 'Aplicar Busca e Filtros'
       clear_all: 'Limpar Tudo'
@@ -127,11 +224,11 @@ pt-BR:
       back_to_details: '← Voltar para Detalhes'
       edited_success: 'Dados preenchidos automaticamente com IA!'
       ai_tip: "✨ Digite o título e clique em 'Buscar com IA' para preencher automaticamente Diretor, Ano de Lançamento, Duração e Sinopse."
-      ai_button: '🔍 Buscar com IA'
-      ai_loading: '⏳ Buscando...'
+      ai_button: 'Buscar com IA'
+      ai_loading: 'Buscando...'
       ai_error: 'Erro ao buscar dados da IA'
       formats_hint: '🖼️ Formatos: JPG, PNG (recomendado: 300x450px)'
-      select_categories_hint: '🏷️ Selecione as categorias do filme'
+      select_categories_hint: 'Selecione as categorias do filme'
       select_categories: 'Selecione as categorias...'
       by_user: 'Por %{user}'
       added_by: 'Adicionado por %{user}'
