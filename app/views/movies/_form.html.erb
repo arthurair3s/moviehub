@@ -16,7 +16,10 @@
     <div class="form-group-vintage">
       <%= form.label :title, t('movies.shared.title_label'), class: "form-label-vintage" %>
       <div class="flex gap-2">
-        <%= form.text_field :title, class: "form-input-vintage flex-1", placeholder: "Ex: O Poderoso Chefão...", id: "movie_title" %>
+        <%= form.text_field :title,
+              class: "form-input-vintage flex-1",
+              placeholder: t('movies.shared.placeholders.title'),
+              id: "movie_title" %>
         <button type="button" id="ai-search-btn" class="btn-vintage whitespace-nowrap px-4 py-2 text-sm">
           <%= t('movies.shared.ai_button') %>
         </button>
@@ -26,32 +29,36 @@
 
     <div class="form-group-vintage">
       <%= form.label :director, t('movies.shared.director_label'), class: "form-label-vintage" %>
-      <%= form.text_field :director, class: "form-input-vintage", placeholder: "Ex: Francis Ford Coppola", id: "movie_director" %>
+      <%= form.text_field :director,
+            class: "form-input-vintage",
+            placeholder: t('movies.shared.placeholders.director'),
+            id: "movie_director" %>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
       <div class="form-group-vintage">
         <%= form.label :year, t('movies.shared.year_label'), class: "form-label-vintage" %>
-        <div class="relative">
-          <%= form.number_field :year,
-                class: "form-input-vintage appearance-none year-input",
-                placeholder: "2024",
-                min: 1888,
-                max: Date.today.year,
-                step: 1,
-                id: "movie_year" %>
-        </div>
+        <%= form.number_field :year,
+              class: "form-input-vintage appearance-none year-input",
+              placeholder: t('movies.shared.placeholders.year'),
+              min: 1888,
+              max: Date.today.year,
+              step: 1,
+              id: "movie_year" %>
       </div>
 
       <div class="form-group-vintage">
         <%= form.label :duration, t('movies.shared.duration_label'), class: "form-label-vintage" %>
-        <%= form.number_field :duration, class: "form-input-vintage", placeholder: "120", min: 1, id: "movie_duration" %>
+        <%= form.number_field :duration,
+              class: "form-input-vintage",
+              placeholder: t('movies.shared.placeholders.duration'),
+              min: 1,
+              id: "movie_duration" %>
       </div>
     </div>
 
     <div class="form-group-vintage">
       <%= form.label :poster, t('movies.shared.poster_label'), class: "form-label-vintage" %>
-
       <% if @movie.poster.attached? %>
         <div class="mb-4">
           <p class="text-sm text-black-olive mb-2"><%= t('movies.shared.poster_label') %>:</p>
@@ -60,17 +67,14 @@
           </div>
         </div>
       <% end %>
-
       <%= form.file_field :poster,
             class: "form-input-vintage cursor-pointer file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-flame file:text-floral-white hover:file:bg-opacity-90",
             accept: "image/jpeg,image/png,image/gif" %>
-
       <p class="text-sm text-black-olive mt-2"><%= t('movies.shared.formats_hint') %></p>
     </div>
 
     <div class="form-group-vintage">
       <%= form.label :category_ids, t('movies.shared.categories_label'), class: "form-label-vintage" %>
-
       <div class="relative">
         <button type="button"
                 class="w-full form-input-vintage text-left pr-10 cursor-pointer dropdown-toggle hover:bg-gray-50 transition-colors duration-200">
@@ -83,7 +87,7 @@
               <% end %>
             </span>
             <svg class="w-4 h-4 text-gray-500 transform transition-transform duration-200 flex-shrink-0 ml-2"
-                fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                 fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
             </svg>
           </div>
@@ -99,7 +103,6 @@
                         class: "hidden category-checkbox" },
                       category.id,
                       nil %>
-
                 <div class="w-full p-3 rounded-md border border-transparent cursor-pointer transition-all duration-200
                             hover:bg-gray-50 hover:border-gray-200 category-option
                             <%= 'bg-gray-100 border-gray-300 text-gray-900' if @movie.category_ids.include?(category.id) %>"
@@ -124,18 +127,23 @@
           </div>
         </div>
       </div>
-
       <p class="text-sm text-black-olive mt-2"><%= t('movies.shared.select_categories_hint') %></p>
     </div>
 
     <div class="form-group-vintage">
       <%= form.label :synopsis, t('movies.shared.synopsis_label'), class: "form-label-vintage" %>
-      <%= form.text_area :synopsis, class: "form-textarea-vintage", placeholder: "Descreva a história do filme...", rows: 6, id: "movie_synopsis" %>
+      <%= form.text_area :synopsis,
+            class: "form-textarea-vintage",
+            placeholder: t('movies.shared.placeholders.synopsis'),
+            rows: 6,
+            id: "movie_synopsis" %>
     </div>
 
     <div class="flex items-center justify-between pt-6 mt-6 border-t border-timberwolf">
-      <%= link_to t('movies.shared.cancel'), root_path, class: "text-black-olive hover:text-eerie-black transition-colors duration-200 font-medium px-4 py-2 rounded-lg border border-timberwolf hover:border-black-olive" %>
-      <%= form.submit movie.persisted? ? t('movies.shared.update_movie') : t('movies.shared.add_movie'), class: "btn-vintage cursor-pointer text-lg px-6 py-3" %>
+      <%= link_to t('movies.shared.cancel'), root_path,
+            class: "text-black-olive hover:text-eerie-black transition-colors duration-200 font-medium px-4 py-2 rounded-lg border border-timberwolf hover:border-black-olive" %>
+      <%= form.submit movie.persisted? ? t('movies.shared.update_movie') : t('movies.shared.add_movie'),
+            class: "btn-vintage cursor-pointer text-lg px-6 py-3" %>
     </div>
   <% end %>
 </div>

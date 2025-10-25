@@ -3,7 +3,7 @@ class User < ApplicationRecord
          :recoverable, :rememberable, :validatable
 
   # --- Associações ---
-  has_many :movies, dependent: :nullify   # se user for apagado, mantém filmes (user_id = NULL)
+  has_many :movies, dependent: :nullify
   has_many :comments, dependent: :nullify
 
   # --- Validações ---
@@ -11,16 +11,15 @@ class User < ApplicationRecord
   validates :email, presence: true, uniqueness: true
   validates :password, confirmation: true, allow_blank: true
 
+  # --- Métodos ---
   def update_with_password(params)
     current_password = params.delete(:current_password)
 
-    # Se não está tentando mudar senha nem email, atualiza sem verificação
     if params[:password].blank? && params[:email] == email
       update(params.except(:current_password))
       return true
     end
 
-    # Se está tentando mudar algo sensível, verifica a senha atual
     if valid_password?(current_password)
       if params[:password].blank?
         params.delete(:password)

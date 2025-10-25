@@ -30,15 +30,6 @@
               <% end %>
             </div>
 
-            <!-- Botões de idioma -->
-            <div class="flex items-center space-x-2">
-              <%= link_to "🇧🇷 PT-BR", url_for(locale: :'pt-BR'),
-                  class: "px-3 py-1 border border-timberwolf rounded-lg text-black-olive bg-floral-white hover:bg-flame hover:text-floral-white transition-colors duration-200 text-sm font-medium" %>
-
-              <%= link_to "🇺🇸 EN", url_for(locale: :en),
-                  class: "px-3 py-1 border border-timberwolf rounded-lg text-black-olive bg-floral-white hover:bg-flame hover:text-floral-white transition-colors duration-200 text-sm font-medium" %>
-            </div>
-
             <% if user_signed_in? %>
               <!-- Menu Dropdown do Usuário -->
               <div class="relative group" data-controller="dropdown">

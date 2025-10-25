@@ -20,6 +20,60 @@ en:
     users:
       updated_success: 'Profile updated successfully!'
 
+  en:
+  activerecord:
+    models:
+      movie: 'Movie'
+      user: 'User'
+
+    attributes:
+      movie:
+        title: 'Title'
+        director: 'Director'
+        year: 'Release Year'
+        duration: 'Duration (minutes)'
+        synopsis: 'Synopsis'
+        poster: 'Poster'
+      user:
+        name: 'Name'
+        email: 'Email'
+        password: 'Password'
+        password_confirmation: 'Password Confirmation'
+        current_password: 'Current Password'
+
+    errors:
+      models:
+        movie:
+          attributes:
+            title:
+              blank: "can't be blank"
+              too_long: 'is too long (maximum is %{count} characters)'
+            director:
+              blank: "can't be blank"
+            year:
+              blank: "can't be blank"
+              not_a_number: 'must be a number'
+              greater_than_or_equal_to: 'must be greater than or equal to 1888'
+              less_than_or_equal_to: 'cannot be later than the current year'
+            duration:
+              blank: "can't be blank"
+              not_a_number: 'must be an integer'
+              greater_than: 'must be greater than 0'
+            synopsis:
+              too_long: 'is too long (maximum is %{count} characters)'
+        user:
+          attributes:
+            name:
+              blank: "can't be blank"
+            email:
+              blank: "can't be blank"
+              taken: 'is already taken'
+            password:
+              confirmation: "doesn't match confirmation"
+            current_password:
+              blank: "can't be blank"
+              invalid: 'is incorrect'
+
   layouts:
     application:
       brand: 'MovieHub'
@@ -38,6 +92,12 @@ en:
 
   movies:
     shared:
+      placeholders:
+        title: 'Ex: The Godfather...'
+        director: 'Ex: Francis Ford Coppola'
+        year: '2024'
+        duration: '120'
+      synopsis: "Describe the movie's story..."
       title_label: 'Movie Title'
       director_label: 'Director'
       year_label: 'Release Year'

@@ -3,22 +3,22 @@ Rails.application.routes.draw do
     # Rotas de saúde
     get "up" => "rails/health#show", as: :rails_health_check
 
-    # Página inicial do sistema (catálogo de filmes)
+    # Página inicial (catálogo)
     root "movies#index"
 
-    # Autenticação (gerenciada pelo Devise)
+    # Autenticação (Devise)
     devise_for :users
 
-    # Rota customizada para edição de perfil
+    # Perfil do usuário
     get "profile", to: "users#edit", as: "edit_profile"
     patch "profile", to: "users#update"
     put "profile", to: "users#update"
 
-    # ROTA DE BUSCA EXPLÍCITA
+    # Busca explícita (mantém)
     get "/movies/search", to: "movies#index"
 
-    # Rotas de Filmes e Comentários (Aninhadas)
-    resources :movies, except: [ :index ] do
+    # Filmes e Comentários
+    resources :movies do
       collection do
         post :fetch_from_ai
       end

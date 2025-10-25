@@ -20,6 +20,59 @@ pt-BR:
     users:
       updated_success: 'Perfil atualizado com sucesso!'
 
+  activerecord:
+    models:
+      movie: 'Filme'
+      user: 'Usuário'
+
+    attributes:
+      movie:
+        title: 'Título'
+        director: 'Diretor'
+        year: 'Ano de lançamento'
+        duration: 'Duração (minutos)'
+        synopsis: 'Sinopse'
+        poster: 'Pôster'
+      user:
+        name: 'Nome'
+        email: 'E-mail'
+        password: 'Senha'
+        password_confirmation: 'Confirmação de senha'
+        current_password: 'Senha atual'
+
+    errors:
+      models:
+        movie:
+          attributes:
+            title:
+              blank: 'não pode ficar em branco'
+              too_long: 'é muito longo (máximo de %{count} caracteres)'
+            director:
+              blank: 'não pode ficar em branco'
+            year:
+              blank: 'não pode ficar em branco'
+              not_a_number: 'deve ser um número'
+              greater_than_or_equal_to: 'deve ser igual ou maior que 1888'
+              less_than_or_equal_to: 'não pode ser maior que o ano atual'
+            duration:
+              blank: 'não pode ficar em branco'
+              not_a_number: 'deve ser um número inteiro'
+              greater_than: 'deve ser maior que 0'
+            synopsis:
+              too_long: 'é muito longa (máximo de %{count} caracteres)'
+        user:
+          attributes:
+            name:
+              blank: 'não pode ficar em branco'
+            email:
+              blank: 'não pode ficar em branco'
+              taken: 'já está em uso'
+            password:
+              confirmation: 'não coincide com a confirmação'
+            current_password:
+              blank: 'não pode ficar em branco'
+              invalid: 'está incorreta'
+
   layouts:
     application:
       brand: 'MovieHub'
@@ -38,6 +91,12 @@ pt-BR:
 
   movies:
     shared:
+      placeholders:
+        title: 'Ex: O Poderoso Chefão...'
+        director: 'Ex: Francis Ford Coppola'
+        year: '2024'
+        duration: '120'
+        synopsis: 'Descreva a história do filme...'
       title_label: 'Título do Filme'
       director_label: 'Diretor'
       year_label: 'Ano de Lançamento'
