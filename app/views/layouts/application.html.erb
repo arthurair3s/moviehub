@@ -63,7 +63,6 @@
             </div>
 
             <% if user_signed_in? %>
-              <!-- Menu Dropdown do Usuário -->
               <div class="relative group" data-controller="dropdown">
                 <!-- Avatar -->
                 <button class="flex items-center justify-center w-10 h-10 bg-flame text-floral-white rounded-full font-semibold hover:bg-opacity-90 transition-all duration-200 border-2 border-floral-white shadow-lg hover:scale-105 focus:outline-none focus:ring-2 focus:ring-flame focus:ring-opacity-50">
@@ -72,16 +71,17 @@
 
                 <!-- Dropdown -->
                 <div class="absolute right-0 top-12 w-48 bg-floral-white rounded-lg shadow-xl border border-timberwolf opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform group-hover:translate-y-0 translate-y-2 z-50">
+                  
                   <!-- Cabeçalho -->
                   <div class="p-3 border-b border-timberwolf bg-timberwolf bg-opacity-10">
                     <p class="text-sm font-semibold text-eerie-black truncate"><%= current_user.display_name %></p>
                     <p class="text-xs text-black-olive truncate"><%= current_user.email %></p>
                   </div>
 
-                  <!-- Itens -->
-                  <div class="p-2">
-                    <!-- Menu de Idiomas dentro do perfil -->
-                    <div class="relative group/language-inner mb-2">
+                  <!-- Itens do menu -->
+                  <div class="p-2 space-y-1">
+                    <!-- Idiomas -->
+                    <div class="relative group/language-inner">
                       <button class="flex items-center justify-between w-full px-3 py-2 text-sm text-eerie-black rounded-lg hover:bg-timberwolf hover:bg-opacity-20 transition-colors duration-150">
                         <div class="flex items-center">
                           <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -94,7 +94,7 @@
                           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                         </svg>
                       </button>
-                      
+
                       <!-- Submenu de Idiomas -->
                       <div
                         class="absolute left-full top-0 ml-1 w-32 bg-floral-white rounded-lg shadow-xl border border-timberwolf 
@@ -111,17 +111,17 @@
                         </div>
                       </div>
                     </div>
-                  </div>
 
-
-                    <%= link_to edit_profile_path, class: "flex items-center w-full px-3 py-2 text-sm text-eerie-black rounded-lg hover:bg-timberwolf hover:bg-opacity-20 transition-colors duration-150 group/menu-item" do %>
+                    <!-- Perfil -->
+                    <%= link_to edit_profile_path, class: "flex items-center w-full px-3 py-2 text-sm text-eerie-black rounded-lg hover:bg-timberwolf hover:bg-opacity-20 transition-colors duration-150" do %>
                       <span class="mr-2"><%= t('layouts.application.profile_icon') %></span>
                       <%= t('layouts.application.my_profile') %>
                     <% end %>
 
+                    <!-- Logout -->
                     <%= link_to destroy_user_session_path,
                           data: { turbo_method: :delete },
-                          class: "flex items-center w-full px-3 py-2 text-sm text-red-600 rounded-lg hover:bg-red-50 transition-colors duration-150 group/menu-item" do %>
+                          class: "flex items-center w-full px-3 py-2 text-sm text-red-600 rounded-lg hover:bg-red-50 transition-colors duration-150" do %>
                       <span class="mr-2"><%= t('layouts.application.logout_icon') %></span>
                       <%= t('layouts.application.logout') %>
                     <% end %>
@@ -132,6 +132,7 @@
               <%= link_to t('layouts.application.sign_in'), new_user_session_path, class: "nav-link-vintage" %>
               <%= link_to t('layouts.application.sign_up'), new_user_registration_path, class: "nav-link-vintage" %>
             <% end %>
+
           </div>
         </div>
       </div>

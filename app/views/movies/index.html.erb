@@ -106,42 +106,47 @@
 <!-- Movies Grid -->
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
   <% @movies.each do |movie| %>
-    <div class="card-vintage group relative">
+    <div class="card-vintage group relative flex flex-col justify-between min-h-[340px]"> <!-- 🔹 define altura mínima -->
       <div class="movie-easter-egg absolute inset-0 z-0 opacity-0 group-hover:opacity-5 transition-opacity duration-300">
         <svg class="w-full h-full" fill="currentColor" viewBox="0 0 24 24">
           <path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-4z"/>
         </svg>
       </div>
+      <div class="p-6 relative z-10 flex-grow flex flex-col">
+        <div class="flex-grow"> 
+          <h3 class="text-xl font-semibold text-eerie-black mb-2">
+            <%= link_to movie.translated_title, movie, class: "hover:text-flame transition-colors duration-200" %>
+          </h3>
 
-      <div class="p-6 relative z-10">
-        <h3 class="text-xl font-semibold text-eerie-black mb-2">
-          <%= link_to movie.translated_title, movie, class: "hover:text-flame transition-colors duration-200" %>
-        </h3>
+          <div class="text-sm text-black-olive mb-3 space-y-1">
+            <p><strong class="text-eerie-black"><%= t('movies.shared.director_label') %>:</strong> <%= movie.director %></p>
+            <p><strong class="text-eerie-black"><%= t('movies.shared.year_label') %>:</strong> <%= movie.year %></p>
+            <p><strong class="text-eerie-black"><%= t('movies.shared.duration_label') %>:</strong> <%= movie.duration %> min</p>
+          </div>
 
-        <div class="text-sm text-black-olive mb-3 space-y-1">
-          <p><strong class="text-eerie-black"><%= t('movies.shared.director_label') %>:</strong> <%= movie.director %></p>
-          <p><strong class="text-eerie-black"><%= t('movies.shared.year_label') %>:</strong> <%= movie.year %></p>
-          <p><strong class="text-eerie-black"><%= t('movies.shared.duration_label') %>:</strong> <%= movie.duration %> min</p>
+          <% if movie.synopsis.present? %>
+            <p class="text-eerie-black text-sm mb-4 line-clamp-3 leading-relaxed">
+              <strong><%= t('movies.shared.synopsis_label') %>:</strong>
+              <%= movie.translated_synopsis %>
+            </p>
+          <% else %>
+            <div class="h-[3.5rem]"></div>
+          <% end %>
+
+          <% if movie.categories.any? %>
+            <div class="flex flex-wrap gap-1 mb-4">
+              <% movie.categories.each do |category| %>
+                <span class="inline-block px-2 py-1 bg-timberwolf bg-opacity-30 text-black-olive text-xs rounded-full border border-timberwolf border-opacity-50 hover:bg-flame hover:text-floral-white transition-colors duration-200">
+                  <%= category.translated_name %>
+                </span>
+              <% end %>
+            </div>
+          <% else %>
+            <div class="h-[1.5rem]"></div>
+          <% end %>
         </div>
 
-        <% if movie.synopsis.present? %>
-          <p class="text-eerie-black text-sm mb-4 line-clamp-3 leading-relaxed">
-            <strong><%= t('movies.shared.synopsis_label') %>:</strong>
-            <%= movie.translated_synopsis %>
-          </p>
-        <% end %>
-
-        <% if movie.categories.any? %>
-          <div class="flex flex-wrap gap-1 mb-4">
-            <% movie.categories.each do |category| %>
-              <span class="inline-block px-2 py-1 bg-timberwolf bg-opacity-30 text-black-olive text-xs rounded-full border border-timberwolf border-opacity-50 hover:bg-flame hover:text-floral-white transition-colors duration-200">
-                <%= category.translated_name %>
-              </span>
-            <% end %>
-          </div>
-        <% end %>
-
-        <div class="flex justify-between items-center pt-3 border-t border-timberwolf">
+        <div class="flex justify-between items-center pt-3 border-t border-timberwolf mt-auto">
           <span class="text-xs text-black-olive">
             <%= t('movies.shared.by_user', user: movie.user.display_name) %>
           </span>
