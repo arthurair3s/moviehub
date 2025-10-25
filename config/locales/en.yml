@@ -95,6 +95,13 @@ en:
               invalid: 'is incorrect'
 
   devise:
+    shared:
+      links:
+        sign_in_prompt: 'Already have an account? Sign in'
+        forgot_password: 'Forgot your password?'
+        confirmation_instructions: "Didn't receive confirmation instructions?"
+        unlock_instructions: "Didn't receive unlock instructions?"
+
     sessions:
       new:
         title: 'Sign In'

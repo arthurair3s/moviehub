@@ -2,29 +2,33 @@
 <div class="text-center space-y-3">
   <% if controller_name != 'sessions' %>
     <div>
-      <%= link_to "Já tem uma conta? Fazer login", new_session_path(resource_name), 
-            class: "text-flame hover:text-eerie-black transition-colors duration-200 font-medium" %>
+      <%= link_to t('devise.shared.links.sign_in_prompt'), 
+                  new_session_path(resource_name), 
+                  class: "text-flame hover:text-eerie-black transition-colors duration-200 font-medium" %>
     </div>
   <% end %>
 
   <% if devise_mapping.recoverable? && controller_name != 'passwords' && controller_name != 'registrations' %>
     <div>
-      <%= link_to "Esqueceu sua senha?", new_password_path(resource_name), 
-            class: "text-flame hover:text-eerie-black transition-colors duration-200 font-medium" %>
+      <%= link_to t('devise.shared.links.forgot_password'), 
+                  new_password_path(resource_name), 
+                  class: "text-flame hover:text-eerie-black transition-colors duration-200 font-medium" %>
     </div>
   <% end %>
 
   <% if devise_mapping.confirmable? && controller_name != 'confirmations' %>
     <div>
-      <%= link_to "Não recebeu instruções de confirmação?", new_confirmation_path(resource_name), 
-            class: "text-flame hover:text-eerie-black transition-colors duration-200 font-medium" %>
+      <%= link_to t('devise.shared.links.confirmation_instructions'), 
+                  new_confirmation_path(resource_name), 
+                  class: "text-flame hover:text-eerie-black transition-colors duration-200 font-medium" %>
     </div>
   <% end %>
 
   <% if devise_mapping.lockable? && resource_class.unlock_strategy_enabled?(:email) && controller_name != 'unlocks' %>
     <div>
-      <%= link_to "Não recebeu instruções de desbloqueio?", new_unlock_path(resource_name), 
-            class: "text-flame hover:text-eerie-black transition-colors duration-200 font-medium" %>
+      <%= link_to t('devise.shared.links.unlock_instructions'), 
+                  new_unlock_path(resource_name), 
+                  class: "text-flame hover:text-eerie-black transition-colors duration-200 font-medium" %>
     </div>
   <% end %>
 </div>

@@ -94,6 +94,14 @@ pt-BR:
               invalid: 'está incorreta'
 
   devise:
+    shered:
+      links:
+        links:
+        sign_in_prompt: 'Já tem uma conta? Fazer login'
+        forgot_password: 'Esqueceu sua senha?'
+        confirmation_instructions: 'Não recebeu instruções de confirmação?'
+        unlock_instructions: 'Não recebeu instruções de desbloqueio?'
+
     sessions:
       new:
         title: 'Entrar'
