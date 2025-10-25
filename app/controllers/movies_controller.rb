@@ -1,10 +1,9 @@
 class MoviesController < ApplicationController
-  require "openai"
+  before_action :authenticate_user!, except: %i[index show]
+  before_action :set_movie, only: %i[show edit update destroy]
+  before_action :authorize_movie!, only: %i[edit update destroy]
 
-  before_action :authenticate_user!, except: [ :index, :show ]
-  before_action :set_movie, only: [ :show, :edit, :update, :destroy ]
-  before_action :authorize_movie!, only: [ :edit, :update, :destroy ]
-
+  # Catálogo (área pública)
   def index
     @movies = Movie.all
     @movies = @movies.where(year: params[:year]) if params[:year].present?
@@ -20,13 +19,14 @@ class MoviesController < ApplicationController
     end
 
     @movies = @movies.recent.paginate(page: params[:page], per_page: 6)
-    @categories = Category.all.order(:name)
+    @categories = Category.order(:name)
     @years = Movie.distinct.order(year: :desc).pluck(:year)
     @directors = Movie.distinct.order(:director).pluck(:director)
   end
 
   def show; end
 
+  # CRUD autenticado
   def new
     @movie = current_user.movies.build
   end
@@ -55,53 +55,20 @@ class MoviesController < ApplicationController
     redirect_to movies_path, notice: t("controllers.movies.deleted_success")
   end
 
+  # IA – Preenchimento automático de filmes
   def fetch_from_ai
-    title = params[:title]
+    service = Ai::MovieInfoFetcher.new(params[:title])
+    result = service.call
 
-    if title.blank?
-      return render json: { error: t("controllers.movies.ai.title_blank") }, status: :bad_request
-    end
-
-    begin
-      client = OpenAI::Client.new(access_token: ENV["OPENAI_API_KEY"])
-
-      prompt = <<~PROMPT
-        Gere as informações de um filme chamado "#{title}".
-        Retorne os dados **no formato JSON** com os seguintes campos:
-        {
-          "sinopse": "descrição breve em português",
-          "ano": 2020,
-          "duracao": 120,
-          "diretor": "Nome do diretor"
-        }
-        Não adicione texto antes nem depois do JSON.
-      PROMPT
-
-      response = client.chat(
-        parameters: {
-          model: "gpt-4o-mini",
-          messages: [
-            { role: "system", content: "Você é um assistente especializado em filmes." },
-            { role: "user", content: prompt }
-          ],
-          temperature: 0.7
-        }
-      )
-
-      raw_text = response.dig("choices", 0, "message", "content")
-      movie_data = JSON.parse(raw_text) rescue nil
-
-      if movie_data.nil?
-        raise t("controllers.movies.ai.invalid_json")
-      end
-
-      render json: movie_data, status: :ok
-    rescue => e
-      Rails.logger.error("Erro na integração com IA: #{e.message}")
-      render json: { error: t("controllers.movies.ai.error", message: e.message) },
-             status: :internal_server_error
+    if result[:success]
+      render json: result[:data], status: :ok
+    elsif result[:warning]
+      render json: result[:data].merge(warning: result[:message]), status: :ok
+    else
+      render json: { error: result[:error] }, status: :bad_request
     end
   end
+
 
   private
 
@@ -114,8 +81,8 @@ class MoviesController < ApplicationController
   end
 
   def authorize_movie!
-    unless @movie.user == current_user
-      redirect_to movies_path, alert: t("controllers.movies.unauthorized")
-    end
+    return if @movie.user == current_user
+
+    redirect_to movies_path, alert: t("controllers.movies.unauthorized")
   end
 end
