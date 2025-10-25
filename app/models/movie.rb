@@ -26,14 +26,19 @@ class Movie < ApplicationRecord
     return all if query.blank?
 
     query = "%#{query.strip}%"
-    conditions = [
-      "title ILIKE :q",
-      "director ILIKE :q",
-      "CAST(year AS TEXT) ILIKE :q"
-    ]
-    conditions << "(translations -> :locale ->> 'title_translated') ILIKE :q" if locale != "pt-BR"
 
-    where(conditions.join(" OR "), q: query, locale: locale)
+    if locale == "pt-BR"
+      where(
+        "title ILIKE :q OR director ILIKE :q OR CAST(year AS TEXT) ILIKE :q",
+        q: query
+      )
+    else
+      where(
+        "(translations -> :locale ->> 'title') ILIKE :q OR director ILIKE :q OR CAST(year AS TEXT) ILIKE :q",
+        q: query,
+        locale: locale
+      )
+    end
   }
 
   # --- Métodos de Tradução ---

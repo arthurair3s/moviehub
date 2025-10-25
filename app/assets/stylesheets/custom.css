@@ -323,3 +323,37 @@ input:focus, textarea:focus, select:focus {
   border-color: var(--timberwolf);
   cursor: not-allowed;
 }
+
+/* Correção para menu de idiomas em telas pequenas */
+.group\/language .language-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background-color: #2a2a2a; 
+  min-width: 100px;
+  border-radius: 0.375rem;
+  padding: 0.5rem 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  z-index: 50;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: all 0.2s ease-in-out;
+}
+
+
+.group\/language:hover .language-dropdown {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+@media (max-width: 480px) {
+  .group\/language .language-dropdown {
+    left: auto;
+    right: 0;
+    transform-origin: top right;
+    max-width: 90vw;
+  }
+}
