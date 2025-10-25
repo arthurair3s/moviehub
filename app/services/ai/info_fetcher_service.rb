@@ -44,7 +44,7 @@ module Ai
         Gere as informações de um filme chamado "#{normalized_title}".
         Retorne os dados **no formato JSON** com os seguintes campos:
         {
-          "sinopse": "descrição breve em português",
+          "sinopse": "descrição breve em português contendo de 300 a 400 caracteres",
           "ano": 2020,
           "duracao": 120,
           "diretor": "Nome do diretor"
