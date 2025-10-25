@@ -39,6 +39,9 @@ group :development, :test do
   gem "faker"                      # Geração de dados falsos para seeds e testes
   gem "brakeman", require: false   # Segurança estática
   gem "rubocop-rails-omakase", require: false # Estilo de código padrão Rails
+
+  gem "letter_opener"
+  gem "letter_opener_web"
 end
 
 # --- Desenvolvimento ---

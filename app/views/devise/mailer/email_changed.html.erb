@@ -1,7 +1,96 @@
-<p>Hello <%= @email %>!</p>
+<!DOCTYPE html>
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <style>
+    /* custom.css - Estilos personalizados para o projeto */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
-<% if @resource.try(:unconfirmed_email?) %>
-  <p>We're contacting you to notify you that your email is being changed to <%= @resource.unconfirmed_email %>.</p>
-<% else %>
-  <p>We're contacting you to notify you that your email has been changed to <%= @resource.email %>.</p>
-<% end %>
+    :root {
+      --floral-white: #fffcf2;
+      --timberwolf: #ccc5b9;
+      --black-olive: #403d39;
+      --eerie-black: #252422;
+      --flame: #eb5e28;
+    }
+
+    /* Estilos base */
+    * {
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background-color: var(--floral-white);
+      color: var(--eerie-black);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      padding: 20px;
+    }
+
+    /* Classes utilitárias personalizadas */
+    .bg-floral-white { background-color: var(--floral-white); }
+    .bg-timberwolf { background-color: var(--timberwolf); }
+    .bg-black-olive { background-color: var(--black-olive); }
+    .bg-eerie-black { background-color: var(--eerie-black); }
+    .bg-flame { background-color: var(--flame); }
+
+    .text-floral-white { color: var(--floral-white); }
+    .text-timberwolf { color: var(--timberwolf); }
+    .text-black-olive { color: var(--black-olive); }
+    .text-eerie-black { color: var(--eerie-black); }
+    .text-flame { color: var(--flame); }
+
+    .border-floral-white { border-color: var(--floral-white); }
+    .border-timberwolf { border-color: var(--timberwolf); }
+    .border-black-olive { border-color: var(--black-olive); }
+    .border-eerie-black { border-color: var(--eerie-black); }
+    .border-flame { border-color: var(--flame); }
+
+    /* Cards e containers */
+    .card-vintage {
+      background: var(--floral-white);
+      border: 1px solid var(--timberwolf);
+      border-radius: 0.5rem;
+      box-shadow: 0 2px 8px rgba(37, 36, 34, 0.1);
+      transition: all 0.3s ease;
+      padding: 2rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Títulos */
+    .heading-vintage {
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      position: relative;
+      margin-bottom: 1.5rem;
+    }
+
+    .heading-vintage::after {
+      content: '';
+      position: absolute;
+      bottom: -0.5rem;
+      left: 0;
+      width: 2rem;
+      height: 2px;
+      background-color: var(--flame);
+    }
+
+    p {
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="card-vintage">
+    <h2 class="heading-vintage text-eerie-black">Hello <%= @email %>!</h2>
+    
+    <% if @resource.try(:unconfirmed_email?) %>
+      <p class="text-eerie-black">We're contacting you to notify you that your email is being changed to <%= @resource.unconfirmed_email %>.</p>
+    <% else %>
+      <p class="text-eerie-black">We're contacting you to notify you that your email has been changed to <%= @resource.email %>.</p>
+    <% end %>
+  </div>
+</body>
+</html>
