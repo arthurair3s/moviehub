@@ -25,5 +25,9 @@ Rails.application.routes.draw do
 
       resources :comments, only: [ :create, :destroy ]
     end
+
+    namespace :admin do
+      get "sync_categories", to: "maintenance#sync_categories"
+    end
   end
 end
