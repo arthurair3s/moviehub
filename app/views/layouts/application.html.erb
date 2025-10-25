@@ -20,6 +20,26 @@
           <%= link_to t('layouts.application.brand'), root_path, class: "text-2xl font-bold text-floral-white hover:text-floral-white" %>
 
           <div class="flex items-center space-x-4">
+            <!-- Menu de Idiomas para usuários NÃO logados -->
+            <% unless user_signed_in? %>
+              <div class="relative group/language">
+                <button class="flex items-center text-timberwolf hover:text-floral-white transition-colors duration-200 text-sm">
+                  <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/>
+                  </svg>
+                  <%= I18n.locale == :en ? "EN" : "PT" %>
+                </button>
+                
+                <!-- Dropdown de Idiomas -->
+                <div class="absolute right-0 top-8 w-32 bg-floral-white rounded-lg shadow-xl border border-timberwolf opacity-0 invisible group-hover/language:opacity-100 group-hover/language:visible transition-all duration-200 transform group-hover/language:translate-y-0 translate-y-2 z-50">
+                  <div class="p-2">
+                    <%= link_to "English", url_for(locale: :en, only_path: true), class: "flex items-center w-full px-3 py-2 text-sm text-eerie-black rounded-lg hover:bg-timberwolf hover:bg-opacity-20 transition-colors duration-150 #{'bg-timberwolf bg-opacity-20' if I18n.locale == :en}", data: { turbo: true } %>
+                    <%= link_to "Português", url_for(locale: :"pt-BR", only_path: true), class: "flex items-center w-full px-3 py-2 text-sm text-eerie-black rounded-lg hover:bg-timberwolf hover:bg-opacity-20 transition-colors duration-150 #{'bg-timberwolf bg-opacity-20' if I18n.locale == :'pt-BR'}", data: { turbo: true } %>
+                  </div>
+                </div>
+              </div>
+            <% end %>
+
             <!-- Navegação principal -->
             <div class="hidden md:flex items-center space-x-4">
               <% if user_signed_in? %>
@@ -49,6 +69,29 @@
 
                   <!-- Itens -->
                   <div class="p-2">
+                    <!-- Menu de Idiomas dentro do perfil -->
+                    <div class="relative group/language-inner mb-2">
+                      <button class="flex items-center justify-between w-full px-3 py-2 text-sm text-eerie-black rounded-lg hover:bg-timberwolf hover:bg-opacity-20 transition-colors duration-150">
+                        <div class="flex items-center">
+                          <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/>
+                          </svg>
+                          <%= I18n.locale == :en ? "English" : "Português" %>
+                        </div>
+                        <svg class="w-3 h-3 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                      </button>
+                      
+                      <!-- Submenu de Idiomas -->
+                      <div class="absolute left-full top-0 ml-1 w-32 bg-floral-white rounded-lg shadow-xl border border-timberwolf opacity-0 invisible group-hover/language-inner:opacity-100 group-hover/language-inner:visible transition-all duration-200 transform group-hover/language-inner:translate-x-0 -translate-x-2">
+                        <div class="p-2">
+                          <%= link_to "English", url_for(locale: :en, only_path: true), class: "flex items-center w-full px-3 py-2 text-sm text-eerie-black rounded-lg hover:bg-timberwolf hover:bg-opacity-20 transition-colors duration-150 #{'bg-timberwolf bg-opacity-20' if I18n.locale == :en}", data: { turbo: true } %>
+                          <%= link_to "Português", url_for(locale: :"pt-BR", only_path: true), class: "flex items-center w-full px-3 py-2 text-sm text-eerie-black rounded-lg hover:bg-timberwolf hover:bg-opacity-20 transition-colors duration-150 #{'bg-timberwolf bg-opacity-20' if I18n.locale == :'pt-BR'}", data: { turbo: true } %>
+                        </div>
+                      </div>
+                    </div>
+
                     <%= link_to edit_profile_path, class: "flex items-center w-full px-3 py-2 text-sm text-eerie-black rounded-lg hover:bg-timberwolf hover:bg-opacity-20 transition-colors duration-150 group/menu-item" do %>
                       <span class="mr-2"><%= t('layouts.application.profile_icon') %></span>
                       <%= t('layouts.application.my_profile') %>
@@ -115,6 +158,9 @@
       .group:hover .group-hover\:opacity-100 { opacity: 1; }
       .group:hover .group-hover\:translate-y-0 { transform: translateY(0); }
       .group\/menu-item:hover { transform: translateX(2px); }
+      .group\/language-inner:hover .group-hover\/language-inner\:visible { visibility: visible; }
+      .group\/language-inner:hover .group-hover\/language-inner\:opacity-100 { opacity: 1; }
+      .group\/language-inner:hover .group-hover\/language-inner\:translate-x-0 { transform: translateX(0); }
     </style>
   </body>
 </html>

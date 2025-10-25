@@ -1,4 +1,24 @@
 pt-BR:
+  categories:
+    action: 'Ação'
+    animation: 'Animação'
+    adventure: 'Aventura'
+    comedy: 'Comédia'
+    romantic_comedy: 'Comédia Romântica'
+    documentary: 'Documentário'
+    drama: 'Drama'
+    espionage: 'Espionagem'
+    western: 'Faroeste'
+    sci_fi: 'Ficção Científica'
+    fantasy: 'Fantasia'
+    war: 'Guerra'
+    musical: 'Musical'
+    crime: 'Policial'
+    romance: 'Romance'
+    horror: 'Terror'
+    thriller: 'Suspense'
+    mystery: 'Mistério'
+
   controllers:
     comments:
       name_required: 'Por favor, informe um nome para comentar.'

@@ -115,7 +115,7 @@
 
       <div class="p-6 relative z-10">
         <h3 class="text-xl font-semibold text-eerie-black mb-2">
-          <%= link_to movie.title, movie, class: "hover:text-flame transition-colors duration-200" %>
+          <%= link_to movie.translated_title, movie, class: "hover:text-flame transition-colors duration-200" %>
         </h3>
 
         <div class="text-sm text-black-olive mb-3 space-y-1">
@@ -125,14 +125,17 @@
         </div>
 
         <% if movie.synopsis.present? %>
-          <p class="text-eerie-black text-sm mb-4 line-clamp-3 leading-relaxed"><strong><%= t('movies.shared.synopsis_label') %>: </strong><%= movie.synopsis %></p>
+          <p class="text-eerie-black text-sm mb-4 line-clamp-3 leading-relaxed">
+            <strong><%= t('movies.shared.synopsis_label') %>:</strong>
+            <%= movie.translated_synopsis %>
+          </p>
         <% end %>
 
         <% if movie.categories.any? %>
           <div class="flex flex-wrap gap-1 mb-4">
             <% movie.categories.each do |category| %>
               <span class="inline-block px-2 py-1 bg-timberwolf bg-opacity-30 text-black-olive text-xs rounded-full border border-timberwolf border-opacity-50 hover:bg-flame hover:text-floral-white transition-colors duration-200">
-                <%= category.name %>
+                <%= category.translated_name %>
               </span>
             <% end %>
           </div>
@@ -145,7 +148,8 @@
 
           <% if user_signed_in? && movie.user == current_user %>
             <div class="flex space-x-3">
-              <%= link_to t('movies.shared.update_movie'), edit_movie_path(movie), class: "text-flame hover:text-eerie-black text-sm transition-colors duration-200" %>
+              <%= link_to t('movies.shared.update_movie'), edit_movie_path(movie),
+                  class: "text-flame hover:text-eerie-black text-sm transition-colors duration-200" %>
               <%= link_to t('movies.shared.cancel'), movie,
                     data: { turbo_method: :delete, turbo_confirm: t('movies.shared.confirm_delete') },
                     class: "text-red-600 hover:text-red-800 text-sm transition-colors duration-200" %>
@@ -156,6 +160,7 @@
     </div>
   <% end %>
 </div>
+
 
 <!-- Paginação -->
 <% if @movies.total_pages > 1 %>

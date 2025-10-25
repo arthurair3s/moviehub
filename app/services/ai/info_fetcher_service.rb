@@ -1,5 +1,5 @@
 module Ai
-  class MovieInfoFetcher
+  class InfoFetcherService
     attr_reader :title, :normalized_title, :movie_data, :error_message
 
     def initialize(title)

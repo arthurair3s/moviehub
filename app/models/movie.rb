@@ -4,7 +4,6 @@ class Movie < ApplicationRecord
   has_many :comments, dependent: :destroy
   has_many :categories_movies, dependent: :destroy
   has_many :categories, through: :categories_movies
-
   has_one_attached :poster
 
   # --- Validações ---
@@ -22,13 +21,32 @@ class Movie < ApplicationRecord
             numericality: { only_integer: true, greater_than: 0 }
   validates :synopsis, length: { maximum: 2000 }, allow_blank: true
 
-  # --- Escopos ---
   scope :recent, -> { order(created_at: :desc) }
-  scope :oldest, -> { order(created_at: :asc) }
-  scope :search, ->(query) {
-    where(
-      "title ILIKE :q OR director ILIKE :q OR CAST(year AS TEXT) ILIKE :q",
-      q: "%#{query}%"
-    ) if query.present?
-  }
+
+  # --- Métodos de Tradução ---
+  # Fallback automático para o texto original
+  def translated(locale = I18n.locale)
+    translations&.dig(locale.to_s) || {}
+  end
+
+  def translated_title(locale = I18n.locale)
+    translated(locale)["title"] || title
+  end
+
+  def translated_synopsis(locale = I18n.locale)
+    translated(locale)["synopsis"] || synopsis
+  end
+
+  # --- Atualiza o campo JSONB com nova tradução ---
+  def store_translation(locale, title_translated:, synopsis_translated:)
+    self.translations ||= {}
+    self.translations[locale.to_s] = {
+      "title" => title_translated,
+      "synopsis" => synopsis_translated
+    }
+    save!
+  end
+
+  # --- Geração automática de tradução após criar ---
+  after_create_commit -> { TranslateMovieJob.perform_later(id, :en) }
 end

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_10_24_032140) do
+ActiveRecord::Schema[8.0].define(version: 2025_10_25_085130) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -46,6 +46,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_24_032140) do
     t.string "name"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "key"
+    t.index ["key"], name: "index_categories_on_key", unique: true
     t.index ["name"], name: "index_categories_on_name", unique: true
   end
 
@@ -80,6 +82,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_24_032140) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.date "release_date"
+    t.jsonb "translations"
     t.index ["user_id"], name: "index_movies_on_user_id"
   end
 

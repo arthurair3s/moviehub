@@ -1,4 +1,24 @@
 en:
+  categories:
+    action: 'Action'
+    animation: 'Animation'
+    adventure: 'Adventure'
+    comedy: 'Comedy'
+    romantic_comedy: 'Romantic Comedy'
+    documentary: 'Documentary'
+    drama: 'Drama'
+    espionage: 'Spy'
+    western: 'Western'
+    sci_fi: 'Science Fiction'
+    fantasy: 'Fantasy'
+    war: 'War'
+    musical: 'Musical'
+    crime: 'Crime'
+    romance: 'Romance'
+    horror: 'Horror'
+    thriller: 'Thriller'
+    mystery: 'Mystery'
+
   controllers:
     comments:
       name_required: 'Please provide a name to comment.'

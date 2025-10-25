@@ -12,7 +12,7 @@
         <!-- Conteúdo principal -->
         <div class="flex justify-between items-start mb-4">
           <div>
-            <h1 class="text-3xl font-bold text-eerie-black mb-2 heading-vintage"><%= @movie.title %></h1>
+            <h1 class="text-3xl font-bold text-eerie-black mb-2 heading-vintage"><%= @movie.translated_title %></h1>
             <div class="flex flex-wrap gap-4 text-sm text-black-olive mb-4">
               <span><strong><%= t('movies.shared.director_label') %>:</strong> <%= @movie.director %></span>
               <span><strong><%= t('movies.shared.year_label') %>:</strong> <%= @movie.year %></span>
@@ -35,7 +35,7 @@
         <% if @movie.synopsis.present? %>
           <div class="mb-6">
             <h3 class="text-lg font-semibold text-eerie-black mb-2 border-b border-timberwolf pb-1"><%= t('movies.show.synopsis_title') %></h3>
-            <p class="text-gray-700 leading-relaxed"><%= @movie.synopsis %></p>
+            <p class="text-gray-700 leading-relaxed"><%= @movie.translated_synopsis %></p>
           </div>
         <% end %>
 
@@ -48,7 +48,7 @@
               <div class="flex flex-wrap gap-1 justify-end">
                 <% @movie.categories.each do |category| %>
                   <span class="inline-block px-2 py-1 bg-timberwolf bg-opacity-30 text-black-olive text-xs rounded-full border border-timberwolf border-opacity-50 hover:bg-flame hover:text-floral-white transition-colors duration-200">
-                    <%= category.name %>
+                    <%= category.translated_name %>
                   </span>
                 <% end %>
               </div>

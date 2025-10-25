@@ -12,44 +12,32 @@
 # Criadas automaticamente em todos os ambientes.
 # São idempotentes — se já existirem, não serão duplicadas.
 
+puts "🌱 Populando categorias..."
+
 categories = [
-  "Ação",
-  "Animação",
-  "Aventura",
-  "Comédia",
-  "Comédia Romântica",
-  "Documentário",
-  "Drama",
-  "Espionagem",
-  "Faroeste",
-  "Ficção Científica",
-  "Fantasia",
-  "Guerra",
-  "Musical",
-  "Policial",
-  "Romance",
-  "Terror",
-  "Suspense",
-  "Mistério",
-  "Filmes Históricos",
-  "Cinema de Catástrofe",
-  "Comédia Dramática",
-  "Filmes Épicos",
-  "Erótico",
-  "Dança"
+  { key: "action", name: "Ação" },
+  { key: "animation", name: "Animação" },
+  { key: "adventure", name: "Aventura" },
+  { key: "comedy", name: "Comédia" },
+  { key: "romantic_comedy", name: "Comédia Romântica" },
+  { key: "documentary", name: "Documentário" },
+  { key: "drama", name: "Drama" },
+  { key: "espionage", name: "Espionagem" },
+  { key: "western", name: "Faroeste" },
+  { key: "sci_fi", name: "Ficção Científica" },
+  { key: "fantasy", name: "Fantasia" },
+  { key: "war", name: "Guerra" },
+  { key: "musical", name: "Musical" },
+  { key: "crime", name: "Policial" },
+  { key: "romance", name: "Romance" },
+  { key: "horror", name: "Terror" },
+  { key: "thriller", name: "Suspense" },
+  { key: "mystery", name: "Mistério" }
 ]
 
-# Em ambiente de desenvolvimento, opcionalmente limpar as categorias antigas
-if Rails.env.development?
-  puts "🧹 Limpando categorias existentes (ambiente: development)..."
-  Category.destroy_all
+categories.each do |cat|
+  category = Category.find_or_initialize_by(key: cat[:key])
+  category.update!(name: cat[:name])
 end
 
-# Criar ou atualizar categorias
-categories.each do |name|
-  Category.find_or_create_by!(name: name)
-end
-
-puts "✅ Categorias padrão criadas/atualizadas com sucesso!"
-puts "→ Total de categorias no banco: #{Category.count}"
-puts "→ Categorias: #{Category.order(:name).pluck(:name).join(', ')}"
+puts "✅ Categorias criadas/atualizadas com sucesso!"

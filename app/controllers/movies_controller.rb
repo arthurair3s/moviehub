@@ -40,7 +40,14 @@ class MoviesController < ApplicationController
     end
   end
 
-  def edit; end
+  def edit
+    authorize_movie!
+
+    # Garante tradução em inglês
+    unless @movie.translations&.key?("en")
+      TranslateMovieJob.perform_later(@movie.id, :en)
+    end
+  end
 
   def update
     if @movie.update(movie_params)
@@ -55,18 +62,18 @@ class MoviesController < ApplicationController
     redirect_to movies_path, notice: t("controllers.movies.deleted_success")
   end
 
-# IA – Preenchimento automático de filmes
-def fetch_from_ai
-  result = Ai::MovieInfoFetcher.new(params[:title]).call
+  # IA – Preenchimento automático de filmes
+  def fetch_from_ai
+    result = Ai::InfoFetcherService.new(params[:title]).call
 
-  if result[:success]
-    render json: result[:data], status: :ok
-  elsif result[:warning]
-    render json: { warning: true, message: result[:message] }, status: :ok
-  else
-    render json: { error: result[:error] }, status: :bad_request
+    if result[:success]
+      render json: result[:data], status: :ok
+    elsif result[:warning]
+      render json: { warning: true, message: result[:message] }, status: :ok
+    else
+      render json: { error: result[:error] }, status: :bad_request
+    end
   end
-end
 
   private
 
