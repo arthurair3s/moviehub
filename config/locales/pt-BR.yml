@@ -253,6 +253,7 @@ pt-BR:
       by_user: 'Por %{user}'
       added_by: 'Adicionado por %{user}'
       delete_movie_confirm: 'Tem certeza que deseja excluir este filme?'
+      delete: 'Deletar'
 
     form:
       errors_title: '%{count} erro(s) impediram o salvamento:'

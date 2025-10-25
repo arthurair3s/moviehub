@@ -23,7 +23,7 @@
           <% if user_signed_in? && @movie.user == current_user %>
             <div class="flex space-x-2">
               <%= link_to t('movies.shared.update_movie'), edit_movie_path(@movie), class: "btn-vintage text-sm" %>
-              <%= link_to t('movies.shared.cancel'),
+              <%= link_to t('movies.shared.delete'),
                     @movie,
                     data: { turbo_method: :delete, turbo_confirm: t('movies.shared.delete_movie_confirm') },
                     class: "btn-cancel" %>

@@ -254,6 +254,7 @@ en:
       by_user: 'By %{user}'
       added_by: 'Added by %{user}'
       delete_movie_confirm: 'Are you sure you want to delete this movie?'
+      delete: 'Delete'
 
     form:
       errors_title: '%{count} error(s) prevented saving:'

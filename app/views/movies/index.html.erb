@@ -150,7 +150,7 @@
             <div class="flex space-x-3">
               <%= link_to t('movies.shared.update_movie'), edit_movie_path(movie),
                   class: "text-flame hover:text-eerie-black text-sm transition-colors duration-200" %>
-              <%= link_to t('movies.shared.cancel'), movie,
+              <%= link_to t('movies.shared.delete'), movie,
                     data: { turbo_method: :delete, turbo_confirm: t('movies.shared.confirm_delete') },
                     class: "text-red-600 hover:text-red-800 text-sm transition-colors duration-200" %>
             </div>
