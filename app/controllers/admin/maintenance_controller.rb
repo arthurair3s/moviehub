@@ -1,56 +1,39 @@
+# app/controllers/admin/maintenance_controller.rb
 module Admin
   class MaintenanceController < ApplicationController
-    before_action :authenticate_user!
-    before_action :authorize_admin!
+    before_action :authenticate_user!  # garante que só admin logado acesse
+    before_action :ensure_admin        # bloqueia usuários comuns
 
     def sync_categories
-      # Remove duplicadas (caso existam)
-      duplicates = Category.group(:key).having("COUNT(*) > 1").pluck(:key)
-      duplicates.each do |dup_key|
-        Category.where(key: dup_key).offset(1).destroy_all
+      # Passo 1: identifica chaves duplicadas
+      duplicated_keys = Category
+        .select(:key)
+        .group(:key)
+        .having("COUNT(*) > 1")
+        .pluck(:key)
+
+      if duplicated_keys.empty?
+        render plain: "✅ Nenhuma categoria duplicada encontrada."
+        return
       end
 
-      # Sincroniza/atualiza categorias (versão atômica)
-      categories = [
-        { key: "action", name: "Ação" },
-        { key: "animation", name: "Animação" },
-        { key: "adventure", name: "Aventura" },
-        { key: "comedy", name: "Comédia" },
-        { key: "romantic_comedy", name: "Comédia Romântica" },
-        { key: "documentary", name: "Documentário" },
-        { key: "drama", name: "Drama" },
-        { key: "espionage", name: "Espionagem" },
-        { key: "western", name: "Faroeste" },
-        { key: "sci_fi", name: "Ficção Científica" },
-        { key: "fantasy", name: "Fantasia" },
-        { key: "war", name: "Guerra" },
-        { key: "musical", name: "Musical" },
-        { key: "crime", name: "Policial" },
-        { key: "romance", name: "Romance" },
-        { key: "horror", name: "Terror" },
-        { key: "thriller", name: "Suspense" },
-        { key: "mystery", name: "Mistério" }
-      ]
-
-      ActiveRecord::Base.transaction do
-        categories.each do |cat|
-          Category.upsert(
-            { key: cat[:key], name: cat[:name], updated_at: Time.current, created_at: Time.current },
-            unique_by: :key
-          )
-        end
+      # Passo 2: para cada key duplicada, mantém apenas a primeira e apaga o resto
+      total_removed = 0
+      duplicated_keys.each do |key|
+        duplicates = Category.where(key: key).order(:id)
+        duplicates.offset(1).destroy_all
+        total_removed += duplicates.count - 1
       end
 
-      redirect_to root_path, notice: "✅ Categorias sincronizadas com sucesso!"
-    rescue => e
-      redirect_to root_path, alert: "❌ Erro ao sincronizar categorias: #{e.message}"
+      # Passo 3: imprime o resultado
+      render plain: "🧹 Limpeza concluída: #{total_removed} duplicadas removidas."
     end
 
     private
 
-    def authorize_admin!
-      unless current_user&.email&.ends_with?("arthuraires0@gmail.com")
-        redirect_to root_path, alert: "Acesso não autorizado."
+    def ensure_admin
+      unless current_user&.email&.ends_with?("@seu_dominio.com") || current_user&.admin?
+        render plain: "🚫 Acesso negado", status: :forbidden
       end
     end
   end
