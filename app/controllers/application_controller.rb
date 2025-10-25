@@ -4,10 +4,7 @@ class ApplicationController < ActionController::Base
   private
 
   def set_locale
-    I18n.locale =
-      params[:locale].presence ||
-      extract_locale_from_header ||
-      I18n.default_locale
+  I18n.locale = params[:locale] || I18n.default_locale
   end
 
   def extract_locale_from_header

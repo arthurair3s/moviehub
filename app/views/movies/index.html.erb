@@ -3,98 +3,100 @@
   <% if params[:q].present? || params[:year].present? || params[:director].present? || params[:category_id].present? %>
     <h1 class="text-3xl font-bold text-eerie-black mb-2 heading-vintage">
       <% if params[:q].present? %>
-        Resultados para: "<%= params[:q] %>"
+        <%= t('movies.index.results_for', query: params[:q]) %>
       <% else %>
-        Filmes Filtrados
+        <%= t('movies.index.filtered_title') %>
       <% end %>
     </h1>
     <p class="text-black-olive">
-      <%= @movies.total_entries %> filme(s) encontrado(s)
+      <%= t('movies.index.found_movies', count: @movies.total_entries) %>
       <% if params[:year].present? || params[:director].present? || params[:category_id].present? %>
-        com os filtros aplicados
+        <%= t('movies.index.with_filters') %>
       <% end %>
     </p>
   <% else %>
-    <h1 class="text-3xl font-bold text-eerie-black mb-2 heading-vintage">Catálogo de Filmes</h1>
-    <p class="text-black-olive">Descubra e compartilhe seus filmes favoritos</p>
+    <h1 class="text-3xl font-bold text-eerie-black mb-2 heading-vintage"><%= t('movies.index.title') %></h1>
+    <p class="text-black-olive"><%= t('movies.index.description') %></p>
   <% end %>
 </div>
 
 <!-- Filtros e Busca Unificados -->
 <div class="mb-8 space-y-4">
-  <!-- Formulário Único para Busca e Filtros -->
   <%= form_with url: root_path, method: :get, class: "space-y-4", data: { turbo: false } do |form| %>
-    
+
     <!-- Barra de Busca -->
     <div class="flex gap-4">
-      <%= form.text_field :q, 
+      <%= form.text_field :q,
             value: params[:q],
-            placeholder: "Buscar por título, diretor ou ano...", 
+            placeholder: t('movies.index.search_placeholder'),
             class: "flex-1 px-4 py-2 border border-timberwolf rounded-lg focus:ring-2 focus:ring-flame focus:border-transparent bg-floral-white text-eerie-black placeholder-black-olive" %>
-      <%= form.submit "Buscar", class: "btn-vintage cursor-pointer" %>
+      <%= form.submit t('movies.shared.search'), class: "btn-vintage cursor-pointer" %>
     </div>
 
+    <!-- Filtros -->
     <div class="mt-3 p-4 bg-floral-white rounded-lg border border-timberwolf">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
         <!-- Filtro de Ano -->
         <div class="form-group-vintage">
-          <%= form.label :year, "Ano de Lançamento", class: "form-label-vintage" %>
-          <%= form.select :year, 
-                options_for_select([["Todos os anos", ""]] + @years.map { |y| [y, y] }, params[:year]),
+          <%= form.label :year, t('movies.index.year_filter'), class: "form-label-vintage" %>
+          <%= form.select :year,
+                options_for_select([[t('movies.index.all_years'), ""]] + @years.map { |y| [y, y] }, params[:year]),
                 {},
                 class: "form-input-vintage cursor-pointer" %>
         </div>
 
         <!-- Filtro de Diretor -->
         <div class="form-group-vintage">
-          <%= form.label :director, "Diretor", class: "form-label-vintage" %>
-          <%= form.select :director, 
-                options_for_select([["Todos os diretores", ""]] + @directors.map { |d| [d, d] }, params[:director]),
+          <%= form.label :director, t('movies.index.director_filter'), class: "form-label-vintage" %>
+          <%= form.select :director,
+                options_for_select([[t('movies.index.all_directors'), ""]] + @directors.map { |d| [d, d] }, params[:director]),
                 {},
                 class: "form-input-vintage cursor-pointer" %>
         </div>
 
         <!-- Filtro de Categoria -->
         <div class="form-group-vintage">
-          <%= form.label :category_id, "Categoria", class: "form-label-vintage" %>
-          <%= form.select :category_id, 
-                options_for_select([["Todas as categorias", ""]] + @categories.map { |c| [c.name, c.id] }, params[:category_id]),
+          <%= form.label :category_id, t('movies.index.category_filter'), class: "form-label-vintage" %>
+          <%= form.select :category_id,
+                options_for_select([[t('movies.index.all_categories'), ""]] + @categories.map { |c| [c.name, c.id] }, params[:category_id]),
                 {},
                 class: "form-input-vintage cursor-pointer" %>
         </div>
+
       </div>
     </div>
 
     <!-- Botões de Ação -->
     <div class="flex gap-2">
-      <%= form.submit "Aplicar Busca e Filtros", class: "btn-vintage cursor-pointer flex-1" %>
-      <%= link_to "Limpar Tudo", root_path, class: "px-4 py-2 border border-timberwolf text-black-olive rounded-lg hover:bg-timberwolf hover:bg-opacity-20 transition-colors duration-200" %>
+      <%= form.submit t('movies.shared.apply_filters'), class: "btn-vintage cursor-pointer flex-1" %>
+      <%= link_to t('movies.shared.clear_all'), root_path, class: "px-4 py-2 border border-timberwolf text-black-olive rounded-lg hover:bg-timberwolf hover:bg-opacity-20 transition-colors duration-200" %>
     </div>
   <% end %>
 
   <!-- Filtros Ativos -->
   <% if params[:year].present? || params[:director].present? || params[:category_id].present? %>
     <div class="flex flex-wrap gap-2 items-center p-3 bg-timberwolf bg-opacity-10 rounded-lg border border-timberwolf">
-      <span class="text-sm text-black-olive">Filtros ativos:</span>
-      
+      <span class="text-sm text-black-olive"><%= t('movies.index.filters_active') %></span>
+
       <% safe_params = params.to_unsafe_h.to_h %>
-      
+
       <% if params[:year].present? %>
         <%= link_to root_path(safe_params.except('year', 'page')), class: "inline-flex items-center px-3 py-1 bg-flame text-floral-white rounded-full text-sm hover:bg-opacity-90 transition-colors" do %>
-          Ano: <%= params[:year] %> ×
+          <%= "#{t('movies.index.year_filter')}: #{params[:year]} ×" %>
         <% end %>
       <% end %>
-      
+
       <% if params[:director].present? %>
         <%= link_to root_path(safe_params.except('director', 'page')), class: "inline-flex items-center px-3 py-1 bg-flame text-floral-white rounded-full text-sm hover:bg-opacity-90 transition-colors" do %>
-          Diretor: <%= params[:director] %> ×
+          <%= "#{t('movies.index.director_filter')}: #{params[:director]} ×" %>
         <% end %>
       <% end %>
-      
+
       <% if params[:category_id].present? %>
         <% category = @categories.find { |c| c.id.to_s == params[:category_id] } %>
         <%= link_to root_path(safe_params.except('category_id', 'page')), class: "inline-flex items-center px-3 py-1 bg-flame text-floral-white rounded-full text-sm hover:bg-opacity-90 transition-colors" do %>
-          Categoria: <%= category&.name %> ×
+          <%= "#{t('movies.index.category_filter')}: #{category&.name} ×" %>
         <% end %>
       <% end %>
     </div>
@@ -105,33 +107,31 @@
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
   <% @movies.each do |movie| %>
     <div class="card-vintage group relative">
-      <!-- Easter egg de filme no hover -->
       <div class="movie-easter-egg absolute inset-0 z-0 opacity-0 group-hover:opacity-5 transition-opacity duration-300">
-        <!-- Ícone sutil de filme -->
         <svg class="w-full h-full" fill="currentColor" viewBox="0 0 24 24">
           <path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-4z"/>
         </svg>
       </div>
-      
+
       <div class="p-6 relative z-10">
         <h3 class="text-xl font-semibold text-eerie-black mb-2">
           <%= link_to movie.title, movie, class: "hover:text-flame transition-colors duration-200" %>
         </h3>
-        
+
         <div class="text-sm text-black-olive mb-3 space-y-1">
-          <p><strong class="text-eerie-black">Diretor:</strong> <%= movie.director %></p>
-          <p><strong class="text-eerie-black">Ano:</strong> <%= movie.year %></p>
-          <p><strong class="text-eerie-black">Duração:</strong> <%= movie.duration %> min</p>
+          <p><strong class="text-eerie-black"><%= t('movies.shared.director_label') %>:</strong> <%= movie.director %></p>
+          <p><strong class="text-eerie-black"><%= t('movies.shared.year_label') %>:</strong> <%= movie.year %></p>
+          <p><strong class="text-eerie-black"><%= t('movies.shared.duration_label') %>:</strong> <%= movie.duration %> min</p>
         </div>
 
         <% if movie.synopsis.present? %>
-          <p class="text-eerie-black text-sm mb-4 line-clamp-3 leading-relaxed"><strong>Sinopse: </strong><%= movie.synopsis %></p>
+          <p class="text-eerie-black text-sm mb-4 line-clamp-3 leading-relaxed"><strong><%= t('movies.shared.synopsis_label') %>: </strong><%= movie.synopsis %></p>
         <% end %>
 
         <% if movie.categories.any? %>
           <div class="flex flex-wrap gap-1 mb-4">
             <% movie.categories.each do |category| %>
-               <span class="inline-block px-2 py-1 bg-timberwolf bg-opacity-30 text-black-olive text-xs rounded-full border border-timberwolf border-opacity-50 hover:bg-flame hover:text-floral-white transition-colors duration-200">
+              <span class="inline-block px-2 py-1 bg-timberwolf bg-opacity-30 text-black-olive text-xs rounded-full border border-timberwolf border-opacity-50 hover:bg-flame hover:text-floral-white transition-colors duration-200">
                 <%= category.name %>
               </span>
             <% end %>
@@ -140,14 +140,14 @@
 
         <div class="flex justify-between items-center pt-3 border-t border-timberwolf">
           <span class="text-xs text-black-olive">
-            Por <%= movie.user.display_name %>
+            <%= t('movies.shared.by_user', user: movie.user.display_name) %>
           </span>
-          
+
           <% if user_signed_in? && movie.user == current_user %>
             <div class="flex space-x-3">
-              <%= link_to "Editar", edit_movie_path(movie), class: "text-flame hover:text-eerie-black text-sm transition-colors duration-200" %>
-              <%= link_to "Excluir", movie, 
-                    data: { turbo_method: :delete, turbo_confirm: "Tem certeza?" }, 
+              <%= link_to t('movies.shared.update_movie'), edit_movie_path(movie), class: "text-flame hover:text-eerie-black text-sm transition-colors duration-200" %>
+              <%= link_to t('movies.shared.cancel'), movie,
+                    data: { turbo_method: :delete, turbo_confirm: t('movies.shared.confirm_delete') },
                     class: "text-red-600 hover:text-red-800 text-sm transition-colors duration-200" %>
             </div>
           <% end %>
@@ -161,29 +161,26 @@
 <% if @movies.total_pages > 1 %>
   <div class="flex justify-center items-center space-x-4 mt-8">
     <% safe_params = params.to_unsafe_h.to_h.except('page') %>
-    
-    <!-- Botão Anterior -->
+
     <% if @movies.previous_page %>
-      <%= link_to '← Anterior', root_path(safe_params.merge(page: @movies.previous_page)), 
+      <%= link_to t('movies.shared.previous'), root_path(safe_params.merge(page: @movies.previous_page)),
             class: "px-4 py-2 btn-vintage text-sm",
             data: { turbo: false } %>
     <% else %>
-      <span class="px-4 py-2 border border-timberwolf rounded-lg text-timberwolf opacity-50 cursor-not-allowed text-sm">← Anterior</span>
+      <span class="px-4 py-2 border border-timberwolf rounded-lg text-timberwolf opacity-50 cursor-not-allowed text-sm"><%= t('movies.shared.previous') %></span>
     <% end %>
-    
-    <!-- Página atual -->
+
     <span class="text-sm text-black-olive">
-      Página <strong class="text-eerie-black"><%= @movies.current_page %></strong> 
+      Página <strong class="text-eerie-black"><%= @movies.current_page %></strong>
       de <strong class="text-eerie-black"><%= @movies.total_pages %></strong>
     </span>
-    
-    <!-- Botão Próxima -->
+
     <% if @movies.next_page %>
-      <%= link_to 'Próxima →', root_path(safe_params.merge(page: @movies.next_page)), 
+      <%= link_to t('movies.shared.next'), root_path(safe_params.merge(page: @movies.next_page)),
             class: "px-4 py-2 btn-vintage text-sm",
             data: { turbo: false } %>
     <% else %>
-      <span class="px-4 py-2 border border-timberwolf rounded-lg text-timberwolf opacity-50 cursor-not-allowed text-sm">Próxima →</span>
+      <span class="px-4 py-2 border border-timberwolf rounded-lg text-timberwolf opacity-50 cursor-not-allowed text-sm"><%= t('movies.shared.next') %></span>
     <% end %>
   </div>
 <% end %>
@@ -196,10 +193,10 @@
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"></path>
       </svg>
     </div>
-    <h3 class="text-lg font-medium text-eerie-black mb-2">Nenhum filme encontrado</h3>
-    <p class="text-black-olive mb-4">Seja o primeiro a adicionar um filme ao catálogo!</p>
+    <h3 class="text-lg font-medium text-eerie-black mb-2"><%= t('movies.shared.no_movies') %></h3>
+    <p class="text-black-olive mb-4"><%= t('movies.index.empty_message') %></p>
     <% if user_signed_in? %>
-      <%= link_to "Adicionar Primeiro Filme", new_movie_path, class: "btn-vintage" %>
+      <%= link_to t('movies.shared.add_first_movie'), new_movie_path, class: "btn-vintage" %>
     <% end %>
   </div>
 <% end %>

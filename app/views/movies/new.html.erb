@@ -1,13 +1,12 @@
-<!-- app/views/movies/new.html.erb -->
 <div class="max-w-3xl mx-auto">
   <div class="mb-8">
-    <h1 class="text-3xl font-bold text-eerie-black mb-2 heading-vintage">Novo Filme</h1>
-    <p class="text-black-olive">Adicione um novo filme ao seu catálogo</p>
+    <h1 class="text-3xl font-bold text-eerie-black mb-2 heading-vintage"><%= t('movies.new.title') %></h1>
+    <p class="text-black-olive"><%= t('movies.new.subtitle') %></p>
   </div>
 
   <%= render "form", movie: @movie %>
 
   <div class="mt-6 pt-6 border-t border-timberwolf">
-    <%= link_to "← Voltar para Catálogo", root_path, class: "text-flame hover:text-eerie-black transition-colors duration-200 font-medium" %>
+    <%= link_to t('movies.shared.back_to_catalog'), root_path, class: "text-flame hover:text-eerie-black transition-colors duration-200 font-medium" %>
   </div>
 </div>

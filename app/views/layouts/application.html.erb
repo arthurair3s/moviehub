@@ -1,14 +1,12 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>MovieHub</title>
+    <title><%= t('layouts.application.brand') %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
-    
     <%= stylesheet_link_tag "custom", "data-turbo-track": "reload" %>
-    
     <%= javascript_importmap_tags %>
     <script src="https://cdn.tailwindcss.com"></script>
   </head>
@@ -18,56 +16,64 @@
     <nav class="nav-vintage">
       <div class="container mx-auto px-4">
         <div class="flex justify-between items-center py-4">
-          <!-- Logo à esquerda -->
-          <%= link_to "MovieHub", root_path, class: "text-2xl font-bold text-floral-white hover:text-floral-white" %>
-          
+          <!-- Logo -->
+          <%= link_to t('layouts.application.brand'), root_path, class: "text-2xl font-bold text-floral-white hover:text-floral-white" %>
+
           <div class="flex items-center space-x-4">
-            <!-- Links principais (apenas em desktop) -->
+            <!-- Navegação principal -->
             <div class="hidden md:flex items-center space-x-4">
               <% if user_signed_in? %>
-                <% if !current_page?(root_path) %>
-                  <%= link_to "Catálogo", root_path, class: "nav-link-vintage" %>
+                <% unless current_page?(root_path) %>
+                  <%= link_to t('layouts.application.catalog'), root_path, class: "nav-link-vintage" %>
                 <% end %>
-                <%= link_to "Adicionar Filme", new_movie_path, class: "nav-link-vintage" %>
+                <%= link_to t('layouts.application.add_movie'), new_movie_path, class: "nav-link-vintage" %>
               <% end %>
             </div>
-            
+
+            <!-- Botões de idioma -->
+            <div class="flex items-center space-x-2">
+              <%= link_to "🇧🇷 PT-BR", url_for(locale: :'pt-BR'),
+                  class: "px-3 py-1 border border-timberwolf rounded-lg text-black-olive bg-floral-white hover:bg-flame hover:text-floral-white transition-colors duration-200 text-sm font-medium" %>
+
+              <%= link_to "🇺🇸 EN", url_for(locale: :en),
+                  class: "px-3 py-1 border border-timberwolf rounded-lg text-black-olive bg-floral-white hover:bg-flame hover:text-floral-white transition-colors duration-200 text-sm font-medium" %>
+            </div>
+
             <% if user_signed_in? %>
               <!-- Menu Dropdown do Usuário -->
               <div class="relative group" data-controller="dropdown">
-                <!-- Botão do Avatar -->
+                <!-- Avatar -->
                 <button class="flex items-center justify-center w-10 h-10 bg-flame text-floral-white rounded-full font-semibold hover:bg-opacity-90 transition-all duration-200 border-2 border-floral-white shadow-lg hover:scale-105 focus:outline-none focus:ring-2 focus:ring-flame focus:ring-opacity-50">
                   <%= current_user.display_name[0].upcase %>
                 </button>
-                
-                <!-- Menu Dropdown -->
+
+                <!-- Dropdown -->
                 <div class="absolute right-0 top-12 w-48 bg-floral-white rounded-lg shadow-xl border border-timberwolf opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform group-hover:translate-y-0 translate-y-2 z-50">
-                  <!-- Cabeçalho do Menu -->
+                  <!-- Cabeçalho -->
                   <div class="p-3 border-b border-timberwolf bg-timberwolf bg-opacity-10">
                     <p class="text-sm font-semibold text-eerie-black truncate"><%= current_user.display_name %></p>
                     <p class="text-xs text-black-olive truncate"><%= current_user.email %></p>
                   </div>
-                  
-                  <!-- Itens do Menu -->
+
+                  <!-- Itens -->
                   <div class="p-2">
                     <%= link_to edit_profile_path, class: "flex items-center w-full px-3 py-2 text-sm text-eerie-black rounded-lg hover:bg-timberwolf hover:bg-opacity-20 transition-colors duration-150 group/menu-item" do %>
-                      <span class="mr-2">👤</span>
-                      Meu Perfil
+                      <span class="mr-2"><%= t('layouts.application.profile_icon') %></span>
+                      <%= t('layouts.application.my_profile') %>
                     <% end %>
-                    
-                    <%= link_to destroy_user_session_path, 
-                          data: { turbo_method: :delete }, 
+
+                    <%= link_to destroy_user_session_path,
+                          data: { turbo_method: :delete },
                           class: "flex items-center w-full px-3 py-2 text-sm text-red-600 rounded-lg hover:bg-red-50 transition-colors duration-150 group/menu-item" do %>
-                      <span class="mr-2">🚪</span>
-                      Sair
+                      <span class="mr-2"><%= t('layouts.application.logout_icon') %></span>
+                      <%= t('layouts.application.logout') %>
                     <% end %>
                   </div>
                 </div>
               </div>
-
             <% else %>
-              <%= link_to "Entrar", new_user_session_path, class: "nav-link-vintage" %>
-              <%= link_to "Cadastrar", new_user_registration_path, class: "nav-link-vintage" %>
+              <%= link_to t('layouts.application.sign_in'), new_user_session_path, class: "nav-link-vintage" %>
+              <%= link_to t('layouts.application.sign_up'), new_user_registration_path, class: "nav-link-vintage" %>
             <% end %>
           </div>
         </div>
@@ -79,12 +85,10 @@
       <div class="fixed top-20 right-4 z-50 max-w-sm">
         <div class="bg-green-50 border border-green-200 text-green-700 px-4 py-2 rounded-lg text-sm flex items-center justify-between shadow-lg">
           <div class="flex items-center">
-            <span class="text-green-500 mr-2">✓</span>
+            <span class="text-green-500 mr-2"><%= t('layouts.application.success_prefix') %></span>
             <span><%= notice %></span>
           </div>
-          <button type="button" class="text-green-500 hover:text-green-700 ml-2" onclick="this.parentElement.parentElement.remove()">
-            ×
-          </button>
+          <button type="button" class="text-green-500 hover:text-green-700 ml-2" onclick="this.parentElement.parentElement.remove()">×</button>
         </div>
       </div>
     <% end %>
@@ -93,12 +97,10 @@
       <div class="fixed top-20 right-4 z-50 max-w-sm">
         <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-2 rounded-lg text-sm flex items-center justify-between shadow-lg">
           <div class="flex items-center">
-            <span class="text-red-500 mr-2">⚠</span>
+            <span class="text-red-500 mr-2"><%= t('layouts.application.error_prefix') %></span>
             <span><%= alert %></span>
           </div>
-          <button type="button" class="text-red-500 hover:text-red-700 ml-2" onclick="this.parentElement.parentElement.remove()">
-            ×
-          </button>
+          <button type="button" class="text-red-500 hover:text-red-700 ml-2" onclick="this.parentElement.parentElement.remove()">×</button>
         </div>
       </div>
     <% end %>
@@ -111,29 +113,16 @@
     <!-- Footer -->
     <footer class="bg-eerie-black text-floral-white py-6 mt-12 border-t-4 border-flame">
       <div class="container mx-auto px-4 text-center">
-        <p>&copy; 2025 MovieHub - Sistema de Catálogo de Filmes</p>
-        <p class="text-timberwolf text-sm mt-2">Onde a nostalgia encontra o cinema</p>
+        <p><%= t('layouts.application.copyright', year: Time.current.year) %></p>
+        <p class="text-timberwolf text-sm mt-2"><%= t('layouts.application.tagline') %></p>
       </div>
     </footer>
 
     <style>
-      /* Estilos para o dropdown */
-      .group:hover .group-hover\:visible {
-        visibility: visible;
-      }
-      
-      .group:hover .group-hover\:opacity-100 {
-        opacity: 1;
-      }
-      
-      .group:hover .group-hover\:translate-y-0 {
-        transform: translateY(0);
-      }
-      
-      /* Efeito de hover nos itens do menu */
-      .group\/menu-item:hover {
-        transform: translateX(2px);
-      }
+      .group:hover .group-hover\:visible { visibility: visible; }
+      .group:hover .group-hover\:opacity-100 { opacity: 1; }
+      .group:hover .group-hover\:translate-y-0 { transform: translateY(0); }
+      .group\/menu-item:hover { transform: translateX(2px); }
     </style>
   </body>
 </html>

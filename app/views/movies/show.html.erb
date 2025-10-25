@@ -1,31 +1,31 @@
 <div class="max-w-7xl mx-auto">
   <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-    <!-- Card de Informações do Filme (2/3 da largura) -->
+    <!-- Card de Informações do Filme -->
     <div class="lg:col-span-2">
       <div class="card-vintage p-6 relative overflow-hidden">
-        <!-- Banner do poster -->
         <% if @movie.poster.attached? %>
           <div class="mb-6 -mx-6 -mt-6 flex justify-center items-center bg-eerie-black bg-opacity-10 min-h-80">
             <%= image_tag @movie.poster, class: "max-w-full max-h-96 object-contain" %>
           </div>
         <% end %>
 
-        <!-- Conteúdo principal do card -->
+        <!-- Conteúdo principal -->
         <div class="flex justify-between items-start mb-4">
           <div>
             <h1 class="text-3xl font-bold text-eerie-black mb-2 heading-vintage"><%= @movie.title %></h1>
             <div class="flex flex-wrap gap-4 text-sm text-black-olive mb-4">
-              <span><strong>Diretor:</strong> <%= @movie.director %></span>
-              <span><strong>Ano:</strong> <%= @movie.year %></span>
-              <span><strong>Duração:</strong> <%= @movie.duration %> minutos</span>
+              <span><strong><%= t('movies.shared.director_label') %>:</strong> <%= @movie.director %></span>
+              <span><strong><%= t('movies.shared.year_label') %>:</strong> <%= @movie.year %></span>
+              <span><strong><%= t('movies.shared.duration_label') %>:</strong> <%= @movie.duration %> min</span>
             </div>
           </div>
-          
+
           <% if user_signed_in? && @movie.user == current_user %>
             <div class="flex space-x-2">
-              <%= link_to "Editar", edit_movie_path(@movie), class: "btn-vintage text-sm" %>
-              <%= link_to "Excluir", @movie, 
-                    data: { turbo_method: :delete, turbo_confirm: "Tem certeza que deseja excluir este filme?" }, 
+              <%= link_to t('movies.shared.update_movie'), edit_movie_path(@movie), class: "btn-vintage text-sm" %>
+              <%= link_to t('movies.shared.cancel'),
+                    @movie,
+                    data: { turbo_method: :delete, turbo_confirm: t('movies.shared.delete_movie_confirm') },
                     class: "bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded text-sm transition-colors duration-200" %>
             </div>
           <% end %>
@@ -34,18 +34,16 @@
         <!-- Sinopse -->
         <% if @movie.synopsis.present? %>
           <div class="mb-6">
-            <h3 class="text-lg font-semibold text-eerie-black mb-2 border-b border-timberwolf pb-1">Sinopse</h3>
+            <h3 class="text-lg font-semibold text-eerie-black mb-2 border-b border-timberwolf pb-1"><%= t('movies.show.synopsis_title') %></h3>
             <p class="text-gray-700 leading-relaxed"><%= @movie.synopsis %></p>
           </div>
         <% end %>
 
-        <!-- Rodapé do card - Informações do usuário e categorias -->
+        <!-- Rodapé -->
         <div class="text-sm text-black-olive border-t border-timberwolf pt-4">
           <div class="flex justify-between items-center">
-            <!-- Informação do usuário à esquerda -->
-            <p>Adicionado por <strong class="text-eerie-black"><%= @movie.user.display_name %></strong></p>
-            
-            <!-- Categorias à direita -->
+            <p><%= t('movies.shared.added_by', user: @movie.user.display_name) %></p>
+
             <% if @movie.categories.any? %>
               <div class="flex flex-wrap gap-1 justify-end">
                 <% @movie.categories.each do |category| %>
@@ -60,39 +58,38 @@
       </div>
     </div>
 
-    <!-- Card de Comentários (1/3 da largura) -->
+    <!-- Card de Comentários -->
     <div class="lg:col-span-1">
       <div class="card-vintage p-6">
-        <h3 class="text-xl font-semibold text-eerie-black mb-4 heading-vintage">Comentários</h3>
+        <h3 class="text-xl font-semibold text-eerie-black mb-4 heading-vintage"><%= t('movies.shared.comments') %></h3>
 
-        <!-- Comment Form -->
+        <!-- Formulário de Comentário -->
         <% if user_signed_in? || !user_signed_in? %>
           <%= form_with model: [@movie, Comment.new], class: "mb-6" do |form| %>
             <% if !user_signed_in? %>
               <div class="form-group-vintage mb-3">
-                <%= form.label :anonymous_name, "Seu nome", class: "form-label-vintage" %>
-                <%= form.text_field :anonymous_name, 
+                <%= form.label :anonymous_name, t('movies.shared.anonymous_name_label'), class: "form-label-vintage" %>
+                <%= form.text_field :anonymous_name,
                       class: "form-input-vintage",
                       placeholder: "Como quer ser chamado...",
                       maxlength: 50 %>
-                <p class="text-xs text-black-olive mt-1">
-                  🔓 Comentando como visitante
-                </p>
+                <p class="text-xs text-black-olive mt-1"><%= t('movies.show.comment_as_guest') %></p>
               </div>
             <% else %>
               <p class="text-sm text-black-olive mb-3">
-                Comentando como <strong class="text-eerie-black"><%= current_user.display_name %></strong>
+                <%= t('movies.shared.commenting_as') %>
+                <strong class="text-eerie-black"><%= current_user.display_name %></strong>
               </p>
             <% end %>
 
             <div class="mb-3">
-              <%= form.text_area :content, 
+              <%= form.text_area :content,
                     rows: 3,
-                    placeholder: "Deixe seu comentário...", 
+                    placeholder: t('movies.shared.comment_placeholder'),
                     class: "form-textarea-vintage w-full",
                     maxlength: 1000 %>
             </div>
-            <%= form.submit "Comentar", class: "btn-vintage cursor-pointer w-full" %>
+            <%= form.submit t('movies.shared.comment_submit'), class: "btn-vintage cursor-pointer w-full" %>
           <% end %>
         <% else %>
           <p class="text-gray-600 mb-4 text-sm">
@@ -100,7 +97,7 @@
           </p>
         <% end %>
 
-        <!-- Comments List -->
+        <!-- Lista de Comentários -->
         <div class="space-y-4 max-h-96 overflow-y-auto">
           <% @movie.comments.recent.each do |comment| %>
             <div class="border-b border-timberwolf pb-4 last:border-b-0 group">
@@ -108,19 +105,18 @@
                 <span class="font-medium text-eerie-black flex items-center text-sm">
                   <%= comment.author_name %>
                   <% if comment.anonymous? %>
-                    <span class="text-xs text-black-olive ml-2 bg-timberwolf bg-opacity-20 px-2 py-1 rounded">Visitante</span>
+                    <span class="text-xs text-black-olive ml-2 bg-timberwolf bg-opacity-20 px-2 py-1 rounded"><%= t('movies.shared.visitor_tag') %></span>
                   <% end %>
                 </span>
-                <span class="text-xs text-black-olive">
-                  <%= time_ago_in_words(comment.created_at) %> atrás
-                </span>
+                <span class="text-xs text-black-olive"><%= time_ago_in_words(comment.created_at) %> atrás</span>
               </div>
               <p class="text-eerie-black text-sm"><%= comment.content %></p>
-              
+
               <% if user_signed_in? && comment.user == current_user && !comment.anonymous? %>
                 <div class="mt-2">
-                  <%= link_to "Excluir", movie_comment_path(@movie, comment), 
-                        data: { turbo_method: :delete, turbo_confirm: "Excluir comentário?" }, 
+                  <%= link_to t('movies.shared.delete_comment'),
+                        movie_comment_path(@movie, comment),
+                        data: { turbo_method: :delete, turbo_confirm: t('movies.shared.delete_comment') },
                         class: "text-red-600 hover:text-red-800 text-xs transition-colors duration-200" %>
                 </div>
               <% end %>
@@ -134,7 +130,7 @@
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
                 </svg>
               </div>
-              <p class="text-black-olive text-sm">Nenhum comentário ainda.</p>
+              <p class="text-black-olive text-sm"><%= t('movies.shared.no_comments') %></p>
             </div>
           <% end %>
         </div>

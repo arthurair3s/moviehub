@@ -1,231 +1,115 @@
 en:
-  moviehub:
-    comments:
-      create:
-        commentscreate_9e563d: Comments#create
-        find_me_in_appviewscommentscreatehtmlerb_13061e: Find me in app/views/comments/create.html.erb
-      destroy:
-        commentsdestroy_93a9e8: Comments#destroy
-        find_me_in_appviewscommentsdestroyhtmlerb_620a09: Find me in app/views/comments/destroy.html.erb
-    controllers:
-      comments_controller:
-        comentário_publicado_com_sucesso_5f5304: Comment publicado com sucesso.
-        comentário_removido_com_sucesso_36e945: Comment removido com sucesso.
-        não_foi_possível_publicar_o_comentário_commenterrorsfull_messagesjoin_2d4c47: 'Não foi possível publicar o comentário: #{@comment.errors.full_messages.join('
-        por_favor_informe_um_nome_para_comentar_331bea: Por favor, informe um Name para comentar.
-        você_não_pode_apagar_este_comentário_80f3ea: Você não pode apagar este comentário.
-      movies_controller:
-        filme_atualizado_3f0a5a: Movie atualizado!
-        filme_cadastrado_com_sucesso_ff801a: Movie cadastrado com sucesso!
-        filme_removido_061137: Movie removido.
-        você_não_tem_permissão_para_isso_62f0f8: Você não tem permissão para isso.
-      users_controller:
-        perfil_atualizado_com_sucesso_5f7232: Perfil atualizado com sucesso!
-    devise:confirmations:
-      new:
-        acesso_completo_a_todos_os_recursos_do_moviehub_c7a5ad: Acesso completo a todos os recursos do MovieHub
-        adicione_nosso_email_à_sua_lista_de_contatos_613cb4: Adicione nosso Email à sua lista de contatos
-        capacidade_de_adicionar_e_editar_filmes_3e0334: Capacidade de adicionar e Edit Movies
-        certifique-se_de_que_digitou_o_email_corretamente_cf80de: Certifique-se de que digitou o Email corretamente
-        comentar_e_interagir_com_a_comunidade_2c55cf: Comment e interagir com a comunidade
-        dicas_para_encontrar_o_email_83ac24: '💡 Dicas para encontrar o email:'
-        entre_em_contato_com_o_suporte_a68881: Entre em contato com o suporte
-        não_recebeu_o_email_de_confirmação_63e0f3: Não recebeu o Email de confirmação?
-        por_que_confirmar_meu_email_c4a27e: 🎬 Por que Confirm meu email?
-        procure_por_moviehub_ou_confirmação_de_conta_4c5855: Procure por "MovieHub" ou "Confirmação de conta"
-        recuperação_de_senha_em_caso_de_esquecimento_f0affd: Recuperação de Password em caso de esquecimento
-        reenviar_confirmação_bbb9ad: Reenviar Confirmação
-        reenviar_instruções_de_confirmação_9e52bd: Reenviar instruções de confirmação
-        seuemailcom_90c48e: seu@email.com
-        verifique_sua_pasta_de_spam_ou_lixo_eletrônico_835963: Verifique sua pasta de spam ou lixo eletrônico
-    devise:mailer:
-      confirmation_instructions:
-        confirm_my_account_a168c2: Confirm my account
-        welcome_ca4f9d: Welcome
-        you_can_confirm_your_account_email_through_the_link_below_b348da: 'You can confirm your account Email through the link below:'
-      email_changed:
-        hello_f7ff9e: Hello
-        were_contacting_you_to_notify_you_that_your_email_has_been_changed_to_253cd8: We're contacting you to notify you that your Email has been changed to
-        were_contacting_you_to_notify_you_that_your_email_is_being_changed_to_0cc592: We're contacting you to notify you that your Email is being changed to
-      password_change:
-        hello_f7ff9e: Hello
-        were_contacting_you_to_notify_you_that_your_password_has_been_changed_fecab0: We're contacting you to notify you that your password has been changed.
-      reset_password_instructions:
-        change_my_password_cc3bff: Change my password
-        hello_f7ff9e: Hello
-        if_you_didnt_request_this_please_ignore_this_email_b5e8b1: If you didn't request this, please ignore this email.
-        someone_has_requested_a_link_to_change_your_password_you_can_do_this_through_the_link_below_75414a: Someone has requested a link to change your password. You can do this through the link below.
-        your_password_wont_change_until_you_access_the_link_above_and_create_a_new_one_e305a9: Your password won't change until you access the link above and create a new one.
-      unlock_instructions:
-        click_the_link_below_to_unlock_your_account_3582bd: 'Click the link below to unlock your account:'
-        hello_f7ff9e: Hello
-        unlock_my_account_68a1bb: Unlock my account
-        your_account_has_been_locked_due_to_an_excessive_number_of_unsuccessful_sign_in_attempts_9fb62e: Your account has been locked due to an excessive number of unsuccessful sign in attempts.
-    devise:passwords:
-      edit:
-        alterar_senha_4307ac: Alterar Password
-        caracteres_04ff0b: caracteres
-        defina_sua_nova_senha_a70173: Defina sua nova Password
-        dicas_para_uma_senha_segura_49701b: '💡 Dicas para uma Password segura:'
-        digite_a_senha_novamente_8d1c92: Digite a Password novamente
-        digite_sua_nova_senha_85f9a4: Digite sua nova Password
-        evite_sequências_óbvias_como_123456_ou_senha_f8a277: Evite sequências óbvias como "123456" ou "senha"
-        inclua_números_e_símbolos_especiais_316cfe: Inclua números e símbolos especiais
-        não_use_informações_pessoais_como_data_de_nascimento_64bc6c: Não use informações pessoais como data de nascimento
-        use_uma_combinação_de_letras_maiúsculas_e_minúsculas_cd6d3f: Use uma combinação de letras maiúsculas e minúsculas
-      new:
-        entre_em_contato_com_o_suporte_a68881: Entre em contato com o suporte
-        enviar_instruções_de_recuperação_6db1f4: Submit instruções de recuperação
-        esqueceu_sua_senha_23fda1: Forgot your password?
-        o_link_é_válido_por_um_período_limitado_de_tempo_3eddb8: O link é válido por um período limitado de tempo
-        se_ainda_tiver_problemas_entre_em_contato_com_o_suporte_c3acbc: Se ainda tiver problemas, entre em contato com o suporte
-        seuemailcom_90c48e: seu@email.com
-        vamos_te_ajudar_a_recuperar_o_acesso_e99f2d: Vamos te ajudar a recuperar o acesso
-        verifique_sua_pasta_de_spam_caso_não_encontre_o_email_c3e65e: Verifique sua pasta de spam caso não encontre o Email
-        você_receberá_um_email_com_um_link_para_redefinir_sua_senha_70d6e3: Você receberá um Email com um link para redefinir sua Password
-        ℹ_o_que_acontece_a_seguir_19b210: ℹ️ O que acontece a seguir?
-    devise:registrations:
-      edit:
-        alterar_senha_f0ecf2: 🔐 Alterar Password
-        atenção_42ea9c: 'Atenção:'
-        atualizar_perfil_30094a: Update Perfil
-        atualize_suas_informações_pessoais_b39fcf: Atualize suas informações pessoais
-        cancelar_minha_conta_26e07e: Cancel Minha Conta
-        cancelar_minha_conta_f14043: 🚫 Cancel Minha Conta
-        caracteres_04ff0b: caracteres
-        confirme_a_nova_senha_50c73a: Confirme a nova Password
-        deixe_em_branco_para_manter_a_atual_9119ca: Deixe em branco para manter a atual
-        digite_sua_senha_atual_para_confirmar_c37918: Digite sua Password atual para Confirm
-        editar_perfil_c8d09d: Edit Perfil
-        esta_ação_é_permanente_e_não_pode_ser_desfeita_todos_os_seus_filmes_e_comentários_serão_excluídos_3a3add: Esta Action é permanente e não pode ser desfeita. Todos os seus Movies e Comments serão excluídos.
-        insatisfeito_com_o_moviehub_2ecfc2: Insatisfeito com o MovieHub?
-        seu_nome_completo_d90507: Seu Name completo
-        seuemailcom_90c48e: seu@email.com
-        voltar_d90015: ← Back
-        voltar_para_o_catálogo_a26d59: 📚 Back para o Catálogo
-      new:
-        cadastrar_625c45: Cadastrar
-        caracteres_04ff0b: caracteres
-        combine_letras_números_e_símbolos_640c5d: Combine letras, números e símbolos
-        criar_conta_c80a5e: Create Conta
-        dicas_de_segurança_1edfc9: '💡 Dicas de segurança:'
-        digite_a_senha_novamente_8d1c92: Digite a Password novamente
-        evite_informações_pessoais_óbvias_c2156a: Evite informações pessoais óbvias
-        junte-se_à_nossa_comunidade_cinéfila_e983c5: Junte-se à nossa comunidade cinéfila
-        seu_nome_completo_d90507: Seu Name completo
-        seuemailcom_90c48e: seu@email.com
-        sua_senha_secreta_2674ba: Sua Password secreta
-        use_uma_senha_única_para_cada_site_4c7a7f: Use uma Password única para cada site
-    devise:sessions:
-      new:
-        acesse_sua_conta_do_moviehub_f63cd1: Acesse sua conta do MovieHub
-        entrar_7573ba: Sign in
-        seuemailcom_90c48e: seu@email.com
-        sua_senha_d3370e: Sua Password
-    devise:shared:
-      _links:
-        esqueceu_sua_senha_23fda1: Forgot your password?
-        já_tem_uma_conta_fazer_login_2f496f: Já tem uma conta? Fazer login
-        não_recebeu_instruções_de_confirmação_b69acb: Não recebeu instruções de confirmação?
-        não_recebeu_instruções_de_desbloqueio_5b2985: Não recebeu instruções de desbloqueio?
-    devise:unlocks:
-      new:
-        resend_unlock_instructions_adb70b: Resend unlock instructions
-    layouts:
-      application:
-        adicionar_filme_4201e6: Adicionar Movie
-        application_d2005c: application
-        cadastrar_625c45: Cadastrar
-        catálogo_d92b81: Catálogo
-        copy_2025_moviehub_-_sistema_de_catálogo_de_filmes_a95d8d: '&copy; 2025 MovieHub - Sistema de Catálogo de Movies'
-        custom_f9ac14: custom
-        entrar_7573ba: Sign in
-        moviehub_011f77: MovieHub
-        onde_a_nostalgia_encontra_o_cinema_755253: Onde a nostalgia encontra o cinema
-        text_698a87: ✓
-        text_93702d: 🚪
-        text_ec12ea: 👤
-        text_ecb6c2: ⚠
-    movies:
-      edit:
-        atualize_as_informações_do_filme_11a874: Atualize as informações do Movie
-        editar_filme_771790: Edit Movie
-        voltar_para_detalhes_951f55: ← Back para Detalhes
-      form:
-        120_775bc5: '120'
-        2024_7e79a3: '2024'
-        cancelar_c111e0: Cancel
-        dados_preenchidos_automaticamente_com_ia_656566: Dados preenchidos automaticamente com IA!
-        data-category-id_4738d9: "\"\n                    data-category-id=\""
-        descreva_a_história_do_filme_1ab58f: Descreva a história do filme...
-        ex_francis_ford_coppola_639752: 'Ex: Francis Ford Coppola'
-        ex_o_poderoso_chefão_6b5f7e: 'Ex: O Poderoso Chefão...'
-        impediram_o_salvamento_0ce147: 'impediram o salvamento:'
-        poster_atual_a06298: 'Poster atual:'
-        revise_os_campos_e_ajuste_se_necessário_45f838: Revise os campos e ajuste se necessário.
-        text_1cee94: ✅
-        text_28f195: '">'
-      index:
-        1_415a69: 1 %>
-        adicionar_primeiro_filme_b3717a: Adicionar Primeiro Movie
-        ano_487bd5: 'Ano:'
-        anterior_87b0f8: ← Anterior
-        buscar_por_título_diretor_ou_ano_0dc874: Search por título, Director ou ano...
-        catálogo_de_filmes_35062e: Catálogo de Movies
-        de_600ccd: de
-        descubra_e_compartilhe_seus_filmes_favoritos_a864c7: Descubra e compartilhe seus Movies favoritos
-        diretor_2cda27: 'Diretor:'
-        duração_bbf6b5: 'Duração:'
-        editar_2b5f23: Edit
-        excluir_8e7c13: Delete
-        filmes_encontrados_c274de: filme(s) encontrado(s)
-        filtros_ativos_8b318d: 'Filters ativos:'
-        limpar_tudo_7aea92: Clear all
-        min_b6c935: min
-        nenhum_filme_encontrado_2d8d6d: Nenhum Movie encontrado
-        próxima_55175a: Próxima →
-        seja_o_primeiro_a_adicionar_um_filme_ao_catálogo_e4782e: Seja o primeiro a adicionar um Movie ao catálogo!
-        sinopse_2bd252: 'Sinopse:'
-        text_2ace62: '"'
-        text_67fba2: ×
-      new:
-        adicione_um_novo_filme_ao_seu_catálogo_4d9f81: Adicione um New Movie ao seu catálogo
-        novo_filme_3c5977: New Movie
-        voltar_para_catálogo_591fba: ← Back para Catálogo
-      show:
-        adicionado_por_131d5e: Adicionado por
-        ano_487bd5: 'Ano:'
-        atrás_7f2e2b: atrás
-        comentários_6fe305: Comments
-        como_quer_ser_chamado_593bb1: Como quer ser chamado...
-        diretor_2cda27: 'Diretor:'
-        duração_bbf6b5: 'Duração:'
-        editar_2b5f23: Edit
-        excluir_8e7c13: Delete
-        faça_login_4b00d4: Faça login
-        minutos_6a171f: minutos
-        nenhum_comentário_ainda_e545e4: Nenhum Comment ainda.
-        para_comentar_5668a3: para comentar.
-        sinopse_6d8d80: Sinopse
-        visitante_6b4433: Visitante
-    users:
-      edit:
-        alterar_senha_f0ecf2: 🔐 Alterar Password
-        bloqueado_f09558: 🔒 Bloqueado
-        cancelar_c111e0: Cancel
-        comentários_6fe305: Comments
-        confirme_com_sua_senha_atual_ea2ec8: Confirme com sua Password atual
-        digite_a_senha_novamente_8d1c92: Digite a Password novamente
-        explorar_catálogo_5b0e53: 📚 Explorar Catálogo
-        filmes_bd0655: Movies
-        gerencie_suas_informações_4e663d: Gerencie suas informações
-        impediram_a_atualização_c642de: 'impediram a atualização:'
-        informações_pessoais_6782d5: Informações Pessoais
-        membro_desde_9adbbf: 'Membro desde:'
-        meu_perfil_631725: Meu Perfil
-        mínimo_6_caracteres_087784: Mínimo 6 caracteres
-        no_moviehub_36cfb3: 📊 No MovieHub
-        salvar_alterações_a2ca13: Save Alterações
-        seu_email_atual_794ccb: Seu Email atual
-        seu_nome_atual_396ce1: Seu Name atual
-        text_535a8b: ▼
+  layouts:
+    application:
+      brand: 'MovieHub'
+      catalog: 'Catalog'
+      add_movie: 'Add Movie'
+      sign_in: 'Sign In'
+      sign_up: 'Sign Up'
+      my_profile: 'My Profile'
+      logout: 'Log Out'
+      profile_icon: '👤'
+      logout_icon: '🚪'
+      success_prefix: '✓'
+      error_prefix: '⚠'
+      copyright: '© %{year} MovieHub - Movie Catalog System'
+      tagline: 'Where nostalgia meets cinema'
+
+  movies:
+    shared:
+      title_label: 'Movie Title'
+      director_label: 'Director'
+      year_label: 'Release Year'
+      duration_label: 'Duration (minutes)'
+      poster_label: 'Movie Poster'
+      categories_label: 'Categories'
+      synopsis_label: 'Synopsis'
+      cancel: 'Cancel'
+      update_movie: '🎬 Update Movie'
+      add_movie: '🎥 Add Movie'
+      search: 'Search'
+      apply_filters: 'Apply Search and Filters'
+      clear_all: 'Clear All'
+      previous: '← Previous'
+      next: 'Next →'
+      no_movies: 'No movies found'
+      add_first_movie: 'Add First Movie'
+      confirm_delete: 'Are you sure?'
+      comments: 'Comments'
+      comment_placeholder: 'Leave your comment...'
+      comment_submit: 'Comment'
+      anonymous_name_label: 'Your name'
+      commenting_as: 'Commenting as'
+      visitor_tag: 'Visitor'
+      delete_comment: 'Delete comment?'
+      no_comments: 'No comments yet.'
+      back_to_catalog: '← Back to Catalog'
+      back_to_details: '← Back to Details'
+      edited_success: 'Data filled automatically with AI!'
+      ai_tip: "✨ Type the title and click 'Search with AI' to automatically fill Director, Release Year, Duration, and Synopsis."
+      ai_button: '🔍 Search with AI'
+      ai_loading: '⏳ Searching...'
+      ai_error: 'Error fetching data from AI'
+      formats_hint: '🖼️ Formats: JPG, PNG (recommended: 300x450px)'
+      select_categories_hint: '🏷️ Select the movie categories'
+      select_categories: 'Select categories...'
+      by_user: 'By %{user}'
+      added_by: 'Added by %{user}'
+      delete_movie_confirm: 'Are you sure you want to delete this movie?'
+
+    form:
+      errors_title: '%{count} error(s) prevented saving:'
+
+    index:
+      title: 'Movie Catalog'
+      description: 'Discover and share your favorite movies'
+      filtered_title: 'Filtered Movies'
+      results_for: 'Results for: "%{query}"'
+      found_movies: '%{count} movie(s) found'
+      with_filters: 'with applied filters'
+      filters_active: 'Active filters:'
+      all_years: 'All years'
+      all_directors: 'All directors'
+      all_categories: 'All categories'
+      year_filter: 'Release Year'
+      director_filter: 'Director'
+      category_filter: 'Category'
+      search_placeholder: 'Search by title, director or year...'
+      empty_message: 'Be the first to add a movie to the catalog!'
+
+    new:
+      title: 'New Movie'
+      subtitle: 'Add a new movie to your catalog'
+
+    edit:
+      title: 'Edit Movie'
+      subtitle: 'Update movie information'
+
+    show:
+      synopsis_title: 'Synopsis'
+      comment_as_guest: '🔓 Commenting as guest'
+
+  users:
+    edit:
+      title: 'My Profile'
+      subtitle: 'Manage your information'
+      personal_info: 'Personal Information'
+      name_label: 'Display Name'
+      email_label: 'Email'
+      locked_badge: '🔒 Locked'
+      password_section: '🔐 Change Password'
+      new_password: 'New Password'
+      confirm_password: 'Confirm New Password'
+      current_password: 'Current Password*'
+      current_password_hint: '🔒 Required to confirm any change'
+      password_placeholder: 'Minimum 6 characters'
+      confirm_placeholder: 'Enter password again'
+      current_password_placeholder: 'Confirm with your current password'
+      errors_title: '%{count} error(s) prevented the update:'
+      member_since: 'Member since:'
+      save_changes: 'Save Changes'
+      cancel: 'Cancel'
+      stats_title: '📊 On MovieHub'
+      movies_label: 'Movies'
+      comments_label: 'Comments'
+      explore_catalog: '📚 Explore Catalog'
