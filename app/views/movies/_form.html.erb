@@ -183,7 +183,7 @@ function fetchMovieDataFromAI() {
   .then(data => {
     // VERIFICA SE É UM FILME DUPLICADO
     if (data.warning) {
-      alert('❌ ' + data.message);
+      alert(data.message);
       return;
     }
     

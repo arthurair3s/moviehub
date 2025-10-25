@@ -59,16 +59,14 @@ class MoviesController < ApplicationController
 def fetch_from_ai
   result = Ai::MovieInfoFetcher.new(params[:title]).call
 
-  # Mantém a estrutura completa que o service retorna
   if result[:success]
-    render json: result, status: :ok
+    render json: result[:data], status: :ok
   elsif result[:warning]
-    render json: result, status: :ok
+    render json: { warning: true, message: result[:message] }, status: :ok
   else
-    render json: result, status: :bad_request
+    render json: { error: result[:error] }, status: :bad_request
   end
 end
-
 
   private
 
