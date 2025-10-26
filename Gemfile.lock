@@ -162,6 +162,10 @@ GEM
       net-imap
       net-pop
       net-smtp
+    mailgun-ruby (1.4.0)
+      faraday (~> 2.1)
+      faraday-multipart (~> 1.1.0)
+      mini_mime
     marcel (1.1.0)
     mini_magick (5.3.1)
       logger
@@ -374,6 +378,7 @@ DEPENDENCIES
   importmap-rails
   letter_opener
   letter_opener_web
+  mailgun-ruby (~> 1.2)
   pagy
   pg (~> 1.1)
   puma (>= 5.0)

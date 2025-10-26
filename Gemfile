@@ -55,3 +55,5 @@ gem "sprockets-rails"
 # --- Deploy (Render ou outro serviço cloud) ---
 gem "bootsnap", require: false     # Melhora inicialização
 gem "tzinfo-data", platforms: %i[ windows jruby ]
+
+gem "mailgun-ruby", "~> 1.2"

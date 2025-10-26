@@ -37,14 +37,9 @@ Rails.application.configure do
   #== MAILER ==
   config.action_mailer.default_url_options = { host: "moviehub-49ta.onrender.com", protocol: "https" }
 
-  config.action_mailer.delivery_method = :smtp
-  config.action_mailer.smtp_settings = {
-    address:              "smtp.mailgun.org",
-    port:                 587,
-    domain:               ENV["MAILGUN_DOMAIN"],
-    user_name:            ENV["MAILGUN_USERNAME"],
-    password:             ENV["MAILGUN_PASSWORD"],
-    authentication:       "plain",
-    enable_starttls_auto: true
+  config.action_mailer.delivery_method = :mailgun
+  config.action_mailer.mailgun_settings = {
+    api_key: ENV["MAILGUN_API_KEY"],
+    domain: ENV["MAILGUN_DOMAIN"]
   }
 end
