@@ -34,5 +34,10 @@ Rails.application.routes.draw do
     namespace :admin do
       get "sync_categories", to: "maintenance#sync_categories"
     end
+
+    # Para testes de envio de email em produção
+    if Rails.env.production? || Rails.env.development?
+      mount LetterOpenerWeb::Engine, at: "/emails"
+    end
   end
 end

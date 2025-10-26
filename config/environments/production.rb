@@ -27,17 +27,24 @@ Rails.application.configure do
   config.active_record.dump_schema_after_migration = false
   config.active_record.attributes_for_inspect = [ :id ]
 
-  # Envio de e-mails simples via Gmail SMTP
-  config.action_mailer.delivery_method = :smtp
-  config.action_mailer.smtp_settings = {
-    address:              "smtp-relay.brevo.com",
-    port:                 587,
-    user_name:            ENV["BREVO_USER"],
-    password:             ENV["BREVO_PASS"],
-    authentication:       :login,
-    enable_starttls_auto: true
-  }
+  # config.action_mailer.delivery_method = :smtp
+  # config.action_mailer.smtp_settings = {
+  #   address:              "smtp-relay.brevo.com",
+  #   port:                 587,
+  #   user_name:            ENV["BREVO_USER"],
+  #   password:             ENV["BREVO_PASS"],
+  #   authentication:       :login,
+  #   enable_starttls_auto: true
+  # }
 
+  # config.action_mailer.default_url_options = {
+  #   host: "moviehub-49ta.onrender.com",
+  #   protocol: "https"
+  # }
+
+  # Para testes de envio de email em produção
+  config.action_mailer.delivery_method = :letter_opener_web
+  config.action_mailer.perform_deliveries = true
   config.action_mailer.default_url_options = {
     host: "moviehub-49ta.onrender.com",
     protocol: "https"

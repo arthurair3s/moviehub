@@ -19,16 +19,23 @@ Rails.application.configure do
   config.cache_store = :memory_store
   config.active_storage.service = :local
 
-  config.action_mailer.delivery_method = :smtp
-  config.action_mailer.smtp_settings = {
-    address:              "smtp-relay.brevo.com",
-    port:                 587,
-    user_name:            ENV["BREVO_USER"],
-    password:             ENV["BREVO_PASS"],
-    authentication:       :login,
-    enable_starttls_auto: true
-  }
-  config.action_mailer.default_url_options = { host: "localhost", port: 3000 }
+  config.action_mailer.logger = Logger.new(STDOUT)
+  config.action_mailer.logger.level = Logger::DEBUG
+
+  if ENV["MAIL_MODE"] == "smtp"
+    config.action_mailer.delivery_method = :smtp
+    config.action_mailer.smtp_settings = {
+      address: "smtp.gmail.com",
+      port: 587,
+      domain: "gmail.com",
+      user_name: ENV["BREVO_USER"],
+      password: ENV["BREVO_PASS"],
+      authentication: "plain",
+      enable_starttls_auto: true
+    }
+  else
+    config.action_mailer.delivery_method = :letter_opener
+  end
 
   # Outros padrões do Rails
   config.active_support.deprecation = :log
