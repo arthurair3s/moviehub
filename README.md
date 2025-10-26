@@ -292,7 +292,7 @@ A seguir estão as próximas etapas planejadas, voltadas para **automação, per
 
 ---
 
-## 👨‍💻 Autor
+### 👨‍💻 Autor
 
 **Arthur Aires**  
 Desenvolvedor Backend • Estudante de Sistemas de Informação  
@@ -304,8 +304,8 @@ Busco sempre unir **performance, clareza e boas práticas** em meus projetos —
 
 ### 📫 Contato
 
-- 📧 **E-mail:** [arthuaires.dev@gmail.com](mailto:arthuaires0@gmail.com)  
-- 💼 **LinkedIn:** [linkedin.com/in/arthuaires](https://www.linkedin.com/in/arthuair3s/)  
+- 📧 **E-mail:** [arthuaires0@gmail.com](mailto:arthuaires0@gmail.com)  
+- 💼 **LinkedIn:** [linkedin.com/in/arthuair3s](https://www.linkedin.com/in/arthuair3s/)  
 - 🐙 **GitHub:** [github.com/arthurair3s](https://github.com/arthurair3s)  
 - 🌐 **Deploy:** [#](#)
 
@@ -313,7 +313,3 @@ Busco sempre unir **performance, clareza e boas práticas** em meus projetos —
 
 > 🚀 Desenvolvido com propósito, escalabilidade e código limpo.   
 > “Construa algo que resolva problemas, não apenas que funcione.”
-
-
-
-
