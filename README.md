@@ -11,11 +11,11 @@
 
 ## 📚 Sumário
 - [📖 Sobre o Projeto](#-sobre-o-projeto)
-- [⚙️ Funcionalidades](#️-funcionalidades)
 - [🌐 Deploy](#-deploy)
+- [🚀 Como Rodar Localmente](#-como-rodar-localmente)
+- [⚙️ Funcionalidades](#️-funcionalidades)
 - [🧩 Tecnologias Utilizadas](#-tecnologias-utilizadas)
 - [🏗️ Arquitetura do Projeto](#️-arquitetura-do-projeto)
-- [🚀 Como Rodar Localmente](#-como-rodar-localmente)
 - [🌍 Internacionalização (I18n)](#-internacionalização-i18n)
 - [🧠 Integração com IA](#-integração-com-ia)
 - [📦 Seeds e Banco de Dados](#-seeds-e-banco-de-dados)
@@ -35,6 +35,16 @@ O projeto tem como objetivo criar um **catálogo de filmes completo**, com siste
 - Interface intuitiva e moderna com **TailwindCSS**;
 - Internacionalização completa;
 - Deploy profissional na **Render** com **PostgreSQL**.
+
+---
+
+## 🌐 Deploy
+
+🔗 Aplicação online:  
+👉 **[https://moviehub-49ta.onrender.com](https://moviehub-49ta.onrender.com)**
+
+📦 Repositório GitHub:  
+👉 **[https://github.com/arthurair3s/moviehub](https://github.com/arthurair3s/moviehub)**
 
 ---
 
@@ -100,23 +110,6 @@ rails s
 
 ---
 
-## 🌐 Deploy
-
-🔗 Aplicação online:  
-👉 **[https://moviehub-49ta.onrender.com](https://moviehub-49ta.onrender.com)**
-
-📦 Repositório GitHub:  
-👉 **[https://github.com/arthurair3s/moviehub](https://github.com/arthurair3s/moviehub)**
-
-**Infraestrutura:**
-- Render (Deploy e PostgreSQL)
-- Rails 8.0.3
-- Ruby 3.4.7
-- TailwindCSS + ESBuild
-- Active Storage para upload
-
----
-
 ## 🧩 Tecnologias Utilizadas
 
 | Camada | Tecnologias |
@@ -132,7 +125,7 @@ rails s
 
 ## 🏗️ Arquitetura do Projeto
 
-O MovieHub segue uma arquitetura **MVC (Model-View-Controller)** organizada e expandida com camadas auxiliares para escalabilidade.
+- O MovieHub segue uma arquitetura **MVC (Model-View-Controller)** organizada e expandida com camadas auxiliares para escalabilidade.
 
 ```text
 app/
@@ -163,3 +156,79 @@ app/
  └── db/                    # Migrações, seeds e schema
 
 ```
+
+---
+
+## 🌍 Internacionalização (I18n)
+
+A internacionalização do MovieHub vai **além da simples tradução de interface** — o sistema traduz também **dados dinâmicos** armazenados no banco, como título e sinopse dos filmes.  
+
+Essa abordagem garante que a experiência multilíngue seja **consistente tanto na UI quanto no conteúdo**.
+
+### 🧩 Implementação
+- Baseada no **I18n nativo do Rails**, com estrutura organizada em `config/locales/pt-BR.yml` e `config/locales/en.yml`.  
+- As rotas são encapsuladas em um `scope` multilíngue, permitindo URLs localizadas:
+  ```ruby
+  scope "(:locale)", locale: /pt-BR|en/ do
+    root "movies#index"
+    resources :movies
+  end
+
+---
+
+## 🧠 Integração com IA
+
+A **integração com Inteligência Artificial** é um dos maiores diferenciais do MovieHub.  
+Ela permite **preencher automaticamente as informações de um filme** (como sinopse, diretor, duração e ano) com base apenas no título informado pelo usuário.  
+
+Essa funcionalidade foi implementada de forma **modular e segura**, utilizando um **Service Object** independente — `AiMovieService` — que centraliza toda a lógica de integração com a API da OpenAI.  
+
+---
+
+### ⚙️ Como Funciona
+
+1. O usuário informa o **título** de um filme no formulário.  
+2. O sistema envia esse título para a IA através do serviço `AiMovieService`.  
+3. A IA retorna os principais dados do filme (sinopse, diretor, duração e ano).  
+4. O serviço valida e persiste os dados no banco de forma segura.  
+5. Caso o filme ainda não possua tradução, a IA gera automaticamente **versões em português e inglês** da sinopse e do título.  
+6. O resultado é exibido instantaneamente no formulário, já traduzido e formatado.  
+
+---
+
+### 🧩 Estrutura Técnica
+
+- **Service Object:** `app/services/ai_movie_service.rb`  
+  Responsável por lidar com:
+  - Requisição à API da OpenAI  
+  - Formatação e validação dos dados retornados  
+  - Tratamento de erros e mensagens amigáveis  
+  - Integração com o modelo `Movie` para persistência  
+
+- **Controller:**  
+  O método `fetch_from_ai` em `MoviesController` chama o serviço e renderiza a resposta via AJAX, preenchendo automaticamente os campos do formulário.  
+
+- **Fallback Inteligente:**  
+  Caso a IA não retorne dados válidos, o sistema exibe um alerta informando o erro, sem quebrar o fluxo de criação ou edição.
+
+---
+
+### 📡 Endpoint
+
+O recurso é acessado por meio de uma rota dedicada:
+`POST /movies/fetch_from_ai`
+
+**Exemplo de uso interno:**
+```ruby
+def fetch_from_ai
+  title = params[:title]
+  movie_data = AiMovieService.new(title).call
+
+  if movie_data.present?
+    render json: { success: true, movie: movie_data }
+  else
+    render json: { success: false, message: "Não foi possível obter informações para esse título." }
+  end
+end
+
+
