@@ -1,34 +1,36 @@
 Rails.application.routes.draw do
   scope "(:locale)", locale: /pt-BR|en/ do
-    # Rotas de saúde
+    # Verificação de status da aplicação
     get "up" => "rails/health#show", as: :rails_health_check
 
-    # Página inicial (catálogo)
+    # Página inicial (catálogo de filmes)
     root "movies#index"
 
-    # Autenticação (Devise)
+    # Rotas do Devise (autenticação)
     devise_for :users
 
-    # Perfil do usuário
+    # Perfil do usuário (edição e atualização)
     get "profile", to: "users#edit", as: "edit_profile"
     patch "profile", to: "users#update"
     put "profile", to: "users#update"
 
-    # Busca explícita (mantém)
+    # Busca explícita de filmes (usada em filtros e pesquisa)
     get "/movies/search", to: "movies#index"
 
-    # Importação de arquivo CSV
+    # Importação de arquivos CSV de filmes
     resources :import_batches, only: %i[new create show]
 
-    # Filmes e Comentários
+    # CRUD de filmes e comentários associados
     resources :movies do
       collection do
+        # Endpoint usado pela IA para preencher dados automaticamente
         post :fetch_from_ai
       end
 
       resources :comments, only: [ :create, :destroy ]
     end
 
+    # Área administrativa (sincronização de categorias)
     namespace :admin do
       get "sync_categories", to: "maintenance#sync_categories"
     end

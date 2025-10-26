@@ -11,4 +11,5 @@ development:
 
 production:
   <<: *default
+  # Em produção, a URL completa do banco (com host, usuário e senha) vem da variável de ambiente
   url: <%= ENV["DATABASE_URL"] %>

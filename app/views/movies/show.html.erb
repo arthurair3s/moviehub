@@ -1,6 +1,5 @@
 <div class="max-w-7xl mx-auto">
   <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-    <!-- Card de Informações do Filme -->
     <div class="lg:col-span-2">
       <div class="card-vintage p-6 relative overflow-hidden">
         <% if @movie.poster.attached? %>
@@ -9,7 +8,6 @@
           </div>
         <% end %>
 
-        <!-- Conteúdo principal -->
         <div class="flex justify-between items-start mb-4">
           <div>
             <h1 class="text-3xl font-bold text-eerie-black mb-2 heading-vintage"><%= @movie.translated_title %></h1>
@@ -31,7 +29,6 @@
           <% end %>
         </div>
 
-        <!-- Sinopse -->
         <% if @movie.synopsis.present? %>
           <div class="mb-6">
             <h3 class="text-lg font-semibold text-eerie-black mb-2 border-b border-timberwolf pb-1"><%= t('movies.show.synopsis_title') %></h3>
@@ -39,7 +36,6 @@
           </div>
         <% end %>
 
-        <!-- Rodapé -->
         <div class="text-sm text-black-olive border-t border-timberwolf pt-4">
           <div class="flex justify-between items-center">
             <p><%= t('movies.shared.added_by', user: @movie.user.display_name) %></p>
@@ -58,12 +54,10 @@
       </div>
     </div>
 
-    <!-- Card de Comentários -->
     <div class="lg:col-span-1">
       <div class="card-vintage p-6">
         <h3 class="text-xl font-semibold text-eerie-black mb-4 heading-vintage"><%= t('movies.shared.comments') %></h3>
 
-        <!-- Formulário de Comentário -->
         <% if user_signed_in? || !user_signed_in? %>
           <%= form_with model: [@movie, Comment.new], class: "mb-6" do |form| %>
             <% if !user_signed_in? %>
@@ -97,7 +91,6 @@
           </p>
         <% end %>
 
-        <!-- Lista de Comentários -->
         <div class="space-y-4 max-h-96 overflow-y-auto">
           <% @movie.comments.recent.each do |comment| %>
             <div class="border-b border-timberwolf pb-4 last:border-b-0 group">

@@ -1,4 +1,4 @@
-puts "🌱 Sincronizando categorias..."
+puts "Sincronizando categorias..."
 
 categories = [
   { key: "action", name: "Ação" },
@@ -22,6 +22,7 @@ categories = [
 ]
 
 ActiveRecord::Base.transaction do
+  # Garante que cada categoria seja criada ou atualizada conforme a chave (key)
   categories.each do |cat|
     Category.upsert(
       { key: cat[:key], name: cat[:name], updated_at: Time.current, created_at: Time.current },
@@ -30,4 +31,4 @@ ActiveRecord::Base.transaction do
   end
 end
 
-puts "✅ Categorias sincronizadas com sucesso!"
+puts "Categorias sincronizadas com sucesso!"

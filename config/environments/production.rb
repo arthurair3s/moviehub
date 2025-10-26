@@ -2,11 +2,8 @@ require "active_support/core_ext/integer/time"
 
 Rails.application.configure do
   config.enable_reloading = false
-
   config.eager_load = true
-
   config.consider_all_requests_local = false
-
   config.action_controller.perform_caching = true
 
   config.public_file_server.headers = { "cache-control" => "public, max-age=#{1.year.to_i}" }
@@ -14,7 +11,6 @@ Rails.application.configure do
   config.active_storage.service = :amazon
 
   config.assume_ssl = true
-
   config.force_ssl = true
 
   config.log_tags = [ :request_id ]
@@ -23,23 +19,28 @@ Rails.application.configure do
   config.log_level = ENV.fetch("RAILS_LOG_LEVEL", "info")
 
   config.silence_healthcheck_path = "/up"
-
   config.active_support.report_deprecations = false
 
   config.action_mailer.default_url_options = { host: "example.com" }
 
   config.i18n.fallbacks = true
-
   config.active_record.dump_schema_after_migration = false
-
   config.active_record.attributes_for_inspect = [ :id ]
 
-  #== MAILER ==
-  config.action_mailer.default_url_options = { host: "moviehub-49ta.onrender.com", protocol: "https" }
+  # Envio de e-mails simples via Gmail SMTP
+  config.action_mailer.delivery_method = :smtp
+  config.action_mailer.smtp_settings = {
+    address:              "smtp.gmail.com",
+    port:                 587,
+    domain:               "gmail.com",
+    user_name:            ENV["GMAIL_USER"],     # exemplo: moviehub@gmail.com
+    password:             ENV["GMAIL_PASS"],     # senha de app gerada
+    authentication:       "plain",
+    enable_starttls_auto: true
+  }
 
-  config.action_mailer.delivery_method = :mailgun
-  config.action_mailer.mailgun_settings = {
-    api_key: ENV["MAILGUN_API_KEY"],
-    domain: ENV["MAILGUN_DOMAIN"]
+  config.action_mailer.default_url_options = {
+    host: "moviehub-49ta.onrender.com",
+    protocol: "https"
   }
 end

@@ -21,12 +21,15 @@ class Movie < ApplicationRecord
             numericality: { only_integer: true, greater_than: 0 }
   validates :synopsis, length: { maximum: 2000 }, allow_blank: true
 
+  # --- Escopos ---
   scope :recent, -> { order(created_at: :desc) }
+
   scope :search, ->(query, locale) {
     return all if query.blank?
 
     query = "%#{query.strip}%"
 
+    # Busca adaptada conforme o idioma atual (usa traduções quando aplicável)
     if locale == "pt-BR"
       where(
         "title ILIKE :q OR director ILIKE :q OR CAST(year AS TEXT) ILIKE :q",
@@ -42,7 +45,6 @@ class Movie < ApplicationRecord
   }
 
   # --- Métodos de Tradução ---
-  # Fallback automático para o texto original
   def translated(locale = I18n.locale)
     translations&.dig(locale.to_s) || {}
   end
@@ -55,7 +57,7 @@ class Movie < ApplicationRecord
     translated(locale)["synopsis"] || synopsis
   end
 
-  # --- Atualiza o campo JSONB com nova tradução ---
+  # --- Atualiza o campo JSONB com a tradução fornecida ---
   def store_translation(locale, title_translated:, synopsis_translated:)
     self.translations ||= {}
     self.translations[locale.to_s] = {
@@ -65,6 +67,6 @@ class Movie < ApplicationRecord
     save!
   end
 
-  # --- Geração automática de tradução após criar ---
+  # --- Cria automaticamente a tradução em inglês após o registro ---
   after_create_commit -> { TranslateMovieJob.perform_later(id, :en) }
 end

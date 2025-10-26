@@ -13,7 +13,6 @@
   </head>
 
   <body class="bg-floral-white min-h-screen relative">
-    <!-- Header/Navbar -->
     <nav class="nav-vintage">
       <div class="container mx-auto px-4">
         <div class="flex justify-between items-center py-4">
@@ -21,7 +20,6 @@
           <%= link_to t('layouts.application.brand'), root_path, class: "text-3xl font-bold text-floral-white hover:text-floral-white" %>
 
           <div class="flex items-center space-x-4">
-            <!-- Menu de Idiomas para usuários NÃO logados -->
             <% unless user_signed_in? %>
               <div class="relative group/language">
                 <button class="flex items-center text-timberwolf hover:text-floral-white transition-colors duration-200 text-sm">
@@ -32,7 +30,6 @@
                   <%= I18n.locale == :en ? "EN" : "PT" %>
                 </button>
 
-                <!-- Dropdown de Idiomas -->
                 <div
                   class="absolute right-0 top-8 w-32 bg-floral-white rounded-lg shadow-xl border border-timberwolf 
                         opacity-0 invisible group-hover/language:opacity-100 group-hover/language:visible 
@@ -51,10 +48,8 @@
               </div>
             <% end %>
 
-            <!-- Navegação principal -->
             <div class="hidden md:flex items-center space-x-4">
               <% if user_signed_in? %>
-                <!-- Botão Catálogo - aparece apenas se NÃO for a página inicial -->
                 <% unless controller_name == 'movies' && action_name == 'index' && !params[:q].present? && !params[:year].present? && !params[:director].present? && !params[:category_id].present? %>
                   <%= link_to t('layouts.application.catalog'), root_path, class: "nav-link-vintage" %>
                 <% end %>
@@ -64,23 +59,18 @@
 
             <% if user_signed_in? %>
               <div class="relative group" data-controller="dropdown">
-                <!-- Avatar -->
                 <button class="flex items-center justify-center w-10 h-10 bg-flame text-floral-white rounded-full font-semibold hover:bg-opacity-90 transition-all duration-200 border-2 border-floral-white shadow-lg hover:scale-105 focus:outline-none focus:ring-2 focus:ring-flame focus:ring-opacity-50">
                   <%= current_user.display_name[0].upcase %>
                 </button>
 
-                <!-- Dropdown -->
                 <div class="absolute right-0 top-12 w-48 bg-floral-white rounded-lg shadow-xl border border-timberwolf opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform group-hover:translate-y-0 translate-y-2 z-50">
                   
-                  <!-- Cabeçalho -->
                   <div class="p-3 border-b border-timberwolf bg-timberwolf bg-opacity-10">
                     <p class="text-sm font-semibold text-eerie-black truncate"><%= current_user.display_name %></p>
                     <p class="text-xs text-black-olive truncate"><%= current_user.email %></p>
                   </div>
 
-                  <!-- Itens do menu -->
                   <div class="p-2 space-y-1">
-                    <!-- Idiomas -->
                     <div class="relative group/language-inner">
                       <button class="flex items-center justify-between w-full px-3 py-2 text-sm text-eerie-black rounded-lg hover:bg-timberwolf hover:bg-opacity-20 transition-colors duration-150">
                         <div class="flex items-center">
@@ -95,7 +85,6 @@
                         </svg>
                       </button>
 
-                      <!-- Submenu de Idiomas -->
                       <div
                         class="absolute left-full top-0 ml-1 w-32 bg-floral-white rounded-lg shadow-xl border border-timberwolf 
                               opacity-0 invisible group-hover/language-inner:opacity-100 group-hover/language-inner:visible 
@@ -112,13 +101,11 @@
                       </div>
                     </div>
 
-                    <!-- Perfil -->
                     <%= link_to edit_profile_path, class: "flex items-center w-full px-3 py-2 text-sm text-eerie-black rounded-lg hover:bg-timberwolf hover:bg-opacity-20 transition-colors duration-150" do %>
                       <span class="mr-2"><%= t('layouts.application.profile_icon') %></span>
                       <%= t('layouts.application.my_profile') %>
                     <% end %>
 
-                    <!-- Logout -->
                     <%= link_to destroy_user_session_path,
                           data: { turbo_method: :delete },
                           class: "flex items-center w-full px-3 py-2 text-sm text-red-600 rounded-lg hover:bg-red-50 transition-colors duration-150" do %>
@@ -138,7 +125,6 @@
       </div>
     </nav>
 
-    <!-- Flash Messages -->
     <% if notice %>
       <div class="fixed top-20 right-4 z-50 max-w-sm">
         <div class="bg-green-50 border border-green-200 text-green-700 px-4 py-2 rounded-lg text-sm flex items-center justify-between shadow-lg">
@@ -163,12 +149,10 @@
       </div>
     <% end %>
 
-    <!-- Main Content -->
     <main class="container mx-auto px-4 py-8">
       <%= yield %>
     </main>
 
-    <!-- Footer -->
     <footer class="bg-eerie-black text-floral-white py-6 mt-12 border-t-4 border-flame">
       <div class="container mx-auto px-4 text-center">
         <p><%= t('layouts.application.copyright', year: Time.current.year) %></p>

@@ -1,5 +1,4 @@
 <div class="max-w-2xl mx-auto">
-  <div class="mb-8 text-left">
     <h2 class="text-3xl font-bold text-eerie-black mb-2 heading-vintage">
       <%= t('devise.registrations.edit.title') %>
     </h2>
@@ -77,7 +76,6 @@
     <% end %>
   </div>
 
-  <!-- Seção de cancelamento de conta -->
   <div class="form-container-vintage mt-8 border-red-200 bg-red-50">
     <h3 class="text-xl font-semibold text-red-800 mb-4">🚫 <%= t('devise.registrations.edit.cancel_account_title') %></h3>
 
@@ -100,7 +98,6 @@
     </p>
   </div>
 
-  <!-- Links adicionais -->
   <div class="mt-6 text-center">
     <%= link_to "📚 #{t('devise.registrations.edit.back_to_catalog')}", root_path, class: "text-flame hover:text-eerie-black transition-colors duration-200 font-medium" %>
   </div>

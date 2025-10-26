@@ -32,19 +32,16 @@
         </div>
       <% end %>
 
-      <!-- Informações Básicas -->
       <div class="mb-6">
         <h3 class="text-lg font-semibold text-eerie-black mb-4 border-b border-timberwolf pb-2">
           <%= t('users.edit.personal_info') %>
         </h3>
         
-        <!-- Nome (EDITÁVEL) -->
         <div class="form-group-vintage">
           <%= f.label :name, t('users.edit.name_label'), class: "form-label-vintage" %>
           <%= f.text_field :name, class: "form-input-vintage", placeholder: t('users.edit.name_label') %>
         </div>
 
-        <!-- E-mail (BLOQUEADO) -->
         <div class="form-group-vintage">
           <%= f.label :email, t('users.edit.email_label'), class: "form-label-vintage field-disabled-label" %>
           <div class="relative">
@@ -56,7 +53,6 @@
         </div>
       </div>
 
-      <!-- Alteração de Senha -->
       <div class="mb-6">
         <details class="group">
           <summary class="cursor-pointer list-none">
@@ -86,7 +82,6 @@
         </details>
       </div>
 
-      <!-- Dados complementares -->
       <div class="bg-opacity-10 p-3 rounded-lg border border-timberwolf border-opacity-30">
         <div class="text-sm flex justify-between items-center">
           <span class="text-black-olive"><%= t('users.edit.member_since') %></span>
@@ -94,7 +89,6 @@
         </div>
       </div>
 
-      <!-- Botões -->
       <div class="flex flex-col sm:flex-row gap-3 mt-8 pt-6 border-t border-timberwolf">
         <%= f.submit t('users.edit.save_changes'), class: "btn-vintage flex-1 cursor-pointer" %>
         <%= link_to t('users.edit.cancel'), root_path, class: "px-4 py-3 text-center border border-timberwolf text-black-olive rounded-lg hover:bg-timberwolf hover:bg-opacity-20 transition-colors duration-200" %>
@@ -102,7 +96,6 @@
     <% end %>
   </div>
 
-  <!-- Estatísticas -->
   <div class="card-vintage p-6 mt-6 text-center">
     <h3 class="text-lg font-semibold text-eerie-black mb-4"><%= t('users.edit.stats_title') %></h3>
     <div class="grid grid-cols-2 gap-4 text-sm">

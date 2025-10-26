@@ -6,11 +6,10 @@ class TranslateMovieJob < ApplicationJob
     return unless movie.present?
     return if target_locale.to_s == "pt-BR"
 
-    # Evita retradução se já existe cache
+    # Evita retraduções desnecessárias quando já existe tradução para o idioma alvo
     existing_translation = movie.translations&.dig(target_locale.to_s)
     return if existing_translation.present?
 
-    # Traduções via IA
     title_translated = Ai::TranslationService.new(
       movie.title, type: :title, target_locale: target_locale
     ).call
@@ -19,7 +18,7 @@ class TranslateMovieJob < ApplicationJob
       movie.synopsis, type: :synopsis, target_locale: target_locale
     ).call
 
-    # Salva no campo JSONB
+    # Armazena os textos traduzidos no campo de traduções do filme
     movie.store_translation(
       target_locale,
       title_translated: title_translated,

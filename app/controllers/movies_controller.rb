@@ -3,15 +3,20 @@ class MoviesController < ApplicationController
   before_action :set_movie, only: %i[show edit update destroy]
   before_action :authorize_movie!, only: %i[edit update destroy]
 
-  # Catálogo (área pública)
   def index
     @movies = Movie.all
+    # Filtros dinâmicos aplicados conforme parâmetros opcionais da busca
     @movies = @movies.where(year: params[:year]) if params[:year].present?
     @movies = @movies.where(director: params[:director]) if params[:director].present?
     @movies = @movies.joins(:categories).where(categories: { id: params[:category_id] }) if params[:category_id].present?
+
+    # Busca textual adaptada ao idioma atual
     @movies = @movies.search(params[:q], I18n.locale.to_s)
+
+    # Ordenação e paginação
     @movies = @movies.recent.paginate(page: params[:page], per_page: 6)
 
+    # Dados auxiliares para filtros no front
     @categories = Category.order(:name)
     @years = Movie.distinct.order(year: :desc).pluck(:year)
     @directors = Movie.distinct.order(:director).pluck(:director)
@@ -19,7 +24,6 @@ class MoviesController < ApplicationController
 
   def show; end
 
-  # CRUD autenticado
   def new
     @movie = current_user.movies.build
   end
@@ -36,7 +40,7 @@ class MoviesController < ApplicationController
   def edit
     authorize_movie!
 
-    # Garante tradução em inglês
+    # Gera tradução automática do filme caso ainda não exista versão em inglês
     unless @movie.translations&.key?("en")
       TranslateMovieJob.perform_later(@movie.id, :en)
     end
@@ -55,10 +59,11 @@ class MoviesController < ApplicationController
     redirect_to movies_path, notice: t("controllers.movies.deleted_success")
   end
 
-  # IA – Preenchimento automático de filmes
   def fetch_from_ai
+    # Consulta de informações externas usando serviço de IA
     result = Ai::InfoFetcherService.new(params[:title]).call
 
+    # Retorna resposta conforme o status do processamento da IA
     if result[:success]
       render json: result[:data], status: :ok
     elsif result[:warning]
@@ -79,6 +84,7 @@ class MoviesController < ApplicationController
   end
 
   def authorize_movie!
+    # Impede edição ou exclusão de filmes criados por outros usuários
     return if @movie.user == current_user
 
     redirect_to movies_path, alert: t("controllers.movies.unauthorized")

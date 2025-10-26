@@ -10,12 +10,14 @@ class CommentsController < ApplicationController
     else
       @comment.user = nil
 
+      # Impede criação de comentários anônimos sem nome
       if @comment.anonymous_name.blank?
         redirect_to @movie, alert: t("controllers.comments.name_required")
         return
       end
     end
 
+    # Retorna feedback de sucesso ou erro com mensagens traduzidas
     if @comment.save
       redirect_to @movie, notice: t("controllers.comments.created_success")
     else
@@ -26,6 +28,7 @@ class CommentsController < ApplicationController
   def destroy
     @comment = @movie.comments.find(params[:id])
 
+    # Apenas o autor logado e não anônimo pode apagar o próprio comentário
     if can_destroy_comment?(@comment)
       @comment.destroy
       redirect_to @movie, notice: t("controllers.comments.deleted_success")
@@ -45,6 +48,7 @@ class CommentsController < ApplicationController
   end
 
   def can_destroy_comment?(comment)
+    # Confere se o comentário pertence ao usuário autenticado e se não é anônimo
     user_signed_in? && comment.user == current_user && !comment.anonymous?
   end
 end

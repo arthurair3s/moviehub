@@ -8,15 +8,16 @@ class MoviesImportJob < ApplicationJob
     batch.update!(status: :processing)
 
     results = { total: 0, success: 0, errors: [] }
-
     tempfile = download_to_tempfile(batch.file)
 
+    # Processa o CSV linha a linha (com índice iniciando em 2 para refletir o número da linha real)
     CSV.foreach(tempfile.path, headers: true).with_index(2) do |row, line_number|
       results[:total] += 1
 
       begin
         movie = build_movie_from_row(row, user)
 
+        # Ativa o enriquecimento com IA apenas quando habilitado e necessário
         if batch.enrich_with_ai && needs_ai_enrichment?(movie, row)
           movie = Movies::EnrichmentService.new(movie).call
         end
@@ -24,6 +25,7 @@ class MoviesImportJob < ApplicationJob
         movie.save!
         results[:success] += 1
       rescue => e
+        # Mantém o controle de falhas específicas por linha
         results[:errors] << { row: line_number, title: row["title"], error: e.message }
       end
     end
@@ -48,10 +50,10 @@ class MoviesImportJob < ApplicationJob
 
   def build_movie_from_row(row, user)
     attrs = {
-      title:        safe_strip(row["title"]),
-      synopsis:     safe_strip(row["synopsis"]),
-      year: safe_int(row["year"]),
-      user: user
+      title:    safe_strip(row["title"]),
+      synopsis: safe_strip(row["synopsis"]),
+      year:     safe_int(row["year"]),
+      user:     user
     }
 
     movie = user.movies.new(attrs)
@@ -77,6 +79,7 @@ class MoviesImportJob < ApplicationJob
   end
 
   def needs_ai_enrichment?(movie, row)
+    # Determina se o filme precisa ser completado pela IA (sem sinopse ou categoria)
     movie.synopsis.blank? || (row["category"].blank? && movie.categories.empty?)
   end
 

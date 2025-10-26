@@ -20,11 +20,9 @@
   <% end %>
 </div>
 
-<!-- Filtros e Busca Unificados -->
 <div class="mb-8 space-y-4">
   <%= form_with url: root_path, method: :get, class: "space-y-4", data: { turbo: false } do |form| %>
 
-    <!-- Barra de Busca -->
     <div class="flex gap-4">
       <%= form.text_field :q,
             value: params[:q],
@@ -33,11 +31,9 @@
       <%= form.submit t('movies.shared.search'), class: "btn-vintage cursor-pointer" %>
     </div>
 
-    <!-- Filtros -->
     <div class="mt-3 p-4 bg-floral-white rounded-lg border border-timberwolf">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
 
-        <!-- Filtro de Ano -->
         <div class="form-group-vintage">
           <%= form.label :year, t('movies.index.year_filter'), class: "form-label-vintage" %>
           <%= form.select :year,
@@ -46,7 +42,6 @@
                 class: "form-input-vintage cursor-pointer" %>
         </div>
 
-        <!-- Filtro de Diretor -->
         <div class="form-group-vintage">
           <%= form.label :director, t('movies.index.director_filter'), class: "form-label-vintage" %>
           <%= form.select :director,
@@ -55,7 +50,6 @@
                 class: "form-input-vintage cursor-pointer" %>
         </div>
 
-        <!-- Filtro de Categoria -->
         <div class="form-group-vintage">
           <%= form.label :category_id, t('movies.index.category_filter'), class: "form-label-vintage" %>
           <%= form.select :category_id,
@@ -67,14 +61,12 @@
       </div>
     </div>
 
-    <!-- Botões de Ação -->
     <div class="flex gap-2">
       <%= form.submit t('movies.shared.apply_filters'), class: "btn-vintage cursor-pointer flex-1" %>
       <%= link_to t('movies.shared.clear_all'), root_path, class: "px-4 py-2 border border-timberwolf text-black-olive rounded-lg hover:bg-timberwolf hover:bg-opacity-20 transition-colors duration-200" %>
     </div>
   <% end %>
 
-  <!-- Filtros Ativos -->
   <% if params[:year].present? || params[:director].present? || params[:category_id].present? %>
     <div class="flex flex-wrap gap-2 items-center p-3 bg-timberwolf bg-opacity-10 rounded-lg border border-timberwolf">
       <span class="text-sm text-black-olive"><%= t('movies.index.filters_active') %></span>
@@ -103,12 +95,10 @@
   <% end %>
 </div>
 
-<!-- Movies Grid -->
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
   <% @movies.each do |movie| %>
     <div class="card-vintage group relative flex flex-col justify-between min-h-[340px]">
       
-      <!-- 🔹 Poster do filme -->
       <div class="relative w-full h-64 overflow-hidden rounded-t-lg bg-timberwolf bg-opacity-20 flex items-center justify-center">
       <% if movie.poster.attached? %>
         <%= link_to movie do %>
@@ -182,7 +172,6 @@
 </div>
 
 
-<!-- Paginação -->
 <% if @movies.total_pages > 1 %>
   <div class="flex justify-center items-center space-x-4 mt-8">
     <% safe_params = params.to_unsafe_h.to_h.except('page') %>
@@ -210,7 +199,6 @@
   </div>
 <% end %>
 
-<!-- Empty State -->
 <% if @movies.empty? %>
   <div class="text-center py-12">
     <div class="text-timberwolf mb-4">

@@ -4,7 +4,6 @@ module Admin
       begin
         total_removed = 0
 
-        # Remove duplicadas por KEY
         duplicated_keys = Category.select(:key).group(:key).having("COUNT(*) > 1").pluck(:key)
         duplicated_keys.each do |key|
           duplicates = Category.where(key: key).order(:id)
@@ -13,7 +12,6 @@ module Admin
           to_remove.destroy_all
         end
 
-        # Remove duplicadas por NAME
         duplicated_names = Category.select(:name).group(:name).having("COUNT(*) > 1").pluck(:name)
         duplicated_names.each do |name|
           duplicates = Category.where(name: name).order(:id)

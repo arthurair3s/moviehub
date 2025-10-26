@@ -2,7 +2,6 @@ class ImportBatch < ApplicationRecord
   belongs_to :user
   has_one_attached :file
 
-  # A partir do Rails 7.0, enum requer o nome como primeiro argumento
   enum :status, { pending: 0, processing: 1, completed: 2, failed: 3 }
 
   validates :file, presence: true
@@ -16,6 +15,7 @@ class ImportBatch < ApplicationRecord
     content_type = file.blob.content_type
     allowed_types = %w[text/csv application/csv application/vnd.ms-excel text/comma-separated-values]
 
+    # Garante que apenas arquivos CSV sejam aceitos para importação
     unless allowed_types.include?(content_type)
       errors.add(:file, I18n.t("import_batches.errors.invalid_file_type"))
     end

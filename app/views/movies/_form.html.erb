@@ -149,8 +149,6 @@
 </div>
 
 <script>
-// Função para buscar dados da IA
-// Função para buscar dados da IA
 function fetchMovieDataFromAI() {
   const title = document.getElementById('movie_title').value.trim();
   const button = document.getElementById('ai-search-btn');
@@ -160,12 +158,10 @@ function fetchMovieDataFromAI() {
     return;
   }
 
-  // Mostrar loading no botão
   const originalText = button.innerHTML;
   button.innerHTML = '⏳ Buscando...';
   button.disabled = true;
 
-  // Fazer requisição para o endpoint da IA
   fetch('/movies/fetch_from_ai', {
     method: 'POST',
     headers: {
@@ -181,18 +177,15 @@ function fetchMovieDataFromAI() {
     return response.json();
   })
   .then(data => {
-    // VERIFICA SE É UM FILME DUPLICADO
     if (data.warning) {
       alert(data.message);
       return;
     }
     
-    // VERIFICA SE HOUVE ERRO
     if (data.error) {
       throw new Error(data.error);
     }
     
-    // SE CHEGOU AQUI, É SUCESSO - Preencher os campos com os dados da IA
     if (data.sinopse) {
       document.getElementById('movie_synopsis').value = data.sinopse;
     }
@@ -206,7 +199,6 @@ function fetchMovieDataFromAI() {
       document.getElementById('movie_director').value = data.diretor;
     }
     
-    // Mostrar mensagem de sucesso
     showAISuccessMessage();
   })
   .catch(error => {
@@ -214,13 +206,11 @@ function fetchMovieDataFromAI() {
     alert('Erro ao buscar dados: ' + error.message);
   })
   .finally(() => {
-    // Restaurar botão
     button.innerHTML = originalText;
     button.disabled = false;
   });
 }
 
-// Função para mostrar mensagem de sucesso (versão segura)
 function showAISuccessMessage() {
   const message = document.createElement('div');
   message.className = 'bg-green-50 border border-green-200 rounded-lg p-4 mb-6 animate-fade-in';
@@ -235,40 +225,33 @@ function showAISuccessMessage() {
   const form = document.querySelector('.form-container-vintage');
   const firstGroup = form?.querySelector('.form-group-vintage');
 
-  // Verifica se existe um grupo antes de tentar inserir
   if (form && firstGroup && firstGroup.parentNode === form) {
     form.insertBefore(message, firstGroup.nextSibling);
   } else {
-    // fallback seguro: adiciona no topo do formulário
     form?.prepend(message);
   }
 
-  // Remove a mensagem após 5 segundos
   setTimeout(() => {
     if (message.parentNode) {
       message.remove();
     }
   }, 5000);
 
-  // Scroll suave para o topo para mostrar a mensagem
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-// Inicializar eventos quando o DOM estiver pronto
 document.addEventListener('DOMContentLoaded', function() {
   initializeCategoryDropdown();
   setupYearSteppers();
   setupAIButton();
 });
 
-// Configurar o botão de IA
 function setupAIButton() {
   const aiButton = document.getElementById('ai-search-btn');
   if (aiButton) {
     aiButton.addEventListener('click', fetchMovieDataFromAI);
   }
   
-  // Permitir buscar com Enter no campo de título
   const titleInput = document.getElementById('movie_title');
   if (titleInput) {
     titleInput.addEventListener('keypress', function(e) {
@@ -287,25 +270,21 @@ function initializeCategoryDropdown() {
   
   let isOpen = false;
 
-  // Abrir/fechar dropdown
   dropdownToggle.addEventListener('click', function(e) {
     e.stopPropagation();
     toggleDropdown();
   });
 
-  // Fechar dropdown ao clicar fora
   document.addEventListener('click', function(e) {
     if (isOpen && !e.target.closest('.form-group-vintage')) {
       closeDropdown();
     }
   });
 
-  // Prevenir fechamento ao clicar dentro do dropdown
   dropdownMenu.addEventListener('click', function(e) {
     e.stopPropagation();
   });
 
-  // Evento para selecionar categorias - DELEGAÇÃO DE EVENTOS
   dropdownMenu.addEventListener('click', function(e) {
     const label = e.target.closest('.category-label');
     if (label) {
@@ -313,10 +292,8 @@ function initializeCategoryDropdown() {
       const option = label.querySelector('.category-option');
       const checkIcon = label.querySelector('.check-icon');
       
-      // Alternar estado do checkbox
       checkbox.checked = !checkbox.checked;
       
-      // Atualizar visual
       if (checkbox.checked) {
         option.classList.add('bg-gray-100', 'border-gray-300', 'text-gray-900');
         checkIcon.classList.remove('hidden');
@@ -325,7 +302,6 @@ function initializeCategoryDropdown() {
         checkIcon.classList.add('hidden');
       }
       
-      // Atualizar texto do botão
       updateButtonText();
     }
   });
@@ -371,11 +347,9 @@ function initializeCategoryDropdown() {
     }
   }
 
-  // Inicializar o texto do botão
   updateButtonText();
 }
 
-// Função para os steppers de ano
 function setupYearSteppers() {
   document.querySelectorAll('.year-stepper-up').forEach(button => {
     button.addEventListener('click', function() {
@@ -384,7 +358,6 @@ function setupYearSteppers() {
       const currentValue = parseInt(input.value) || max;
       if (currentValue < max) {
         input.value = currentValue + 1;
-        // Dispara eventos para atualizar qualquer listener
         input.dispatchEvent(new Event('input', { bubbles: true }));
         input.dispatchEvent(new Event('change', { bubbles: true }));
       }
@@ -398,14 +371,12 @@ function setupYearSteppers() {
       const currentValue = parseInt(input.value) || min;
       if (currentValue > min) {
         input.value = currentValue - 1;
-        // Dispara eventos para atualizar qualquer listener
         input.dispatchEvent(new Event('input', { bubbles: true }));
         input.dispatchEvent(new Event('change', { bubbles: true }));
       }
     });
   });
 
-  // Efeito visual adicional nos steppers
   document.querySelectorAll('.year-stepper-up, .year-stepper-down').forEach(button => {
     button.addEventListener('mousedown', function() {
       this.style.transform = 'scale(0.95)';
@@ -421,7 +392,6 @@ function setupYearSteppers() {
   });
 }
 
-// Compatibilidade com Turbo Rails
 document.addEventListener('turbo:load', function() {
   initializeCategoryDropdown();
   setupYearSteppers();
