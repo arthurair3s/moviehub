@@ -1,6 +1,6 @@
 Devise.setup do |config|
   # Remetente padrão para e-mails do Devise (usa variável de ambiente se disponível)
-  config.mailer_sender = "MovieHub <arthuraires0@gmail.com>"
+  config.mailer_sender =   "MovieHub Suporte <no-reply@moviehub.com>"
 
   require "devise/orm/active_record"
 
