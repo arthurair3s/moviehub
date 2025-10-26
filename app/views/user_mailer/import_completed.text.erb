@@ -1,0 +1,18 @@
+Importação concluída com sucesso!
+
+Olá, <%= @user.email %>!
+
+Resumo:
+Total processado: <%= @batch.results["total"] %>
+Criados com sucesso: <%= @batch.results["success"] %>
+
+<% if @batch.results["errors"].present? %>
+Erros:
+<% @batch.results["errors"].each do |err| %>
+  Linha <%= err["row"] %> — <%= err["title"] %> — <%= err["error"] %>
+<% end %>
+<% end %>
+
+Ver detalhes: <%= import_batch_url(@batch) %>
+
+— Equipe MovieHub

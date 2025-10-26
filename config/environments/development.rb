@@ -20,23 +20,26 @@ Rails.application.configure do
   config.active_storage.service = :local
 
   # 💌 Action Mailer (envio de e-mails)
-  config.action_mailer.raise_delivery_errors = true # ✅ importante ativar para ver erros reais
+  config.action_mailer.raise_delivery_errors = true
   config.action_mailer.perform_caching = false
 
   # 🔗 Links gerados nos e-mails (para Devise e outros)
+  config.action_mailer.delivery_method = :letter_opener
+  config.action_mailer.perform_deliveries = true
   config.action_mailer.default_url_options = { host: "localhost", port: 3000 }
 
+
   # 🚀 Método de entrega - SMTP (Mailgun)
-  config.action_mailer.delivery_method = :smtp
-  config.action_mailer.smtp_settings = {
-    address:              "smtp.mailgun.org",
-    port:                 587,
-    domain:               ENV["MAILGUN_DOMAIN"],
-    user_name:            ENV["MAILGUN_USERNAME"],
-    password:             ENV["MAILGUN_PASSWORD"],
-    authentication:       "plain",
-    enable_starttls_auto: true
-  }
+  # config.action_mailer.delivery_method = :smtp
+  # config.action_mailer.smtp_settings = {
+  #  address:              "smtp.mailgun.org",
+  #  port:                 587,
+  #  domain:               ENV["MAILGUN_DOMAIN"],
+  #  user_name:            ENV["MAILGUN_USERNAME"],
+  #  password:             ENV["MAILGUN_PASSWORD"],
+  #  authentication:       "plain",
+  #  enable_starttls_auto: true
+  # }
 
   # 💡 Sugestão opcional: exibir os e-mails no navegador (para debug)
   # gem 'letter_opener' no Gemfile (dentro do grupo development)

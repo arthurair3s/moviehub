@@ -261,7 +261,7 @@ pt-BR:
       ai_button: 'Buscar com IA'
       ai_loading: 'Buscando...'
       ai_error: 'Erro ao buscar dados da IA'
-      formats_hint: '🖼️ Formatos: JPG, PNG (recomendado: 300x450px)'
+      formats_hint: '🖼️ Formatos: JPG, PNG (recomendado: 1280x720px)'
       select_categories_hint: 'Selecione as categorias do filme'
       select_categories: 'Selecione as categorias...'
       by_user: 'Por %{user}'
@@ -325,3 +325,35 @@ pt-BR:
       movies_label: 'Filmes'
       comments_label: 'Comentários'
       explore_catalog: '📚 Explorar Catálogo'
+
+  import_batches:
+    new:
+      title: 'Importar filmes via CSV'
+      file_label: 'Arquivo CSV'
+      hint_columns: 'Colunas esperadas'
+      enrich_with_ai: 'Enriquecer automaticamente com IA'
+      enrich_note: 'Se habilitado, o sistema tentará gerar sinopse e sugerir categorias quando faltarem.'
+      submit: 'Iniciar importação'
+    show:
+      title: 'Detalhes da Importação'
+      status: 'Status'
+      ai: 'Enriquecimento por IA'
+      total: 'Total processado'
+      success: 'Sucesso'
+      errors: 'Erros'
+      first_load_hint: 'obs: na primeira vez que abrir esta página em produção, o carregamento pode levar alguns segundos.'
+    flash:
+      started: 'Importação iniciada! Você receberá um e-mail ao término.'
+    errors:
+      invalid_file_type: 'O arquivo deve ser um CSV válido.'
+  mailers:
+    import:
+      completed:
+        subject: 'Importação concluída'
+        title: 'Importação concluída com sucesso!'
+        greeting: 'Olá, %{name}!'
+        total: 'Total processado'
+        success: 'Criados com sucesso'
+        with_errors: 'Algumas linhas apresentaram erros:'
+      failed:
+        subject: 'Falha na importação'

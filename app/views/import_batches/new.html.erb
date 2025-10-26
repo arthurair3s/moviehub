@@ -1,0 +1,25 @@
+<!-- app/views/import_batches/new.html.erb -->
+<h1 class="text-2xl font-bold mb-4"><%= t("import_batches.new.title") %></h1>
+
+<%= form_with model: @import_batch, local: true, html: { multipart: true } do |f| %>
+  <div class="mb-4">
+    <%= f.label :file, t("import_batches.new.file_label"), class: "block mb-2" %>
+    <%= f.file_field :file, accept: ".csv", class: "form-input-vintage" %>
+    <p class="text-sm opacity-70 mt-1">
+      <%= t("import_batches.new.hint_columns") %>:
+      <code>title, synopsis, release_year, category, poster_url</code>
+    </p>
+  </div>
+
+  <div class="mb-6">
+    <label class="inline-flex items-center">
+      <%= f.check_box :enrich_with_ai %>
+      <span class="ml-2"><%= t("import_batches.new.enrich_with_ai") %></span>
+    </label>
+    <p class="text-xs opacity-70 mt-1">
+      <%= t("import_batches.new.enrich_note") %>
+    </p>
+  </div>
+
+  <%= f.submit t("import_batches.new.submit"), class: "btn-primary" %>
+<% end %>

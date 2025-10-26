@@ -5,6 +5,7 @@ class User < ApplicationRecord
   # --- Associações ---
   has_many :movies, dependent: :nullify
   has_many :comments, dependent: :nullify
+  has_many :import_batches
 
   # --- Validações ---
   validates :name, presence: true, length: { maximum: 100 }

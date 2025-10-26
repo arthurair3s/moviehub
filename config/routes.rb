@@ -17,6 +17,9 @@ Rails.application.routes.draw do
     # Busca explícita (mantém)
     get "/movies/search", to: "movies#index"
 
+    # Importação de arquivo CSV
+    resources :import_batches, only: %i[new create show]
+
     # Filmes e Comentários
     resources :movies do
       collection do

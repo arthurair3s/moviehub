@@ -1,0 +1,28 @@
+<!-- app/views/import_batches/show.html.erb -->
+<h1 class="text-2xl font-bold mb-4"><%= t("import_batches.show.title") %></h1>
+
+<p><strong><%= t("import_batches.show.status") %>:</strong> <%= @import_batch.status %></p>
+<p><strong><%= t("import_batches.show.ai") %>:</strong> <%= @import_batch.enrich_with_ai ? t("common.yes") : t("common.no") %></p>
+
+<% if @import_batch.results.present? %>
+  <div class="mt-4">
+    <p><strong><%= t("import_batches.show.total") %>:</strong> <%= @import_batch.results["total"] %></p>
+    <p><strong><%= t("import_batches.show.success") %>:</strong> <%= @import_batch.results["success"] %></p>
+    <% if (@import_batch.results["errors"] || []).any? %>
+      <h2 class="text-lg font-semibold mt-4"><%= t("import_batches.show.errors") %></h2>
+      <ul class="list-disc ml-6">
+        <% @import_batch.results["errors"].each do |err| %>
+          <li>
+            <code>#<%= err["row"] %></code> —
+            <%= err["title"] %>:
+            <span class="text-red-700"><%= err["error"] %></span>
+          </li>
+        <% end %>
+      </ul>
+    <% end %>
+  </div>
+<% end %>
+
+<p class="text-xs opacity-70 mt-6">
+  <%= t("import_batches.show.first_load_hint") %>
+</p>

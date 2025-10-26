@@ -57,3 +57,7 @@ end
 
 # WINDOWS / COMPATIBILIDADE
 gem "tzinfo-data", platforms: %i[mingw mswin x64_mingw jruby]
+
+# IMPORTAÇÃO E TRATAMENTOS ASYNC
+gem "csv"
+gem "sidekiq"

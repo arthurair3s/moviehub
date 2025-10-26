@@ -1,0 +1,28 @@
+<h1>🎉 Importação concluída com sucesso!</h1>
+
+<p>Olá, <%= @user.email %>!</p>
+
+<p>A importação de filmes foi finalizada. Aqui está o resumo:</p>
+
+<ul>
+  <li><strong>Total processado:</strong> <%= @batch.results["total"] %></li>
+  <li><strong>Criados com sucesso:</strong> <%= @batch.results["success"] %></li>
+</ul>
+
+<% if @batch.results["errors"].present? %>
+  <h3>⚠️ Erros encontrados:</h3>
+  <ul>
+    <% @batch.results["errors"].each do |err| %>
+      <li>
+        Linha <%= err["row"] %> — <strong><%= err["title"] %></strong>: <%= err["error"] %>
+      </li>
+    <% end %>
+  </ul>
+<% end %>
+
+<p>
+  👉 Você pode ver os detalhes no site:
+  <%= link_to "Ver detalhes da importação", import_batch_url(@batch), style: "color: #f36f45;" %>
+</p>
+
+<p>— Equipe MovieHub 🍿</p>

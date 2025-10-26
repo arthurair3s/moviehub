@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_10_25_100535) do
+ActiveRecord::Schema[8.0].define(version: 2025_10_26_160146) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -72,6 +72,16 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_25_100535) do
     t.index ["user_id"], name: "index_comments_on_user_id"
   end
 
+  create_table "import_batches", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.integer "status", default: 0, null: false
+    t.boolean "enrich_with_ai", default: false, null: false
+    t.jsonb "results", default: {}
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_import_batches_on_user_id"
+  end
+
   create_table "movies", force: :cascade do |t|
     t.string "title", null: false
     t.text "synopsis"
@@ -105,5 +115,6 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_25_100535) do
   add_foreign_key "categories_movies", "movies"
   add_foreign_key "comments", "movies"
   add_foreign_key "comments", "users"
+  add_foreign_key "import_batches", "users"
   add_foreign_key "movies", "users"
 end

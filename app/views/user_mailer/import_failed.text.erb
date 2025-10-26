@@ -1,0 +1,10 @@
+Falha na importação de filmes
+
+Olá, <%= @user.email %>!
+
+Motivo:
+<%= @batch.results["error"] %>
+
+Tente novamente acessando: <%= new_import_batch_url %>
+
+— Equipe MovieHub

@@ -1,0 +1,14 @@
+<h1>⚠️ Falha na importação de filmes</h1>
+
+<p>Olá, <%= @user.email %>!</p>
+
+<p>Ocorreu um erro durante a importação do arquivo CSV.</p>
+
+<p><strong>Motivo:</strong> <%= @batch.results["error"] %></p>
+
+<p>
+  Por favor, revise o arquivo e tente novamente.<br>
+  <%= link_to "Tentar novamente", new_import_batch_url, style: "color: #f36f45;" %>
+</p>
+
+<p>— Equipe MovieHub 🎬</p>

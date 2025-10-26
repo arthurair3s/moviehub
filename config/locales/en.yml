@@ -261,7 +261,7 @@ en:
       ai_button: 'Search with AI'
       ai_loading: 'Searching...'
       ai_error: 'Error fetching data from AI'
-      formats_hint: '🖼️ Formats: JPG, PNG (recommended: 300x450px)'
+      formats_hint: '🖼️ Formats: JPG, PNG (recommended: 1280x720px)'
       select_categories_hint: 'Select the movie categories'
       select_categories: 'Select categories...'
       by_user: 'By %{user}'
