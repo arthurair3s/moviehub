@@ -35,12 +35,12 @@ en:
       ai:
         title_blank: 'Title cannot be blank.'
         invalid_json: 'AI response could not be parsed as JSON.'
+        already_exists: 'This movie already exists in the database.'
         error: 'Error fetching data from AI: %{message}'
 
     users:
       updated_success: 'Profile updated successfully!'
 
-  en:
   activerecord:
     models:
       movie: 'Movie'
@@ -103,9 +103,15 @@ en:
         unlock_instructions: "Didn't receive unlock instructions?"
 
     sessions:
+      signed_in: 'Signed in successfully!'
+      signed_out: 'Signed out successfully!'
+      already_signed_out: 'You are already signed out.'
+      user:
+        signed_in: 'User signed in successfully!'
+        signed_out: 'User signed out successfully.'
       new:
-        title: 'Sign In'
-        subtitle: 'Access your MovieHub account'
+        title: 'Sign in to your account'
+        subtitle: 'Access your MovieHub account to explore and manage your favorite movies.'
         email_label: 'Email'
         password_label: 'Password'
         remember_me: 'Remember me'
@@ -221,7 +227,7 @@ en:
         director: 'Ex: Francis Ford Coppola'
         year: '2024'
         duration: '120'
-      synopsis: "Describe the movie's story..."
+        synopsis: "Describe the movie's story..."
       title_label: 'Movie Title'
       director_label: 'Director'
       year_label: 'Release Year'

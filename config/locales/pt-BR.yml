@@ -35,6 +35,7 @@ pt-BR:
       ai:
         title_blank: 'O título não pode estar vazio.'
         invalid_json: 'A resposta da IA não pôde ser interpretada como JSON.'
+        already_exists: 'Este filme já existe no banco de dados.'
         error: 'Erro ao buscar informações via IA: %{message}'
 
     users:
@@ -94,21 +95,26 @@ pt-BR:
               invalid: 'está incorreta'
 
   devise:
-    shered:
+    shared:
       links:
-        links:
         sign_in_prompt: 'Já tem uma conta? Fazer login'
         forgot_password: 'Esqueceu sua senha?'
         confirmation_instructions: 'Não recebeu instruções de confirmação?'
         unlock_instructions: 'Não recebeu instruções de desbloqueio?'
 
     sessions:
+      signed_in: 'Login realizado com sucesso!'
+      signed_out: 'Logout realizado com sucesso!'
+      already_signed_out: 'Você já saiu da sua conta.'
+      user:
+        signed_in: 'Usuário autenticado com sucesso!'
+        signed_out: 'Sessão encerrada com sucesso.'
       new:
         title: 'Entrar'
         subtitle: 'Acesse sua conta do MovieHub'
-        email_label: 'Email'
+        email_label: 'E-mail'
         password_label: 'Senha'
-        remember_me: 'Lembrar de mim'
+        remember_me: 'Lembrar-me'
         submit: 'Entrar'
         placeholders:
           email: 'seu@email.com'
@@ -119,7 +125,7 @@ pt-BR:
         title: 'Cadastrar'
         subtitle: 'Junte-se à nossa comunidade cinéfila'
         name_label: 'Nome completo'
-        email_label: 'Email'
+        email_label: 'E-mail'
         password_label: 'Senha'
         password_confirmation_label: 'Confirmar senha'
         submit: 'Criar Conta'
@@ -139,7 +145,7 @@ pt-BR:
         title: 'Editar Perfil'
         subtitle: 'Atualize suas informações pessoais'
         name_label: 'Nome completo'
-        email_label: 'Email'
+        email_label: 'E-mail'
         waiting_confirmation: 'Aguardando confirmação para: %{email}'
         change_password_title: 'Alterar Senha'
         new_password_label: 'Nova senha'
@@ -167,36 +173,36 @@ pt-BR:
       new:
         title: 'Esqueceu sua senha?'
         subtitle: 'Vamos te ajudar a recuperar o acesso'
-        email_label: 'Email'
-        email_hint: 'Enviaremos as instruções para este email'
+        email_label: 'E-mail'
+        email_hint: 'Enviaremos as instruções para este e-mail'
         submit: 'Enviar instruções de recuperação'
         placeholders:
           email: 'seu@email.com'
         info_title: 'O que acontece a seguir?'
         info_steps:
-          step1: 'Você receberá um email com um link para redefinir sua senha'
+          step1: 'Você receberá um e-mail com um link para redefinir sua senha'
           step2: 'O link é válido por um período limitado de tempo'
-          step3: 'Verifique sua pasta de spam caso não encontre o email'
+          step3: 'Verifique sua pasta de spam caso não encontre o e-mail'
           step4: 'Se ainda tiver problemas, entre em contato com o suporte'
         support_text: 'Precisa de ajuda?'
         support_link: 'Entre em contato com o suporte'
 
-        edit:
-          title: 'Alterar Senha'
-          subtitle: 'Defina sua nova senha'
-          new_password_label: 'Nova senha'
-          password_confirmation_label: 'Confirmar nova senha'
-          submit: 'Alterar Senha'
-          password_min_length: 'Mínimo de %{count} caracteres'
-          placeholders:
-            new_password: 'Digite sua nova senha'
-            password_confirmation: 'Digite a senha novamente'
-          tips_title: 'Dicas para uma senha segura:'
-          tips:
-            upper_lower: 'Use uma combinação de letras maiúsculas e minúsculas'
-            numbers_symbols: 'Inclua números e símbolos especiais'
-            no_sequences: "Evite sequências óbvias como '123456' ou 'senha'"
-            no_personal_info: 'Não use informações pessoais como data de nascimento'
+      edit:
+        title: 'Alterar Senha'
+        subtitle: 'Defina sua nova senha'
+        new_password_label: 'Nova senha'
+        password_confirmation_label: 'Confirmar nova senha'
+        submit: 'Alterar Senha'
+        password_min_length: 'Mínimo de %{count} caracteres'
+        placeholders:
+          new_password: 'Digite sua nova senha'
+          password_confirmation: 'Digite a senha novamente'
+        tips_title: 'Dicas para uma senha segura:'
+        tips:
+          upper_lower: 'Use uma combinação de letras maiúsculas e minúsculas'
+          numbers_symbols: 'Inclua números e símbolos especiais'
+          no_sequences: "Evite sequências óbvias como '123456' ou 'senha'"
+          no_personal_info: 'Não use informações pessoais como data de nascimento'
 
   layouts:
     application:
@@ -226,7 +232,7 @@ pt-BR:
       director_label: 'Diretor'
       year_label: 'Ano de Lançamento'
       duration_label: 'Duração (minutos)'
-      poster_label: 'Poster do Filme'
+      poster_label: 'Pôster do Filme'
       categories_label: 'Categorias'
       synopsis_label: 'Sinopse'
       cancel: 'Cancelar'
@@ -261,7 +267,7 @@ pt-BR:
       by_user: 'Por %{user}'
       added_by: 'Adicionado por %{user}'
       delete_movie_confirm: 'Tem certeza que deseja excluir este filme?'
-      delete: 'Deletar'
+      delete: 'Excluir'
 
     form:
       errors_title: '%{count} erro(s) impediram o salvamento:'
@@ -301,7 +307,7 @@ pt-BR:
       subtitle: 'Gerencie suas informações'
       personal_info: 'Informações Pessoais'
       name_label: 'Nome de exibição'
-      email_label: 'Email'
+      email_label: 'E-mail'
       locked_badge: '🔒 Bloqueado'
       password_section: '🔐 Alterar Senha'
       new_password: 'Nova senha'
