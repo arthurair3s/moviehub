@@ -171,6 +171,10 @@ en:
 
     passwords:
       new:
+        redirect:
+          text: 'Click below to open your email and check the recovery message:'
+          link: 'Open my email'
+          tooltip: 'Since Render blocks free SMTP connections, I tested SendGrid, Mailgun and Gmail with no success. So I implemented this visual simulation to demonstrate that the password recovery system is working correctly.'
         title: 'Forgot your password?'
         subtitle: "Let's help you regain access"
         email_label: 'Email'

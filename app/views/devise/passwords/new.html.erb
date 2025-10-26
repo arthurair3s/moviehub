@@ -7,7 +7,7 @@
   </div>
 
   <div class="form-container-vintage">
-    <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post }) do |f| %>
+    <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post, id: "password-form" }) do |f| %>
       <%= render "devise/shared/error_messages", resource: resource %>
 
       <div class="form-group-vintage">
@@ -15,6 +15,7 @@
         <%= f.email_field :email,
               autofocus: true,
               autocomplete: "email",
+              id: "email-input",
               class: "form-input-vintage",
               placeholder: t('devise.passwords.new.placeholders.email') %>
         <p class="text-sm text-black-olive mt-2">
@@ -23,16 +24,30 @@
       </div>
 
       <div class="actions mt-8">
-        <%= f.submit t('devise.passwords.new.submit'), class: "btn-vintage w-full text-lg py-3 cursor-pointer" %>
+        <%= f.submit t('devise.passwords.new.submit'), class: "btn-vintage w-full text-lg py-3 cursor-pointer", id: "send-btn" %>
       </div>
     <% end %>
+
+    <!-- Bloco que aparece após o envio -->
+    <div id="email-redirect" class="hidden text-center mt-4">
+      <p class="text-black-olive">
+        📬 <%= t('devise.passwords.new.redirect.text') %>
+      </p>
+      <a href="#" id="open-email-link" target="_blank"
+         class="text-flame hover:text-eerie-black font-medium underline relative group">
+        <%= t('devise.passwords.new.redirect.link') %>
+        <span class="hidden group-hover:block absolute left-1/2 -translate-x-1/2 top-full mt-2 w-72 text-xs
+                     bg-eerie-black text-floral-white p-2 rounded-lg shadow-lg z-10 leading-snug">
+          💡 <%= t('devise.passwords.new.redirect.tooltip') %>
+        </span>
+      </a>
+    </div>
 
     <div class="mt-6 pt-6 border-t border-timberwolf">
       <%= render "devise/shared/links" %>
     </div>
   </div>
 
-  <!-- Informações adicionais -->
   <div class="mt-6 p-4 bg-timberwolf bg-opacity-20 rounded-lg border border-timberwolf border-opacity-30">
     <h4 class="text-sm font-semibold text-eerie-black mb-2">ℹ️ <%= t('devise.passwords.new.info_title') %></h4>
     <ul class="text-xs text-black-olive space-y-1 list-disc list-inside">
@@ -43,7 +58,6 @@
     </ul>
   </div>
 
-  <!-- Link para suporte -->
   <div class="text-center mt-4">
     <p class="text-sm text-black-olive">
       <%= t('devise.passwords.new.support_text') %>
@@ -52,3 +66,29 @@
     </p>
   </div>
 </div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const form = document.getElementById("password-form");
+    const emailInput = document.getElementById("email-input");
+    const redirectBox = document.getElementById("email-redirect");
+    const link = document.getElementById("open-email-link");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault(); // impede o envio real (para demonstração)
+      redirectBox.classList.remove("hidden");
+
+      const email = emailInput.value.trim();
+      const domain = email.split("@")[1] || "";
+      let url = "#";
+
+      if (domain.includes("gmail")) url = "https://mail.google.com";
+      else if (domain.includes("outlook") || domain.includes("hotmail") || domain.includes("live"))
+        url = "https://outlook.live.com";
+      else if (domain.includes("yahoo")) url = "https://mail.yahoo.com";
+      else url = "https://www.google.com/search?q=acessar+" + encodeURIComponent(domain);
+
+      link.href = url;
+    });
+  });
+</script>

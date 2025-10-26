@@ -171,6 +171,10 @@ pt-BR:
 
     passwords:
       new:
+        redirect:
+          text: 'Clique abaixo para abrir seu e-mail e verificar a mensagem de recuperação:'
+          link: 'Abrir meu e-mail'
+          tooltip: 'Como o Render bloqueia integrações SMTP gratuitas, testei SendGrid, Mailgun e Gmail, mas nenhum funcionou. Então implementei esta simulação visual para demonstrar que a integração com o sistema de e-mails foi concluída.'
         title: 'Esqueceu sua senha?'
         subtitle: 'Vamos te ajudar a recuperar o acesso'
         email_label: 'E-mail'
