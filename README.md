@@ -41,7 +41,10 @@ O projeto tem como objetivo criar um **catálogo de filmes completo**, com siste
 ## 🌐 Deploy
 
 🔗 Aplicação online:  
-👉 **[#](#)**
+👉 **[https://moviehub-49ta.onrender.com/](https://moviehub-49ta.onrender.com/)**
+
+<sub>⚠️ A primeira vez que acessar o projeto pode demorar alguns segundos — o servidor Render entra em modo de hibernação quando está inativo.</sub>
+
 
 📦 Repositório GitHub:  
 👉 **[https://github.com/arthurair3s/moviehub](https://github.com/arthurair3s/moviehub)**
@@ -307,7 +310,7 @@ Busco sempre unir **performance, clareza e boas práticas** em meus projetos —
 - 📧 **E-mail:** [arthuaires0@gmail.com](mailto:arthuaires0@gmail.com)  
 - 💼 **LinkedIn:** [linkedin.com/in/arthuair3s](https://www.linkedin.com/in/arthuair3s/)  
 - 🐙 **GitHub:** [github.com/arthurair3s](https://github.com/arthurair3s)  
-- 🌐 **Deploy:** [#](#)
+- 🌐 **Deploy:** [https://moviehub-49ta.onrender.com/](https://moviehub-49ta.onrender.com/)
 
 ---
 
