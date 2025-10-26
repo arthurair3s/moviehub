@@ -19,8 +19,15 @@ Rails.application.configure do
   config.cache_store = :memory_store
   config.active_storage.service = :local
 
-  config.action_mailer.delivery_method = :letter_opener
-  config.action_mailer.perform_deliveries = true
+  config.action_mailer.delivery_method = :smtp
+  config.action_mailer.smtp_settings = {
+    address:              "smtp-relay.brevo.com",
+    port:                 587,
+    user_name:            ENV["BREVO_USER"],
+    password:             ENV["BREVO_PASS"],
+    authentication:       :login,
+    enable_starttls_auto: true
+  }
   config.action_mailer.default_url_options = { host: "localhost", port: 3000 }
 
   # Outros padrões do Rails

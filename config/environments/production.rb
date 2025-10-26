@@ -30,12 +30,11 @@ Rails.application.configure do
   # Envio de e-mails simples via Gmail SMTP
   config.action_mailer.delivery_method = :smtp
   config.action_mailer.smtp_settings = {
-    address:              "smtp.gmail.com",
+    address:              "smtp-relay.brevo.com",
     port:                 587,
-    domain:               "gmail.com",
-    user_name:            ENV["GMAIL_USER"],     # exemplo: moviehub@gmail.com
-    password:             ENV["GMAIL_PASS"],     # senha de app gerada
-    authentication:       "plain",
+    user_name:            ENV["BREVO_USER"],
+    password:             ENV["BREVO_PASS"],
+    authentication:       :login,
     enable_starttls_auto: true
   }
 
