@@ -1,59 +1,58 @@
 source "https://rubygems.org"
 
-ruby "3.4.7" # ou a versão que você estiver usando
+ruby "3.4.7"
 
-# --- Núcleo Rails ---
+# Core Rails
 gem "rails", "~> 8.0.3"
-gem "pg", "~> 1.1"                 # Banco PostgreSQL
-gem "puma", ">= 5.0"               # Servidor web
-
-gem "rails-i18n"
-
-# Carrega variáveis do arquivo .env automaticamente
-gem "dotenv-rails", groups: [ :development, :test ]
-
-# --- Frontend básico integrado ao Rails (necessário para views com Turbo) ---
-gem "importmap-rails"              # Gerencia JS sem Node
-gem "turbo-rails"                  # Atualizações dinâmicas
-gem "stimulus-rails"               # JS leve para interatividade
-
-gem "tailwindcss-rails"
-
-# --- Autenticação e Autorização ---
-gem "devise"                       # Login, registro, recuperação de senha
-gem "pundit"                       # Controle de permissões (quem pode editar o quê)
-
-# --- Paginação e utilidades ---
-gem "pagy"                        # Paginação leve e moderna
-gem "will_paginate", "~> 4.0"
-
-# --- Uploads (opcional, para poster de filmes) ---
-gem "image_processing", "~> 1.2"   # Requerido se for usar ActiveStorage
-
-gem "ruby-openai", "~> 7.0"
-
-# --- Testes e qualidade ---
-group :development, :test do
-  gem "rspec-rails"                # Framework de testes
-  gem "factory_bot_rails"          # Factories para testes
-  gem "faker"                      # Geração de dados falsos para seeds e testes
-  gem "brakeman", require: false   # Segurança estática
-  gem "rubocop-rails-omakase", require: false # Estilo de código padrão Rails
-
-  gem "letter_opener"
-  gem "letter_opener_web"
-end
-
-# --- Desenvolvimento ---
-group :development do
-  gem "web-console"                # Console interativo no browser
-  gem "letter_opener"
-end
-
+gem "pg", "~> 1.1"
+gem "puma", ">= 5.0"
 gem "sprockets-rails"
 
-# --- Deploy (Render ou outro serviço cloud) ---
-gem "bootsnap", require: false     # Melhora inicialização
-gem "tzinfo-data", platforms: %i[ windows jruby ]
+# Front-end
+gem "importmap-rails"
+gem "stimulus-rails"
+gem "turbo-rails"
+gem "tailwindcss-rails"
 
+# Autenticação e Autorização
+gem "devise"
+gem "pundit"
+
+# Uploads e imagens
+gem "image_processing", "~> 1.2"
+gem "aws-sdk-s3", require: false   # 👈 necessário pro Active Storage + S3
+
+# Internacionalização
+gem "rails-i18n"
+
+# Utilidades de desenvolvimento
+gem "dotenv-rails", groups: %i[development test]
+gem "web-console"
+gem "letter_opener"
+gem "letter_opener_web"
+gem "factory_bot_rails"
+gem "faker"
+gem "rubocop-rails-omakase"
+gem "brakeman"
+
+# Testes
+gem "rspec-rails"
+
+# Paginação
+gem "pagy"
+gem "will_paginate", "~> 4.0"
+
+# Outras libs úteis
+gem "ruby-openai", "~> 7.0"
 gem "mailgun-ruby", "~> 1.2"
+
+# Compatibilidade de timezone (necessário no Windows)
+gem "tzinfo-data", platforms: %i[mingw mswin x64_mingw jruby]
+
+gem "bootsnap", require: false
+
+gem "fiddle"
+
+group :development do
+  gem "web-console"
+end
