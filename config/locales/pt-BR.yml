@@ -163,23 +163,23 @@ pt-BR:
           password_confirmation: 'Confirme a nova senha'
           current_password: 'Digite sua senha atual para confirmar'
 
-      passwords:
-        new:
-          title: 'Esqueceu sua senha?'
-          subtitle: 'Vamos te ajudar a recuperar o acesso'
-          email_label: 'Email'
-          email_hint: 'Enviaremos as instruções para este email'
-          submit: 'Enviar instruções de recuperação'
-          placeholders:
-            email: 'seu@email.com'
-          info_title: 'O que acontece a seguir?'
-          info_steps:
-            step1: 'Você receberá um email com um link para redefinir sua senha'
-            step2: 'O link é válido por um período limitado de tempo'
-            step3: 'Verifique sua pasta de spam caso não encontre o email'
-            step4: 'Se ainda tiver problemas, entre em contato com o suporte'
-          support_text: 'Precisa de ajuda?'
-          support_link: 'Entre em contato com o suporte'
+    passwords:
+      new:
+        title: 'Esqueceu sua senha?'
+        subtitle: 'Vamos te ajudar a recuperar o acesso'
+        email_label: 'Email'
+        email_hint: 'Enviaremos as instruções para este email'
+        submit: 'Enviar instruções de recuperação'
+        placeholders:
+          email: 'seu@email.com'
+        info_title: 'O que acontece a seguir?'
+        info_steps:
+          step1: 'Você receberá um email com um link para redefinir sua senha'
+          step2: 'O link é válido por um período limitado de tempo'
+          step3: 'Verifique sua pasta de spam caso não encontre o email'
+          step4: 'Se ainda tiver problemas, entre em contato com o suporte'
+        support_text: 'Precisa de ajuda?'
+        support_link: 'Entre em contato com o suporte'
 
         edit:
           title: 'Alterar Senha'
