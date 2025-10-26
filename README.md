@@ -26,7 +26,7 @@
 
 ## 📖 Sobre o Projeto
 
-**MovieHub** é uma aplicação web desenvolvida em **Ruby on Rails 8** como parte do **Desafio de Estágio Backend - Mainô (2025)**.  
+**MovieHub** é uma aplicação web desenvolvida em **Ruby on Rails 8**.  
 O projeto tem como objetivo criar um **catálogo de filmes completo**, com sistema de autenticação, comentários, categorias, upload de imagens, suporte a múltiplos idiomas e integração com IA.
 
 💡 O foco do desenvolvimento foi:
