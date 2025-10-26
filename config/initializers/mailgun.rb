@@ -1,3 +1,3 @@
-require 'mailgun-ruby'
+require "mailgun-ruby"
 
-MailgunClient = Mailgun::Client.new(ENV['MAILGUN_API_KEY'])
+MailgunClient = Mailgun::Client.new(ENV["MAILGUN_API_KEY"])
