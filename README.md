@@ -308,8 +308,8 @@ Busco sempre unir **performance, clareza e boas práticas** em meus projetos —
 
 ### 📫 Contato
 
-- 📧 **E-mail:** [arthuaires0@gmail.com](mailto:arthuaires0@gmail.com)  
-- 💼 **LinkedIn:** [linkedin.com/in/arthuair3s](https://www.linkedin.com/in/arthuair3s/)  
+- 📧 **E-mail:** [arthuraires0@gmail.com](mailto:arthuaires0@gmail.com)  
+- 💼 **LinkedIn:** [linkedin.com/in/arthurair3s](https://www.linkedin.com/in/arthurair3s/)  
 - 🐙 **GitHub:** [github.com/arthurair3s](https://github.com/arthurair3s)  
 - 🌐 **Deploy:** [https://moviehub-49ta.onrender.com/](https://moviehub-49ta.onrender.com/)
 
