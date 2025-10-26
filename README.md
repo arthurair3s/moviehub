@@ -43,7 +43,8 @@ O projeto tem como objetivo criar um **catálogo de filmes completo**, com siste
 🔗 Aplicação online:  
 👉 **[https://moviehub-49ta.onrender.com/](https://moviehub-49ta.onrender.com/)**
 
-<sub>⚠️ A primeira vez que acessar o projeto pode demorar alguns segundos — o servidor Render entra em modo de hibernação quando está inativo.</sub>
+- <sub> A primeira vez que acessar o projeto pode demorar alguns segundos — o servidor Render entra em modo de hibernação quando está inativo.</sub>
+
 
 
 📦 Repositório GitHub:  
