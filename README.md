@@ -41,7 +41,7 @@ O projeto tem como objetivo criar um **catálogo de filmes completo**, com siste
 ## 🌐 Deploy
 
 🔗 Aplicação online:  
-👉 **[https://moviehub-49ta.onrender.com](https://moviehub-49ta.onrender.com)**
+👉 **[#](#)**
 
 📦 Repositório GitHub:  
 👉 **[https://github.com/arthurair3s/moviehub](https://github.com/arthurair3s/moviehub)**
@@ -183,8 +183,6 @@ Ela permite **preencher automaticamente as informações de um filme** (como sin
 
 Essa funcionalidade foi implementada de forma **modular e segura**, utilizando um **Service Object** independente — `AiMovieService` — que centraliza toda a lógica de integração com a API da OpenAI.  
 
----
-
 ### ⚙️ Como Funciona
 
 1. O usuário informa o **título** de um filme no formulário.  
@@ -194,41 +192,128 @@ Essa funcionalidade foi implementada de forma **modular e segura**, utilizando u
 5. Caso o filme ainda não possua tradução, a IA gera automaticamente **versões em português e inglês** da sinopse e do título.  
 6. O resultado é exibido instantaneamente no formulário, já traduzido e formatado.  
 
----
+## 📦 Seeds e Banco de Dados
 
-### 🧩 Estrutura Técnica
-
-- **Service Object:** `app/services/ai_movie_service.rb`  
-  Responsável por lidar com:
-  - Requisição à API da OpenAI  
-  - Formatação e validação dos dados retornados  
-  - Tratamento de erros e mensagens amigáveis  
-  - Integração com o modelo `Movie` para persistência  
-
-- **Controller:**  
-  O método `fetch_from_ai` em `MoviesController` chama o serviço e renderiza a resposta via AJAX, preenchendo automaticamente os campos do formulário.  
-
-- **Fallback Inteligente:**  
-  Caso a IA não retorne dados válidos, o sistema exibe um alerta informando o erro, sem quebrar o fluxo de criação ou edição.
+O **MovieHub** utiliza o **PostgreSQL** como banco de dados relacional, estruturado para garantir **integridade, flexibilidade e escalabilidade**.  
+A modelagem segue o padrão **1:N** e **N:N**, utilizando *join tables* para associações entre filmes e categorias, além de armazenar traduções diretamente nos registros dos filmes.
 
 ---
 
-### 📡 Endpoint
+### 🗃️ Estrutura do Banco
 
-O recurso é acessado por meio de uma rota dedicada:
-`POST /movies/fetch_from_ai`
+A seguir, uma visão geral das principais tabelas e seus relacionamentos:
 
-**Exemplo de uso interno:**
-```ruby
-def fetch_from_ai
-  title = params[:title]
-  movie_data = AiMovieService.new(title).call
+```text
+users
+│── id
+│── email
+│── encrypted_password
+│── name
+│── created_at / updated_at
+│
+movies
+│── id
+│── user_id (FK)
+│── title
+│── synopsis
+│── translated_data (JSON)   ← armazena sinopse e título traduzidos
+│── director
+│── year
+│── duration
+│── created_at / updated_at
+│
+categories
+│── id
+│── name
+│── created_at / updated_at
+│
+categories_movies (join table)
+│── id
+│── movie_id (FK)
+│── category_id (FK)
+│
+comments
+│── id
+│── movie_id (FK)
+│── user_id (FK opcional)
+│── name (para comentários anônimos)
+│── content
+│── created_at / updated_at
+```
 
-  if movie_data.present?
-    render json: { success: true, movie: movie_data }
-  else
-    render json: { success: false, message: "Não foi possível obter informações para esse título." }
-  end
-end
+---
+
+## 🧩 Próximos Passos
+
+O **MovieHub** foi desenvolvido com uma base sólida e modular, permitindo fácil expansão de funcionalidades.  
+A seguir estão as próximas etapas planejadas, voltadas para **automação, performance e experiência do usuário**.
+
+---
+
+### 🔮 Planejamento Técnico
+
+#### 📦 Importação em Massa (CSV + Sidekiq)
+- Permitir que o usuário envie um arquivo `.csv` contendo vários filmes.  
+- Processar os registros em **background jobs** via **Sidekiq**, mantendo o app responsivo.  
+- Notificar o usuário por e-mail ao término da importação (com status e possíveis erros).  
+- A mesma camada de IA poderá ser reaproveitada para enriquecer automaticamente os filmes importados.
+
+#### 🧪 Testes Automatizados
+- Implementação de **RSpec** e **Capybara** para cobrir:
+  - Controllers e models (validações e relações);
+  - Autenticação com Devise;
+  - Fluxos de tradução e integração com IA.
+- Objetivo: garantir estabilidade e detectar regressões com CI/CD.
+
+#### 📊 Painel Administrativo
+- Criar um dashboard acessível apenas a administradores.  
+- Exibir estatísticas do sistema (número de filmes, usuários, comentários e traduções).  
+- Possibilidade de gerenciar categorias e monitorar jobs do Sidekiq.
+
+#### ⚡ Otimização de Performance
+- Aplicar **caching de consultas e fragmentos** (Rails Cache).  
+- Adicionar **índices em colunas de busca** (ex: título, diretor e ano).  
+- Implementar **paginação com eager loading** (`includes`) para reduzir queries N+1.  
+
+#### 💅 Experiência do Usuário
+- Implementar **tema escuro (dark mode)** e personalização de layout.  
+- Adicionar **notificações em tempo real** para comentários e atualizações.  
+- Melhorar UX de upload de pôsteres com preview instantâneo e fallback.  
+
+---
+
+### 🎯 Metas Futuras
+- Integrar API externa de filmes (TMDB ou OMDb) como fonte alternativa.  
+- Criar endpoint público em JSON para fornecer dados do catálogo.  
+- Expandir suporte multilíngue para **espanhol e francês**.  
+- Adicionar sistema de **avaliações e notas** para cada filme.  
+
+> 💡 Todas as próximas features seguirão o mesmo padrão de **arquitetura limpa**, **testabilidade** e **internacionalização** já aplicados no projeto atual.
+
+---
+
+## 👨‍💻 Autor
+
+**Arthur Aires**  
+Desenvolvedor Backend • Estudante de Sistemas de Informação  
+
+Sou apaixonado por tecnologia, arquitetura de software e IA aplicada a soluções reais.  
+Busco sempre unir **performance, clareza e boas práticas** em meus projetos — e o MovieHub é o reflexo dessa filosofia: um projeto feito para ser **escalável, didático e inteligente**.
+
+---
+
+### 📫 Contato
+
+- 📧 **E-mail:** [arthuaires.dev@gmail.com](mailto:arthuaires0@gmail.com)  
+- 💼 **LinkedIn:** [linkedin.com/in/arthuaires](https://www.linkedin.com/in/arthuair3s/)  
+- 🐙 **GitHub:** [github.com/arthurair3s](https://github.com/arthurair3s)  
+- 🌐 **Deploy:** [#](#)
+
+---
+
+> 🚀 Desenvolvido com propósito, escalabilidade e código limpo.   
+> “Construa algo que resolva problemas, não apenas que funcione.”
+
+
 
 
