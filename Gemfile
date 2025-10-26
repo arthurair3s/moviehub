@@ -2,42 +2,30 @@ source "https://rubygems.org"
 
 ruby "3.4.7"
 
-# -------------------------------
-# 🎬 CORE FRAMEWORK
-# -------------------------------
+# CORE FRAMEWORK
 gem "rails", "~> 8.0.3"
 gem "pg", "~> 1.1"
 gem "puma", ">= 5.0"
 gem "sprockets-rails"
 
-# -------------------------------
-# 💅 FRONT-END
-# -------------------------------
+# FRONT-END
 gem "importmap-rails"
 gem "stimulus-rails"
 gem "turbo-rails"
 gem "tailwindcss-rails"
 
-# -------------------------------
-# 🔐 AUTENTICAÇÃO & AUTORIZAÇÃO
-# -------------------------------
+# AUTENTICAÇÃO & AUTORIZAÇÃO
 gem "devise"
 gem "pundit"
 
-# -------------------------------
-# 🖼️ UPLOADS E IMAGENS
-# -------------------------------
+# UPLOADS E IMAGENS
 gem "image_processing", "~> 1.2"
 gem "aws-sdk-s3", require: false
 
-# -------------------------------
-# 🌍 INTERNACIONALIZAÇÃO
-# -------------------------------
+# INTERNACIONALIZAÇÃO
 gem "rails-i18n"
 
-# -------------------------------
-# 🧰 UTILIDADES
-# -------------------------------
+# UTILIDADES
 gem "pagy"
 gem "will_paginate", "~> 4.0"
 gem "ruby-openai", "~> 7.0"
@@ -45,18 +33,14 @@ gem "mailgun-ruby", "~> 1.2"
 gem "bootsnap", require: false
 gem "fiddle"
 
-# -------------------------------
-# 🧪 TESTES
-# -------------------------------
+# TESTES
 group :test do
   gem "rspec-rails"
   gem "factory_bot_rails"
   gem "faker"
 end
 
-# -------------------------------
-# 💻 DESENVOLVIMENTO
-# -------------------------------
+# DESENVOLVIMENTO
 group :development do
   gem "web-console"
   gem "letter_opener"
@@ -65,14 +49,11 @@ group :development do
   gem "brakeman"
 end
 
-# -------------------------------
-# 🧪 DESENVOLVIMENTO + TESTE
-# -------------------------------
+# DESENVOLVIMENTO + TESTE
 group :development, :test do
   gem "dotenv-rails"
 end
 
-# -------------------------------
-# 🪟 WINDOWS / COMPATIBILIDADE
-# -------------------------------
+
+# WINDOWS / COMPATIBILIDADE
 gem "tzinfo-data", platforms: %i[mingw mswin x64_mingw jruby]

@@ -34,18 +34,17 @@
 
       <!-- Informações Básicas -->
       <div class="mb-6">
-        <h3 class="text-lg font-semibold text-eerie-black mb-4 border-b border-timberwolf pb-2"><%= t('users.edit.personal_info') %></h3>
+        <h3 class="text-lg font-semibold text-eerie-black mb-4 border-b border-timberwolf pb-2">
+          <%= t('users.edit.personal_info') %>
+        </h3>
         
+        <!-- Nome (EDITÁVEL) -->
         <div class="form-group-vintage">
-          <%= f.label :name, t('users.edit.name_label'), class: "form-label-vintage field-disabled-label" %>
-          <div class="relative">
-            <%= f.text_field :name, class: "form-input-vintage field-disabled", readonly: true, disabled: true, placeholder: t('users.edit.name_label') %>
-            <div class="absolute right-3 top-1/2 transform -translate-y-1/2">
-              <span class="locked-badge"><%= t('users.edit.locked_badge') %></span>
-            </div>
-          </div>
+          <%= f.label :name, t('users.edit.name_label'), class: "form-label-vintage" %>
+          <%= f.text_field :name, class: "form-input-vintage", placeholder: t('users.edit.name_label') %>
         </div>
 
+        <!-- E-mail (BLOQUEADO) -->
         <div class="form-group-vintage">
           <%= f.label :email, t('users.edit.email_label'), class: "form-label-vintage field-disabled-label" %>
           <div class="relative">
@@ -80,13 +79,14 @@
 
             <div class="form-group-vintage">
               <%= f.label :current_password, t('users.edit.current_password'), class: "form-label-vintage" %>
-              <%= f.password_field :current_password, class: "form-input-vintage", placeholder: t('users.edit.current_password_placeholder'), required: true %>
+              <%= f.password_field :current_password, class: "form-input-vintage", placeholder: t('users.edit.current_password_placeholder') %>
               <p class="text-sm text-black-olive mt-2"><%= t('users.edit.current_password_hint') %></p>
             </div>
           </div>
         </details>
       </div>
 
+      <!-- Dados complementares -->
       <div class="bg-opacity-10 p-3 rounded-lg border border-timberwolf border-opacity-30">
         <div class="text-sm flex justify-between items-center">
           <span class="text-black-olive"><%= t('users.edit.member_since') %></span>
@@ -94,6 +94,7 @@
         </div>
       </div>
 
+      <!-- Botões -->
       <div class="flex flex-col sm:flex-row gap-3 mt-8 pt-6 border-t border-timberwolf">
         <%= f.submit t('users.edit.save_changes'), class: "btn-vintage flex-1 cursor-pointer" %>
         <%= link_to t('users.edit.cancel'), root_path, class: "px-4 py-3 text-center border border-timberwolf text-black-olive rounded-lg hover:bg-timberwolf hover:bg-opacity-20 transition-colors duration-200" %>
@@ -101,6 +102,7 @@
     <% end %>
   </div>
 
+  <!-- Estatísticas -->
   <div class="card-vintage p-6 mt-6 text-center">
     <h3 class="text-lg font-semibold text-eerie-black mb-4"><%= t('users.edit.stats_title') %></h3>
     <div class="grid grid-cols-2 gap-4 text-sm">
