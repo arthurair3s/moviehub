@@ -38,7 +38,6 @@ O projeto tem como objetivo criar um **catálogo de filmes completo**, com siste
 
 ---
 
-...
 ## 🚀 Como rodar localmente
 
 ### 🧰 Pré-requisitos
@@ -164,35 +163,3 @@ app/
  └── db/                    # Migrações, seeds e schema
 
 ```
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-# 5. Acessar no navegador
-# http://localhost:3000
