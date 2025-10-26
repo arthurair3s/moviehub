@@ -43,8 +43,6 @@ end
 # DESENVOLVIMENTO
 group :development do
   gem "web-console"
-  gem "letter_opener"
-  gem "letter_opener_web"
   gem "rubocop-rails-omakase"
   gem "brakeman"
 end
@@ -61,3 +59,6 @@ gem "tzinfo-data", platforms: %i[mingw mswin x64_mingw jruby]
 # IMPORTAÇÃO E TRATAMENTOS ASYNC
 gem "csv"
 gem "sidekiq"
+
+gem "letter_opener"
+gem "letter_opener_web"
