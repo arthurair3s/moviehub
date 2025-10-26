@@ -133,6 +133,7 @@ app/
  ├── locales/               # Traduções (pt-BR.yml, en.yml)
  └── db/                    # Migrações, seeds e schema
 
+```
 ...
 ## 🚀 COMO RODAR LOCALMENTE
 
@@ -158,6 +159,38 @@ rails db:create db:migrate db:seed
 
 # 4. Iniciar o servidor
 rails s
+
+# 5. Acessar no navegador
+# http://localhost:3000
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 # 5. Acessar no navegador
 # http://localhost:3000
