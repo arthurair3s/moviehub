@@ -132,3 +132,32 @@ app/
  ├── assets/stylesheets/    # Estilos com Tailwind
  ├── locales/               # Traduções (pt-BR.yml, en.yml)
  └── db/                    # Migrações, seeds e schema
+
+...
+## 🚀 COMO RODAR LOCALMENTE
+
+### 🧰 PRÉ-REQUISITOS
+- **Ruby** 3.4+
+- **Rails** 8.0+
+- **PostgreSQL**
+- Node.js e Yarn
+- Git instalado
+
+### 🧩 PASSOS
+```bash
+# 1. Clonar o repositório
+git clone https://github.com/arthurair3s/moviehub.git
+cd moviehub
+
+# 2. Instalar dependências
+bundle install
+yarn install
+
+# 3. Criar e migrar o banco de dados
+rails db:create db:migrate db:seed
+
+# 4. Iniciar o servidor
+rails s
+
+# 5. Acessar no navegador
+# http://localhost:3000
