@@ -256,7 +256,7 @@ comments
 
 ---
 
-## 🧪 Testes Automatizados - MovieHub
+## 🧪 Testes Automatizados
 
 O MovieHub utiliza **RSpec puro** para testar as principais funcionalidades da aplicação, garantindo estabilidade, segurança e coerência entre os módulos.  
 Os testes foram criados para cobrir os pontos mais críticos, incluindo **models**, **requests** e **helpers**.
