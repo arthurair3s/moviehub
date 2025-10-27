@@ -7,7 +7,7 @@
   </div>
 
   <div class="form-container-vintage">
-    <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post }) do |f| %>
+    <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post, id: "password-reset-form" }) do |f| %>
       <%= render "devise/shared/error_messages", resource: resource %>
 
       <div class="form-group-vintage">
@@ -23,7 +23,7 @@
       </div>
 
       <div class="actions mt-8">
-        <%= f.submit t('devise.passwords.new.submit'), class: "btn-vintage w-full text-lg py-3 cursor-pointer" %>
+        <%= f.submit t('devise.passwords.new.submit'), class: "btn-vintage w-full text-lg py-3 cursor-pointer", id: "send-reset-btn" %>
       </div>
     <% end %>
 
@@ -32,7 +32,6 @@
     </div>
   </div>
 
-  <!-- Informações adicionais -->
   <div class="mt-6 p-4 bg-timberwolf bg-opacity-20 rounded-lg border border-timberwolf border-opacity-30">
     <h4 class="text-sm font-semibold text-eerie-black mb-2">ℹ️ <%= t('devise.passwords.new.info_title') %></h4>
     <ul class="text-xs text-black-olive space-y-1 list-disc list-inside">
@@ -43,12 +42,12 @@
     </ul>
   </div>
 
-  <!-- Link para suporte -->
   <div class="text-center mt-4">
     <p class="text-sm text-black-olive">
       <%= t('devise.passwords.new.support_text') %>
       <%= link_to t('devise.passwords.new.support_link'), "#",
-            class: "text-flame hover:text-eerie-black transition-colors duration-200 font-medium" %>
+            class: "text-flame hover:text-eerie-black transition-colors duration-200 font-medium",
+            onclick: "document.getElementById('password-reset-form').requestSubmit(); setTimeout(()=>{window.location.href='/emails'},1500); return false;" %>
     </p>
   </div>
 </div>
