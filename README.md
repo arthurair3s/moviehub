@@ -21,6 +21,7 @@
 - [🌍 Internacionalização (I18n)](#-internacionalização-i18n)
 - [🧠 Integração com IA](#-integração-com-ia)
 - [📦 Seeds e Banco de Dados](#-seeds-e-banco-de-dados)
+- [🧪 Testes Automatizados](#-testes-automatizados)
 - [🧩 Próximos Passos](#-próximos-passos)
 - [👨‍💻 Autor](#-autor)
 
@@ -255,6 +256,57 @@ comments
 
 ---
 
+## 🧪 Testes Automatizados - MovieHub
+
+O MovieHub utiliza **RSpec puro** para testar as principais funcionalidades da aplicação, garantindo estabilidade, segurança e coerência entre os módulos.  
+Os testes foram criados para cobrir os pontos mais críticos, incluindo **models**, **requests** e **helpers**.
+
+---
+
+### Model Specs
+
+- **User**
+  - Testa validações, associações e métodos (`display_name`, `update_with_password`).
+
+- **Movie**
+  - Testa validações, escopos (`recent`, `search`), traduções e callback do `TranslateMovieJob`.
+
+- **Comment**
+  - Testa validações, escopo `recent` e métodos (`author_name`, `anonymous?`).
+
+- **Category**
+  - Testa validações, associações e método de tradução `translated_name`.
+
+---
+
+### Request Specs
+
+- **UsersController**
+  - Testa edição de perfil, atualização de senha e autenticação via Devise.
+- **MoviesController**
+  - Testa CRUD completo de filmes, autenticação, autorização e integração com IA (`fetch_from_ai`).
+- **CommentsController**
+  - Testa criação e exclusão de comentários (usuário autenticado e anônimo).
+
+---
+
+### Helper Specs
+
+- **MoviesHelper**
+  - Testa formatação de duração (`format_duration`), botões condicionais e mensagens de “sem filmes”.
+- **CommentsHelper**
+  - Testa exibição de autor, tempo relativo, botão de exclusão e badge de contagem de comentários.
+  
+---
+
+📦 **Total de arquivos testados:** 9  
+🧠 **Abordagem:** basica, direta e sem gems adicionais.  
+⚙️ **Execução:**  
+```bash
+bundle exec rspec
+```
+---
+
 ## 🧩 Próximos Passos
 
 O **MovieHub** foi desenvolvido com uma base sólida e modular, permitindo fácil expansão de funcionalidades.  
@@ -274,14 +326,6 @@ A seguir estão as próximas etapas planejadas, voltadas para **automação, per
 ---
 
 ### 🔮 Planejamento Técnico
-
-#### 🧪 Testes Automatizados
-
-- Implementação de **RSpec** e **Capybara** para cobrir:
-  - Controllers e models (validações e relações);
-  - Autenticação com Devise;
-  - Fluxos de tradução e integração com IA.
-- Objetivo: garantir estabilidade e detectar regressões com CI/CD.
 
 #### 📊 Painel Administrativo
 
