@@ -3,7 +3,7 @@ source "https://rubygems.org"
 ruby "3.4.7"
 
 # CORE FRAMEWORK
-gem "rails", "~> 8.0.3"
+gem "rails", "~> 8.1.0"
 gem "pg", "~> 1.1"
 gem "puma", ">= 5.0"
 gem "sprockets-rails"
