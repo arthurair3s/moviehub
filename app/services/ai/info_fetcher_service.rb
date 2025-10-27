@@ -45,8 +45,8 @@ module Ai
         Retorne os dados **no formato JSON** com os seguintes campos:
         {
           "sinopse": "descrição breve em português contendo de 300 a 400 caracteres",
-          "ano": 2020,
-          "duracao": 120,
+          "ano": número inteiro representando o ano de lançamento real do filme,
+          "duracao": número inteiro com a duração aproximada em minutos,
           "diretor": "Nome do diretor"
         }
         Não adicione texto antes nem depois do JSON.
