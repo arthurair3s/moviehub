@@ -7,7 +7,10 @@ Rails.application.routes.draw do
     root "movies#index"
 
     # Rotas do Devise (autenticação)
-    devise_for :users
+    devise_for :users, controllers: {
+      passwords: "passwords"
+    }
+
 
     # Perfil do usuário (edição e atualização)
     get "profile", to: "users#edit", as: "edit_profile"
