@@ -19,7 +19,7 @@ module CommentsHelper
   def comment_delete_button(comment)
     return unless user_signed_in? && current_user == comment.user
 
-    button_to movie_comment_path(comment.movie, comment),
+    button_to movie_comment_path(comment.movie, comment, locale: I18n.locale),
               method: :delete,
               data: {
                 confirm: "Tem certeza que deseja excluir este comentário?",

@@ -19,6 +19,15 @@ pt-BR:
     thriller: 'Suspense'
     mystery: 'Mistério'
 
+  comments:
+    create:
+      name_required: 'Por favor, informe um nome para comentar.'
+      created_success: 'Comentário publicado com sucesso.'
+      created_error: 'Não foi possível publicar o comentário: %{errors}'
+    destroy:
+      deleted_success: 'Comentário removido com sucesso.'
+      delete_forbidden: 'Você não pode apagar este comentário.'
+
   controllers:
     comments:
       name_required: 'Por favor, informe um nome para comentar.'
@@ -31,7 +40,7 @@ pt-BR:
       created_success: 'Filme cadastrado com sucesso!'
       updated_success: 'Filme atualizado!'
       deleted_success: 'Filme removido.'
-      unauthorized: 'Você não tem permissão para isso.'
+      unauthorized: 'Você não tem permissão para realizar essa ação.'
       ai:
         title_blank: 'O título não pode estar vazio.'
         invalid_json: 'A resposta da IA não pôde ser interpretada como JSON.'
@@ -329,6 +338,8 @@ pt-BR:
       movies_label: 'Filmes'
       comments_label: 'Comentários'
       explore_catalog: '📚 Explorar Catálogo'
+    update:
+      updated_success: 'Perfil atualizado com sucesso!'
 
   import_batches:
     new:

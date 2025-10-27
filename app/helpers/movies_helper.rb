@@ -45,10 +45,10 @@ module MoviesHelper
     return unless user_signed_in? && current_user == movie.user
 
     content_tag(:div, class: "flex items-center space-x-2") do
-      link_to("Editar", edit_movie_path(movie),
-              class: "text-sm text-black-olive hover:text-flame transition-colors") +
+      link_to("Editar", edit_movie_path(movie, locale: I18n.locale),
+        class: "text-sm text-black-olive hover:text-flame transition-colors") +
       content_tag(:span, "•", class: "text-timberwolf") +
-      button_to("Excluir", movie_path(movie),
+      button_to("Excluir", movie_path(movie, locale: I18n.locale),
                 method: :delete,
                 data: {
                   confirm: "Tem certeza que deseja excluir este filme?",

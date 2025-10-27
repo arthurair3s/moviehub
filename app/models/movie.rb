@@ -29,7 +29,6 @@ class Movie < ApplicationRecord
 
     query = "%#{query.strip}%"
 
-    # Busca adaptada conforme o idioma atual (usa traduções quando aplicável)
     if locale == "pt-BR"
       where(
         "title ILIKE :q OR director ILIKE :q OR CAST(year AS TEXT) ILIKE :q",
@@ -37,12 +36,13 @@ class Movie < ApplicationRecord
       )
     else
       where(
-        "(translations -> :locale ->> 'title') ILIKE :q OR director ILIKE :q OR CAST(year AS TEXT) ILIKE :q",
+        "(title ILIKE :q OR (translations -> :locale ->> 'title') ILIKE :q OR director ILIKE :q OR CAST(year AS TEXT) ILIKE :q)",
         q: query,
         locale: locale
       )
     end
   }
+
 
   # --- Métodos de Tradução ---
   def translated(locale = I18n.locale)

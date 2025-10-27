@@ -19,6 +19,15 @@ en:
     thriller: 'Thriller'
     mystery: 'Mystery'
 
+  comments:
+    create:
+      name_required: 'Please provide a name to comment.'
+      created_success: 'Comment posted successfully.'
+      created_error: 'Failed to post comment: %{errors}'
+    destroy:
+      deleted_success: 'Comment deleted successfully.'
+      delete_forbidden: 'You cannot delete this comment.'
+
   controllers:
     comments:
       name_required: 'Please provide a name to comment.'
@@ -329,3 +338,5 @@ en:
       movies_label: 'Movies'
       comments_label: 'Comments'
       explore_catalog: '📚 Explore Catalog'
+    update:
+      updated_success: 'Profile successfully updated!'

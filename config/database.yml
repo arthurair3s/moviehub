@@ -9,6 +9,13 @@ development:
   username: postgres
   password: postgres
 
+test:
+  <<: *default
+  database: blog_test
+  username: postgres
+  password: postgres
+  host: localhost
+
 production:
   <<: *default
   # Em produção, a URL completa do banco (com host, usuário e senha) vem da variável de ambiente

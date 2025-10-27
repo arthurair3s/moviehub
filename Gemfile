@@ -35,7 +35,6 @@ gem "fiddle"
 
 # TESTES
 group :test do
-  gem "rspec-rails"
   gem "factory_bot_rails"
   gem "faker"
 end
@@ -49,6 +48,7 @@ end
 
 # DESENVOLVIMENTO + TESTE
 group :development, :test do
+  gem "rspec-rails"
   gem "dotenv-rails"
 end
 
