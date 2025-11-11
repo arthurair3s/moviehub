@@ -28,7 +28,7 @@ gem "rails-i18n"
 # UTILIDADES
 gem "pagy"
 gem "will_paginate", "~> 4.0"
-gem "ruby-openai", "~> 7.0"
+gem "ruby-openai", "~> 8.3"
 gem "mailgun-ruby", "~> 1.2"
 gem "bootsnap", require: false
 gem "fiddle"
